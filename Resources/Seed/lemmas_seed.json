@@ -1,0 +1,22 @@
+[
+  { "id": 1001, "hanzi": "你", "hanziTrad": "你", "pinyin": "nǐ", "pinyinNum": "ni3", "pos": "pron", "hsk": 1, "freq": 3, "defs": ["you"], "isProper": false },
+  { "id": 1002, "hanzi": "想", "hanziTrad": "想", "pinyin": "xiǎng", "pinyinNum": "xiang3", "pos": "verb", "hsk": 1, "freq": 42, "defs": ["to want", "to miss", "to think"], "isProper": false },
+  { "id": 1003, "hanzi": "吃", "hanziTrad": "吃", "pinyin": "chī", "pinyinNum": "chi1", "pos": "verb", "hsk": 1, "freq": 88, "defs": ["to eat"], "isProper": false },
+  { "id": 1004, "hanzi": "什么", "hanziTrad": "什麼", "pinyin": "shénme", "pinyinNum": "shen2 me5", "pos": "pron", "hsk": 1, "freq": 31, "defs": ["what"], "isProper": false },
+  { "id": 1005, "hanzi": "喝", "hanziTrad": "喝", "pinyin": "hē", "pinyinNum": "he1", "pos": "verb", "hsk": 1, "freq": 120, "defs": ["to drink"], "isProper": false },
+  { "id": 1006, "hanzi": "好", "hanziTrad": "好", "pinyin": "hǎo", "pinyinNum": "hao3", "pos": "adj", "hsk": 1, "freq": 12, "defs": ["good", "well"], "isProper": false },
+  { "id": 1007, "hanzi": "我", "hanziTrad": "我", "pinyin": "wǒ", "pinyinNum": "wo3", "pos": "pron", "hsk": 1, "freq": 5, "defs": ["I", "me"], "isProper": false },
+  { "id": 1008, "hanzi": "是", "hanziTrad": "是", "pinyin": "shì", "pinyinNum": "shi4", "pos": "verb", "hsk": 1, "freq": 2, "defs": ["to be", "yes"], "isProper": false },
+  { "id": 1009, "hanzi": "不", "hanziTrad": "不", "pinyin": "bù", "pinyinNum": "bu4", "pos": "adv", "hsk": 1, "freq": 4, "defs": ["not", "no"], "isProper": false },
+  { "id": 1010, "hanzi": "谢谢", "hanziTrad": "謝謝", "pinyin": "xièxie", "pinyinNum": "xie4 xie5", "pos": "verb", "hsk": 1, "freq": 210, "defs": ["thank you", "to thank"], "isProper": false },
+  { "id": 1011, "hanzi": "再见", "hanziTrad": "再見", "pinyin": "zàijiàn", "pinyinNum": "zai4 jian4", "pos": "verb", "hsk": 1, "freq": 260, "defs": ["goodbye"], "isProper": false },
+  { "id": 1012, "hanzi": "面条", "hanziTrad": "麵條", "pinyin": "miàntiáo", "pinyinNum": "mian4 tiao2", "pos": "noun", "hsk": 1, "freq": 320, "defs": ["noodles"], "isProper": false },
+  { "id": 1013, "hanzi": "水", "hanziTrad": "水", "pinyin": "shuǐ", "pinyinNum": "shui3", "pos": "noun", "hsk": 1, "freq": 96, "defs": ["water"], "isProper": false },
+  { "id": 1014, "hanzi": "请问", "hanziTrad": "請問", "pinyin": "qǐngwèn", "pinyinNum": "qing3 wen4", "pos": "phrase", "hsk": 1, "freq": 240, "defs": ["may I ask", "excuse me"], "isProper": false },
+  { "id": 1015, "hanzi": "多少", "hanziTrad": "多少", "pinyin": "duōshao", "pinyinNum": "duo1 shao5", "pos": "pron", "hsk": 1, "freq": 58, "defs": ["how many", "how much"], "isProper": false },
+  { "id": 1016, "hanzi": "米饭", "hanziTrad": "米飯", "pinyin": "mǐfàn", "pinyinNum": "mi3 fan4", "pos": "noun", "hsk": 1, "freq": 300, "defs": ["cooked rice"], "isProper": false },
+  { "id": 1017, "hanzi": "茶", "hanziTrad": "茶", "pinyin": "chá", "pinyinNum": "cha2", "pos": "noun", "hsk": 1, "freq": 190, "defs": ["tea"], "isProper": false },
+  { "id": 1018, "hanzi": "很", "hanziTrad": "很", "pinyin": "hěn", "pinyinNum": "hen3", "pos": "adv", "hsk": 1, "freq": 20, "defs": ["very"], "isProper": false },
+  { "id": 1019, "hanzi": "好吃", "hanziTrad": "好吃", "pinyin": "hǎochī", "pinyinNum": "hao3 chi1", "pos": "adj", "hsk": 1, "freq": 280, "defs": ["tasty", "delicious"], "isProper": false },
+  { "id": 1020, "hanzi": "一", "hanziTrad": "一", "pinyin": "yī", "pinyinNum": "yi1", "pos": "num", "hsk": 1, "freq": 6, "defs": ["one"], "isProper": false }
+]

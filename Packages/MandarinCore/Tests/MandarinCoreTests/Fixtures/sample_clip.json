@@ -1,0 +1,35 @@
+{
+  "id": "clip_0001",
+  "version": 1,
+  "title": "Ordering noodles",
+  "level": 1,
+  "topic": "food",
+  "durationMs": 24000,
+  "media": { "kind": "textCard", "url": null, "sha256": null, "bytes": 0 },
+  "creator": "Self-produced",
+  "license": { "id": "own", "attribution": "" },
+  "isSeed": true,
+  "lines": [
+    {
+      "id": "clip_0001_l1",
+      "idx": 0,
+      "startMs": 500,
+      "endMs": 2800,
+      "hanzi": "你想吃什么？",
+      "hanziTrad": "你想吃什麼？",
+      "pinyin": "nǐ xiǎng chī shénme?",
+      "en": "What do you want to eat?",
+      "tokens": [
+        { "s": "你", "st": "你", "p": "nǐ", "lemma": 1001, "t": 500, "e": 900 },
+        { "s": "想", "st": "想", "p": "xiǎng", "lemma": 1002, "t": 900, "e": 1300 },
+        { "s": "吃", "st": "吃", "p": "chī", "lemma": 1003, "t": 1300, "e": 1700 },
+        { "s": "什么", "st": "什麼", "p": "shénme", "lemma": 1004, "t": 1700, "e": 2500 },
+        { "s": "？", "st": "？", "p": "", "lemma": null, "t": 2500, "e": 2800 }
+      ],
+      "refF0": null
+    }
+  ],
+  "quiz": [
+    { "type": "cloze", "lineId": "clip_0001_l1", "tokenIndex": 2, "distractors": [1005, 1006] }
+  ]
+}
