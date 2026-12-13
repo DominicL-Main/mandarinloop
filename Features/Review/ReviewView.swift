@@ -237,6 +237,14 @@ struct ReviewView: View {
                     Button("View stats") { showStats = true }
                         .buttonStyle(.bordered)
                 }
+                if environment.userData.canUndoLastReview {
+                    Button {
+                        undo()
+                    } label: {
+                        Label("Undo last rating", systemImage: "arrow.uturn.backward")
+                    }
+                    .buttonStyle(.bordered)
+                }
                 EmptyStateView(
                     title: "Keep the loop going",
                     message: "Watch another clip or try a short role-play. Everything here runs on this device.",
