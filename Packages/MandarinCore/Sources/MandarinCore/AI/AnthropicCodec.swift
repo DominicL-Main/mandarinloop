@@ -73,7 +73,9 @@ public struct AnthropicCodec: ProviderCodec {
         case "message_start":
             let message = AIJSON.dictionary(object["message"])
             let usage = AIJSON.dictionary(message["usage"])
-            if let tokens = AIJSON.usage(input: usage["input_tokens"], output: usage["output_tokens"]) {
+            // message_start reports a placeholder output count; output usage
+            // arrives later in message_delta. Count input only here.
+            if let tokens = AIJSON.usage(input: usage["input_tokens"], output: nil) {
                 return [.usage(tokens)]
             }
             return []

@@ -253,6 +253,10 @@ final class UserDataStore {
         fetchAll(ReviewCard.self).filter { $0.reps == 0 && !$0.suspended }.count
     }
 
+    var totalDeckCount: Int {
+        fetchAll(ReviewCard.self).count
+    }
+
     func suspend(_ card: ReviewCard) {
         card.suspended.toggle()
         save()
@@ -410,6 +414,11 @@ final class UserDataStore {
     func wordsSavedToday(now: Date = Date()) -> Int {
         let day = Streak.dayKey(for: now)
         return fetchAll(DailyStat.self).first { $0.day == day }?.wordsSaved ?? 0
+    }
+
+    func todaySpokenLines(now: Date = Date()) -> Int {
+        let day = Streak.dayKey(for: now)
+        return fetchAll(DailyStat.self).first { $0.day == day }?.spokenLines ?? 0
     }
 
     // MARK: - Lesson progress

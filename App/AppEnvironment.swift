@@ -27,14 +27,14 @@ final class AppEnvironment {
     init(
         container: ModelContainer,
         bundle: Bundle = .main,
-        preferences: PreferencesStore = PreferencesStore(),
+        preferences: PreferencesStore? = nil,
         contentBaseURL: URL? = AppConfig.contentBaseURL
     ) {
         let contentStore = ContentStore(bundle: bundle)
         self.contentBaseURL = contentBaseURL
         self.userData = UserDataStore(container: container)
         self.content = contentStore
-        self.preferences = preferences
+        self.preferences = preferences ?? PreferencesStore()
         self.knownWords = KnownWordsService()
         self.dictionary = DictionaryService(content: contentStore)
         self.tts = TTSService()
@@ -211,6 +211,24 @@ final class AppEnvironment {
         var next = preferences.value
         update(&next)
         preferences.value = next
+    }
+
+    func applyPlacement(level: Int) {
+        let clamped = min(max(level, 1), 4)
+        var next = preferences.value
+        next.level = clamped
+        preferences.value = next
+        userData.updateProfile(
+            goal: next.goal,
+            level: clamped,
+            charset: next.charset,
+            dailyMinutes: next.dailyMinutes,
+            onboardingDone: true
+        )
+        userData.primeKnown(
+            PlacementSeeder.initialKnownIDs(estimatedLevel: clamped, lemmas: content.lemmas)
+        )
+        refreshKnownWords(force: true)
     }
 
     // MARK: - Search and examples

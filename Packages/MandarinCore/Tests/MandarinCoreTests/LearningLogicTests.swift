@@ -7,7 +7,7 @@ final class KnownWordsTests: XCTestCase {
         XCTAssertEqual(KnownWords.percentKnown(lemmaIDs: [1, 2, 3], known: [1, 2]), 2.0 / 3.0, accuracy: 0.0001)
         XCTAssertEqual(KnownWords.percentKnown(lemmaIDs: [1, 2], known: [1, 2]), 1)
         XCTAssertEqual(KnownWords.percentKnown(lemmaIDs: [1, 2], known: [], properNounIDs: [1, 2]), 1)
-        XCTAssertEqual(KnownWords.percentKnown(lemmaIDs: [1, 2, 3], known: [1], properNounIDs: [3]), 0)
+        XCTAssertEqual(KnownWords.percentKnown(lemmaIDs: [1, 2, 3], known: [1], properNounIDs: [3]), 0.5)
     }
 
     func testBands() {

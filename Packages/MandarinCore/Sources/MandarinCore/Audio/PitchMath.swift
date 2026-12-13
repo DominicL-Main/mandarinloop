@@ -62,7 +62,17 @@ public enum PitchMath {
         return values.indices.map { index in
             let lower = max(0, index - radius)
             let upper = min(values.count - 1, index + radius)
-            return median(Array(values[lower...upper]))
+            var sample = Array(values[lower...upper])
+            // Replicate the edge so the window stays symmetric at the ends.
+            // This prevents a single spike from pulling the first/last value up.
+            if sample.count < window {
+                if lower == 0, let first = values.first {
+                    while sample.count < window { sample.append(first) }
+                } else if upper == values.count - 1, let last = values.last {
+                    while sample.count < window { sample.insert(last, at: 0) }
+                }
+            }
+            return median(sample)
         }
     }
 
