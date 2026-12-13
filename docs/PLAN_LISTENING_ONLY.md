@@ -1,6 +1,6 @@
 # Plan — listen-and-speak mode (no characters)
 
-**Status:** phase 2 code complete; CI is pending. Watch and Review use the pinyin display helper:
+**Status:** phase 2 code complete. Watch and Review use the pinyin display helper:
 pinyin token chips, the word sheet, the Watch quick check, review faces, the
 source line, deck rows, the deck CSV, the dictionary sheet, saved clip rows in
 Me and the JSON export. The `studyScript` environment key is set once at the
