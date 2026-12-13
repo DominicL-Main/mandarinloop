@@ -2,6 +2,20 @@
 
 One entry per milestone. Newest first.
 
+## Current verification — 2026-12-13
+
+- CI run [49060391795](https://github.com/DominicL-Main/mandarinloop/actions/runs/49060391795)
+  passed. `MandarinCore tests (Linux)` passed strict seed validation and
+  `swift test`. `App build and tests (iOS simulator)` passed: XcodeGen generated
+  the project, the app compiled, and the app tests ran on the simulator.
+- The app test suite now includes a seed content import test: it loads the
+  bundled 293 lemmas and 14 clips, imports into a temporary GRDB database and
+  checks that `nihao` finds 你好.
+- The unsigned IPA workflow is re-run after the final resource checks below.
+  Its previous M0 run passed; the archive checks now cover all seed files.
+- No device run has happened. CI success is compile-and-simulator evidence, not
+  proof of microphone, ASR or voice behaviour on hardware.
+
 ## M9 — Content pipeline
 
 **Status:** implemented.

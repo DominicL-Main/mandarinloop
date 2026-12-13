@@ -14,19 +14,24 @@ tap-to-define subtitles, spaced repetition, and speaking practice with pitch fee
 | Milestone | State |
 |---|---|
 | M0 Scaffold & CI | done — CI and unsigned IPA green |
-| M1 Content & dictionary | implemented: seed content, GRDB import, FTS-style search |
-| M2 Watch + onboarding | implemented: paging feed, token sheet, save, known %, filters, resumable onboarding |
-| M3 Review | implemented: scheduler, card types, undo, stats, CSV export, due badge |
-| M4 Learn | implemented: lesson runner, all step types, Tone Lab, pinyin chart, placement |
-| M5 Speak (no AI) | implemented: recorder, YIN pitch, DTW, shadowing, scripted role-plays |
-| M6 BYOK AI | implemented: Keychain, three codecs, streaming client, consent gate, setup wizard |
-| M7 Me, Settings, polish | implemented: goals, stats, downloads, export/reset, acknowledgements |
+| M1 Content & dictionary | done — CI green, seed import test passes |
+| M2 Watch + onboarding | done — CI green; paging feed, token sheet, save, known %, filters, resumable onboarding |
+| M3 Review | done — CI green; scheduler, undo, stats, CSV export, due badge |
+| M4 Learn | done — CI green; lesson runner, all step types, Tone Lab, pinyin chart, placement |
+| M5 Speak (no AI) | done — CI green; recorder, YIN pitch, DTW, shadowing, scripted role-plays |
+| M6 BYOK AI | done — CI green; Keychain, three codecs, streaming client, consent gate, setup wizard |
+| M7 Me, Settings, polish | done — CI green; goals, stats, downloads, export/reset, acknowledgements |
 | M8 Signed release | blocked on Apple Developer credentials and App Store Connect setup |
-| M9 Content pipeline | implemented: ingest, dictionary, packs, manifest, strict validation |
+| M9 Content pipeline | done — strict seed validation in CI; ingest, dictionary, packs, manifest |
 
 See `docs/PROGRESS.md` for the evidence and `docs/HANDOFF.md` for the human-only
 steps (Apple account, signing secrets, hosting, store answers). The app layer is
 compiled by CI; this Windows build machine has no Swift/Xcode toolchain.
+
+Latest verified CI run: [49060391795](https://github.com/DominicL-Main/mandarinloop/actions/runs/49060391795) —
+strict content validation passed, core tests passed, and the iOS simulator app
+build plus app tests passed. Runtime behaviour on a physical iPhone still needs
+a human pass; see the handoff.
 
 ## Requirements
 
