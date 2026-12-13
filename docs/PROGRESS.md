@@ -4,18 +4,18 @@ One entry per milestone. Newest first.
 
 ## Current verification — 2026-12-13
 
-- CI run [49061079207](https://github.com/DominicL-Main/mandarinloop/actions/runs/49061079207)
-  passed on commit `463a3c1`. `MandarinCore tests (Linux)` passed strict seed
+- CI run [49061613128](https://github.com/DominicL-Main/mandarinloop/actions/runs/49061613128)
+  passed on commit `d7ca288`. `MandarinCore tests (Linux)` passed strict seed
   validation and `swift test`. `App build and tests (iOS simulator)` passed:
   XcodeGen generated the project, the app compiled, and the app tests ran on the
   simulator.
 - The app test suite includes a seed content import test: it loads the bundled
   293 lemmas and 14 clips, imports into a temporary GRDB database and checks
   that `nihao` finds 你好.
-- Unsigned IPA run [49061088257](https://github.com/DominicL-Main/mandarinloop/actions/runs/49061088257)
+- Unsigned IPA run [49062332325](https://github.com/DominicL-Main/mandarinloop/actions/runs/49062332325)
   passed. The archive, verification script and upload all succeeded. The asset is
   `MandarinLoop-unsigned.ipa` (2.1 MB) on the
-  [v0.9.0 release](https://github.com/DominicL-Main/mandarinloop/releases/tag/v0.9.0).
+  [v0.9.1 release](https://github.com/DominicL-Main/mandarinloop/releases/tag/v0.9.1).
   Verification covered `Info.plist`, the app binary, `Assets.car`,
   `PrivacyInfo.xcprivacy`, all six seed JSON files and the AI defaults.
 - No device run has happened. CI success is compile-and-simulator evidence, not
