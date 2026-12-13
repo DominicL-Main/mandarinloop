@@ -4,6 +4,7 @@ import MandarinCore
 
 struct ReviewView: View {
     @Environment(AppEnvironment.self) private var environment
+    @Environment(\.studyScript) private var script
 
     @State private var queue: [ReviewCard] = []
     @State private var showAnswer = false
@@ -128,19 +129,30 @@ struct ReviewView: View {
     @ViewBuilder
     private func sourceSnippet(_ card: ReviewCard) -> some View {
         if let clipID = card.clipID, let clip = environment.content.clip(id: clipID),
-           let lineID = card.lineID, let line = clip.lines.first(where: { $0.id == lineID }) {
+           let line = ReviewText.line(for: card, content: environment.content) {
+            let pinyin = StudyText.line(line, script: .pinyin)
             VStack(alignment: .leading, spacing: 3) {
-                Text(clip.title)
+                Text(StudyText.note(clip.title, script: script))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Tokens.textSecondary)
-                Text(environment.preferences.value.charset == .traditional ? line.hanziTrad : line.hanzi)
-                    .font(.title3)
-                    .foregroundStyle(Tokens.textPrimary)
-                Text(line.pinyin)
-                    .font(.subheadline)
-                    .foregroundStyle(Tokens.textSecondary)
+                if script == .pinyin {
+                    if !pinyin.isEmpty {
+                        TonePinyinText(
+                            pinyin: pinyin,
+                            font: .title3,
+                            showColors: environment.preferences.value.toneColors
+                        )
+                    }
+                } else {
+                    Text(environment.preferences.value.charset == .traditional ? line.hanziTrad : line.hanzi)
+                        .font(.title3)
+                        .foregroundStyle(Tokens.textPrimary)
+                    Text(line.pinyin)
+                        .font(.subheadline)
+                        .foregroundStyle(Tokens.textSecondary)
+                }
                 HStack {
-                    Text(line.en)
+                    Text(StudyText.note(line.en, script: script))
                         .font(.caption)
                         .foregroundStyle(Tokens.textSecondary)
                         .lineLimit(2)
@@ -160,57 +172,16 @@ struct ReviewView: View {
     }
 
     private func cardFace(_ card: ReviewCard) -> some View {
-        VStack(alignment: .leading, spacing: Tokens.space3) {
+        let face = reviewFace(card)
+        return VStack(alignment: .leading, spacing: Tokens.space3) {
             Text(cardPrompt(card.kind))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Tokens.textSecondary)
 
-            switch card.kind {
-            case .listen:
-                Button {
-                    speakCard(card)
-                } label: {
-                    Image(systemName: "speaker.wave.3.fill")
-                        .font(.system(size: 48))
-                        .foregroundStyle(Tokens.accent)
-                        .frame(width: 90, height: 90)
-                        .background(Tokens.surface, in: Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Play the word")
-                .onAppear { speakCard(card) }
-            case .cloze:
-                Text(card.front)
-                    .font(.system(size: 30, weight: .medium))
-                    .foregroundStyle(Tokens.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-            default:
-                Text(card.front)
-                    .font(.system(size: card.front.count <= 4 ? 64 : 34, weight: .medium))
-                    .foregroundStyle(Tokens.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            if showAnswer {
-                Divider()
-                Text(card.back)
-                    .font(.title3)
-                    .foregroundStyle(Tokens.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let lemmaID = card.lemmaID, let lemma = environment.content.lemma(id: lemmaID) {
-                    TonePinyinText(
-                        pinyin: lemma.pinyin,
-                        font: .title3,
-                        showColors: environment.preferences.value.toneColors
-                    )
-                    Button {
-                        environment.tts.speak(lemma.hanzi, rate: 0.44)
-                    } label: {
-                        Label("Hear it", systemImage: "speaker.wave.2")
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(Tokens.accent)
-                }
+            if script == .pinyin {
+                pinyinCardContent(card, face: face)
+            } else {
+                fullCardContent(card)
             }
 
             Spacer(minLength: Tokens.space3)
@@ -218,6 +189,143 @@ struct ReviewView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Tokens.space4)
         .background(Tokens.surface, in: RoundedRectangle(cornerRadius: Tokens.radiusMedium))
+    }
+
+    @ViewBuilder
+    private func fullCardContent(_ card: ReviewCard) -> some View {
+        switch card.kind {
+        case .listen:
+            audioButton(card)
+                .onAppear { speakCard(card) }
+        case .cloze:
+            Text(card.front)
+                .font(.system(size: 30, weight: .medium))
+                .foregroundStyle(Tokens.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+        default:
+            Text(card.front)
+                .font(.system(size: card.front.count <= 4 ? 64 : 34, weight: .medium))
+                .foregroundStyle(Tokens.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+
+        if showAnswer {
+            Divider()
+            Text(card.back)
+                .font(.title3)
+                .foregroundStyle(Tokens.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+            if let lemmaID = card.lemmaID, let lemma = environment.content.lemma(id: lemmaID) {
+                TonePinyinText(
+                    pinyin: lemma.pinyin,
+                    font: .title3,
+                    showColors: environment.preferences.value.toneColors
+                )
+                Button {
+                    environment.tts.speak(lemma.hanzi, rate: 0.44)
+                } label: {
+                    Label("Hear it", systemImage: "speaker.wave.2")
+                }
+                .buttonStyle(.bordered)
+                .tint(Tokens.accent)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func pinyinCardContent(_ card: ReviewCard, face: ReviewFace) -> some View {
+        switch card.kind {
+        case .listen:
+            audioButton(card)
+                .onAppear { speakCard(card) }
+        case .produce:
+            if !face.prompt.isEmpty {
+                Text(face.prompt)
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(Tokens.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        default:
+            if face.promptIsPinyin {
+                if !face.prompt.isEmpty {
+                    TonePinyinText(
+                        pinyin: face.prompt,
+                        font: .system(size: 40, weight: .medium),
+                        showColors: environment.preferences.value.toneColors
+                    )
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+            } else if !face.prompt.isEmpty {
+                Text(face.prompt)
+                    .font(.system(size: 34, weight: .medium))
+                    .foregroundStyle(Tokens.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+
+        if showAnswer {
+            Divider()
+            if !face.answerPinyin.isEmpty {
+                TonePinyinText(
+                    pinyin: face.answerPinyin,
+                    font: .title2,
+                    showColors: environment.preferences.value.toneColors
+                )
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            if !face.answerGloss.isEmpty {
+                Text(face.answerGloss)
+                    .font(.title3)
+                    .foregroundStyle(Tokens.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if hasAudio(card) {
+                hearButton(card)
+            }
+        }
+    }
+
+    private func audioButton(_ card: ReviewCard) -> some View {
+        Button {
+            speakCard(card)
+        } label: {
+            Image(systemName: "speaker.wave.3.fill")
+                .font(.system(size: 48))
+                .foregroundStyle(Tokens.accent)
+                .frame(width: 90, height: 90)
+                .background(Tokens.surface, in: Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Play the word")
+    }
+
+    private func hearButton(_ card: ReviewCard) -> some View {
+        Button {
+            speakCard(card)
+        } label: {
+            Label("Hear it", systemImage: "speaker.wave.2")
+        }
+        .buttonStyle(.bordered)
+        .tint(Tokens.accent)
+    }
+
+    private func reviewFace(_ card: ReviewCard) -> ReviewFace {
+        ReviewText.face(
+            kind: card.kind,
+            lemma: environment.content.lemma(id: card.lemmaID),
+            lemmaID: card.lemmaID,
+            line: ReviewText.line(for: card, content: environment.content),
+            storedFront: card.front,
+            storedBack: card.back,
+            script: script
+        )
+    }
+
+    private func hasAudio(_ card: ReviewCard) -> Bool {
+        if let lemmaID = card.lemmaID, environment.content.lemma(id: lemmaID) != nil {
+            return true
+        }
+        return ReviewText.line(for: card, content: environment.content) != nil
     }
 
     private func cardPrompt(_ kind: ReviewCardKind) -> String {

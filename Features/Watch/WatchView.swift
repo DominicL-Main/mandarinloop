@@ -226,6 +226,7 @@ private struct WatchClipPage: View {
     let onToast: (String) -> Void
 
     @Environment(AppEnvironment.self) private var environment
+    @Environment(\.studyScript) private var script
     @State private var activeLineIndex = 0
     @State private var isPlaying = false
     @State private var showInfo = false
@@ -240,6 +241,23 @@ private struct WatchClipPage: View {
         return clip.lines[activeLineIndex]
     }
 
+    /// Pinyin mode hides the button when the quick-check line has no pinyin,
+    /// so a character prompt cannot appear.
+    private var offersQuickCheckNow: Bool {
+        guard offersQuickCheck else { return false }
+        guard script == .pinyin else { return true }
+        guard let line = quickCheckLine,
+              !StudyText.line(line, script: .pinyin).isEmpty else { return false }
+        return line.tokens.contains { $0.lemmaID != nil }
+            && line.tokens.allSatisfy { token in
+                token.lemmaID == nil || !StudyText.token(token, script: .pinyin).isEmpty
+            }
+    }
+
+    private var quickCheckLine: ClipLine? {
+        clip.lines.first(where: { $0.tokens.count >= 4 }) ?? clip.lines.first
+    }
+
     var body: some View {
         ZStack {
             background
@@ -249,7 +267,7 @@ private struct WatchClipPage: View {
                     VideoPlayer(player: player.player)
                         .frame(maxHeight: 230)
                         .clipShape(RoundedRectangle(cornerRadius: Tokens.radiusMedium))
-                        .accessibilityLabel("Video for \(clip.title)")
+                        .accessibilityLabel("Video for \(StudyText.note(clip.title, script: script))")
                 }
                 Spacer(minLength: Tokens.space2)
                 lineCard
@@ -275,7 +293,7 @@ private struct WatchClipPage: View {
         .alert("Clip info", isPresented: $showInfo) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("\(clip.title)\nCreator: \(clip.creator.isEmpty ? "Self-produced" : clip.creator)\nLicense: \(clip.license.id)\(clip.license.attribution.isEmpty ? "" : "\n\(clip.license.attribution)")")
+            Text("\(StudyText.note(clip.title, script: script))\nCreator: \(clip.creator.isEmpty ? "Self-produced" : clip.creator)\nLicense: \(clip.license.id)\(clip.license.attribution.isEmpty ? "" : "\n\(clip.license.attribution)")")
         }
         .sheet(isPresented: $showQuickCheck) {
             quickCheckSheet
@@ -301,16 +319,16 @@ private struct WatchClipPage: View {
                 HStack(spacing: 5) {
                     Text("HSK \(clip.level)")
                     Text("·")
-                    Text(clip.topic.capitalized)
+                    Text(StudyText.note(clip.topic.capitalized, script: script))
                 }
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Tokens.textSecondary)
-                Text(clip.title)
+                Text(StudyText.note(clip.title, script: script))
                     .font(.headline)
                     .foregroundStyle(Tokens.textPrimary)
             }
             Spacer()
-            if offersQuickCheck {
+            if offersQuickCheckNow {
                 Button {
                     openQuickCheck()
                 } label: {
@@ -335,7 +353,7 @@ private struct WatchClipPage: View {
                     }
                     Divider()
                 }
-                if offersQuickCheck {
+                if offersQuickCheckNow {
                     Button("Quick check") { openQuickCheck() }
                 }
                 Button("Clip info") { showInfo = true }
@@ -392,7 +410,7 @@ private struct WatchClipPage: View {
                 )
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                if preferences.showPinyin {
+                if preferences.showPinyin && script == .hanzi {
                     TonePinyinText(
                         pinyin: line.pinyin,
                         font: .title3,
@@ -400,7 +418,7 @@ private struct WatchClipPage: View {
                     )
                 }
                 if preferences.showEnglish {
-                    Text(line.en)
+                    Text(StudyText.note(line.en, script: script))
                         .font(.body)
                         .foregroundStyle(Tokens.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -547,22 +565,37 @@ private struct WatchClipPage: View {
                         Text("Fill the blank")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(Tokens.textSecondary)
-                        Text(question.prompt)
-                            .font(.system(size: 30, weight: .medium))
-                            .foregroundStyle(Tokens.textPrimary)
-                            .fixedSize(horizontal: false, vertical: true)
+                        if script == .pinyin {
+                            Text(question.pinyinPrompt)
+                                .font(.system(size: 30, weight: .medium))
+                                .foregroundStyle(Tokens.textPrimary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        } else {
+                            Text(question.prompt)
+                                .font(.system(size: 30, weight: .medium))
+                                .foregroundStyle(Tokens.textPrimary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                         ForEach(question.options, id: \.id) { option in
                             Button {
                                 quickCheckChoice = option.id
                                 Haptics.light()
                             } label: {
                                 HStack {
-                                    Text(option.hanzi)
-                                        .font(.title3.weight(.medium))
-                                        .foregroundStyle(Tokens.textPrimary)
-                                    Text(option.pinyin)
-                                        .font(.caption)
-                                        .foregroundStyle(Tokens.textSecondary)
+                                    if script == .pinyin {
+                                        TonePinyinText(
+                                            pinyin: StudyText.word(option, script: .pinyin),
+                                            font: .title3,
+                                            showColors: preferences.toneColors
+                                        )
+                                    } else {
+                                        Text(option.hanzi)
+                                            .font(.title3.weight(.medium))
+                                            .foregroundStyle(Tokens.textPrimary)
+                                        Text(option.pinyin)
+                                            .font(.caption)
+                                            .foregroundStyle(Tokens.textSecondary)
+                                    }
                                     Spacer()
                                     if let choice = quickCheckChoice {
                                         if choice == question.answer.id && option.id == question.answer.id {
@@ -577,7 +610,7 @@ private struct WatchClipPage: View {
                             .buttonStyle(.plain)
                         }
                         if quickCheckChoice != nil {
-                            Text(quickCheckChoice == question.answer.id ? "Correct" : "The answer is \(question.answer.hanzi).")
+                            Text(quickCheckFeedback(question))
                                 .font(.headline)
                                 .foregroundStyle(quickCheckChoice == question.answer.id ? Tokens.success : Tokens.warning)
                             Button("Done") { showQuickCheck = false }
@@ -601,20 +634,37 @@ private struct WatchClipPage: View {
         }
     }
 
+    private func quickCheckFeedback(_ question: ClozeQuestion) -> String {
+        guard quickCheckChoice != question.answer.id else { return "Correct" }
+        if script == .pinyin {
+            return "The answer is \(StudyText.word(question.answer, script: .pinyin))."
+        }
+        return "The answer is \(question.answer.hanzi)."
+    }
+
     private func openQuickCheck() {
+        guard let line = quickCheckLine else { return }
         if quickCheck == nil {
-            guard let line = clip.lines.first(where: { $0.tokens.count >= 4 }) ?? clip.lines.first else { return }
             var map: [Int: Lemma] = [:]
             for lemma in environment.content.lemmas {
                 map[lemma.id] = lemma
             }
             var rng = SeededRandom(seed: UInt64(clip.id.unicodeScalars.reduce(0) { $0 + UInt64($1.value) }))
-            quickCheck = ClozeBuilder.build(
+            let built = ClozeBuilder.build(
                 line: line,
                 lemmas: map,
                 known: environment.knownWords.knownIDs,
                 rng: &rng
             )
+            if script == .pinyin {
+                guard let built,
+                      !built.pinyinPrompt.isEmpty,
+                      built.options.allSatisfy({ !StudyText.word($0, script: .pinyin).isEmpty }) else {
+                    onToast("No pinyin quick check for this clip.")
+                    return
+                }
+            }
+            quickCheck = built
         }
         quickCheckChoice = nil
         showQuickCheck = true
@@ -640,36 +690,52 @@ struct TokenFlowView: View {
     let toneColors: Bool
     let onTap: (Token) -> Void
 
+    @Environment(\.studyScript) private var script
+
     var body: some View {
-        FlowLayout(spacing: 2, lineSpacing: 2) {
+        FlowLayout(spacing: script == .hanzi ? 2 : 5, lineSpacing: 2) {
             ForEach(Array(line.tokens.enumerated()), id: \.offset) { _, token in
-                if let lemmaID = token.lemmaID {
-                    Button {
-                        onTap(token)
-                    } label: {
+                if script == .hanzi || !displayedText(token).isEmpty {
+                    if let lemmaID = token.lemmaID {
+                        Button {
+                            onTap(token)
+                        } label: {
+                            tokenText(token)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(accessibilityText(token))
+                        .accessibilityHint("Opens the dictionary")
+                        .accessibilityAddTraits(.isButton)
+                        .id(lemmaID)
+                    } else {
                         tokenText(token)
-                            .contentShape(Rectangle())
+                            .accessibilityHidden(TextClassifier.isPunctuation(token.surface))
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("\(token.pinyin.isEmpty ? token.surface : token.pinyin), \(token.surface)")
-                    .accessibilityHint("Opens the dictionary")
-                    .accessibilityAddTraits(.isButton)
-                    .id(lemmaID)
-                } else {
-                    tokenText(token)
-                        .accessibilityHidden(TextClassifier.isPunctuation(token.surface))
                 }
             }
         }
     }
 
+    private func displayedText(_ token: Token) -> String {
+        StudyText.token(token, script: script, traditional: charset == .traditional)
+    }
+
+    private func accessibilityText(_ token: Token) -> String {
+        if script == .pinyin {
+            return displayedText(token)
+        }
+        return "\(token.pinyin.isEmpty ? token.surface : token.pinyin), \(token.surface)"
+    }
+
     private func tokenText(_ token: Token) -> some View {
-        let surface = charset == .traditional ? token.surfaceTrad : token.surface
-        let color = toneColors && !token.pinyin.isEmpty
-            ? ToneColors.color(forPinyin: token.pinyin)
+        let text = displayedText(token)
+        let colorPinyin = script == .pinyin ? text : token.pinyin
+        let color = toneColors && !colorPinyin.isEmpty
+            ? ToneColors.color(forPinyin: colorPinyin)
             : Tokens.textPrimary
-        return Text(surface)
-            .font(.system(size: 32, weight: .medium))
+        return Text(text)
+            .font(.system(size: script == .pinyin ? 26 : 32, weight: .medium))
             .foregroundStyle(color)
             .padding(.horizontal, 1)
     }

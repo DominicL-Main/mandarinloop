@@ -188,7 +188,8 @@ struct SettingsView: View {
     }
 
     private func exportData() {
-        guard let data = environment.userData.exportJSON() else {
+        let script = environment.preferences.value.learningMode.script
+        guard let data = environment.userData.exportJSON(script: script, content: environment.content) else {
             reminderError = "Could not build the export. Try again."
             return
         }

@@ -476,7 +476,9 @@ final class UserDataStore {
 
     // MARK: - Export and reset
 
-    func exportJSON() -> Data? {
+    /// Builds the JSON export. Pinyin mode writes the pinyin and English card
+    /// text the deck shows, so the file never holds a Chinese character.
+    func exportJSON(script: StudyScript = .hanzi, content: ContentStore) -> Data? {
         let formatter = ISO8601DateFormatter()
         let profileObject: [String: Any] = {
             let profile = profile()
@@ -499,22 +501,23 @@ final class UserDataStore {
                 "last_seen": formatter.string(from: $0.lastSeen),
             ]
         }
-        let cards: [[String: Any]] = fetchAll(ReviewCard.self).map {
-            [
-                "id": $0.id.uuidString,
-                "type": $0.typeRaw,
-                "lemma_id": $0.lemmaID.map { $0 as Any } ?? NSNull(),
-                "clip_id": $0.clipID.map { $0 as Any } ?? NSNull(),
-                "line_id": $0.lineID.map { $0 as Any } ?? NSNull(),
-                "front": $0.front,
-                "back": $0.back,
-                "due": formatter.string(from: $0.due),
-                "interval_days": $0.intervalDays,
-                "ease": $0.ease,
-                "reps": $0.reps,
-                "lapses": $0.lapses,
-                "phase": $0.phaseRaw,
-                "suspended": $0.suspended,
+        let cards: [[String: Any]] = fetchAll(ReviewCard.self).map { card in
+            let row = Self.exportRow(for: card, script: script, content: content)
+            return [
+                "id": card.id.uuidString,
+                "type": card.typeRaw,
+                "lemma_id": card.lemmaID.map { $0 as Any } ?? NSNull(),
+                "clip_id": card.clipID.map { $0 as Any } ?? NSNull(),
+                "line_id": card.lineID.map { $0 as Any } ?? NSNull(),
+                "front": row.front,
+                "back": row.back,
+                "due": formatter.string(from: card.due),
+                "interval_days": card.intervalDays,
+                "ease": card.ease,
+                "reps": card.reps,
+                "lapses": card.lapses,
+                "phase": card.phaseRaw,
+                "suspended": card.suspended,
             ]
         }
         let logs: [[String: Any]] = fetchAll(ReviewLogEntry.self).map {
@@ -557,6 +560,27 @@ final class UserDataStore {
             "daily_stats": stats,
         ]
         return try? JSONSerialization.data(withJSONObject: root, options: [.prettyPrinted, .sortedKeys])
+    }
+
+    /// One card's export text. Pinyin mode resolves it from content, so the
+    /// stored hanzi never reaches the file. Full mode keeps the stored text.
+    private static func exportRow(
+        for card: ReviewCard,
+        script: StudyScript,
+        content: ContentStore
+    ) -> ReviewDeckRow {
+        guard script == .pinyin else {
+            return ReviewDeckRow(front: card.front, back: card.back)
+        }
+        return ReviewText.deckRow(
+            kind: card.kind,
+            lemma: content.lemma(id: card.lemmaID),
+            lemmaID: card.lemmaID,
+            line: ReviewText.line(for: card, content: content),
+            storedFront: card.front,
+            storedBack: card.back,
+            script: .pinyin
+        )
     }
 
     func deleteAllData() {

@@ -3,11 +3,14 @@ import MandarinCore
 
 struct SavedClipsView: View {
     @Environment(AppEnvironment.self) private var environment
+    @Environment(\.studyScript) private var script
 
     private var savedClips: [Clip] {
         let ids = environment.userData.savedClipIDs()
         return environment.content.clips.filter { ids.contains($0.id) }
     }
+
+    private var toneColors: Bool { environment.preferences.value.toneColors }
 
     var body: some View {
         ScrollView {
@@ -22,16 +25,29 @@ struct SavedClipsView: View {
                     )
                 } else {
                     ForEach(savedClips) { clip in
-                        SectionCard(clip.title) {
-                            Text("HSK \(clip.level) · \(clip.topic) · \(clip.lines.count) lines")
+                        let text = SavedClipDisplay.text(for: clip, script: script)
+                        SectionCard(text.title.isEmpty ? nil : text.title) {
+                            Text(text.meta)
                                 .font(.caption)
                                 .foregroundStyle(Tokens.textSecondary)
-                            Text(clip.lines.first?.hanzi ?? "")
-                                .font(.title3)
-                                .foregroundStyle(Tokens.textPrimary)
-                            Text(clip.lines.first?.en ?? "")
-                                .font(.caption)
-                                .foregroundStyle(Tokens.textSecondary)
+                            if !text.line.isEmpty {
+                                if script == .pinyin {
+                                    TonePinyinText(
+                                        pinyin: text.line,
+                                        font: .title3,
+                                        showColors: toneColors
+                                    )
+                                } else {
+                                    Text(text.line)
+                                        .font(.title3)
+                                        .foregroundStyle(Tokens.textPrimary)
+                                }
+                            }
+                            if !text.english.isEmpty {
+                                Text(text.english)
+                                    .font(.caption)
+                                    .foregroundStyle(Tokens.textSecondary)
+                            }
                             HStack {
                                 Button {
                                     environment.tts.speakSequence(clip.lines.map(\.hanzi), rate: 0.45) { _ in } completion: {}

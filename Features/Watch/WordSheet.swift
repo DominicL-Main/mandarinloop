@@ -18,14 +18,22 @@ struct WordSheet: View {
 
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.studyScript) private var script
 
     @State private var addedCount: Int? = nil
     @State private var justKnown = false
 
     private var charset: ChineseCharset { environment.preferences.value.charset }
+    private var toneColors: Bool { environment.preferences.value.toneColors }
     private var shownHanzi: String { charset == .traditional ? lemma.hanziTrad : lemma.hanzi }
-    private var examples: [DictionaryExample] { environment.examples(for: lemma.id) }
+    private var shownWord: String { StudyText.word(lemma, script: script, traditional: charset == .traditional) }
+    private var shownGloss: String { StudyText.note(lemma.gloss, script: script) }
     private var isKnown: Bool { environment.isKnown(lemmaID: lemma.id) }
+    private var examples: [DictionaryExample] {
+        let all = environment.examples(for: lemma.id)
+        guard script == .pinyin else { return all }
+        return all.filter { !StudyText.line($0.line, script: .pinyin).isEmpty }
+    }
 
     var body: some View {
         NavigationStack {
@@ -62,21 +70,33 @@ struct WordSheet: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: Tokens.space2) {
             HStack(alignment: .firstTextBaseline, spacing: Tokens.space3) {
-                Text(shownHanzi)
-                    .font(.system(size: 64, weight: .medium))
-                    .foregroundStyle(Tokens.textPrimary)
+                if script == .pinyin {
+                    if !shownWord.isEmpty {
+                        TonePinyinText(
+                            pinyin: shownWord,
+                            font: .system(size: 40, weight: .medium),
+                            showColors: toneColors
+                        )
+                    }
+                } else {
+                    Text(shownHanzi)
+                        .font(.system(size: 64, weight: .medium))
+                        .foregroundStyle(Tokens.textPrimary)
+                }
                 if isKnown || justKnown {
                     Label("Known", systemImage: "checkmark.seal.fill")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Tokens.success)
                 }
             }
-            TonePinyinText(
-                pinyin: lemma.pinyin,
-                font: .title2,
-                showColors: environment.preferences.value.toneColors
-            )
-            Text(lemma.gloss.isEmpty ? "No definition yet." : lemma.gloss)
+            if script == .hanzi {
+                TonePinyinText(
+                    pinyin: lemma.pinyin,
+                    font: .title2,
+                    showColors: toneColors
+                )
+            }
+            Text(shownGloss.isEmpty ? "No definition yet." : shownGloss)
                 .font(.body)
                 .foregroundStyle(Tokens.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -109,17 +129,28 @@ struct WordSheet: View {
     }
 
     private func contextLine(_ line: ClipLine) -> some View {
-        VStack(alignment: .leading, spacing: Tokens.space2) {
+        let pinyin = StudyText.line(line, script: .pinyin)
+        return VStack(alignment: .leading, spacing: Tokens.space2) {
             Text("From this clip")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Tokens.textSecondary)
-            Text(environment.preferences.value.charset == .traditional ? line.hanziTrad : line.hanzi)
-                .font(.title3)
-                .foregroundStyle(Tokens.textPrimary)
-            Text(line.pinyin)
-                .font(.subheadline)
-                .foregroundStyle(Tokens.textSecondary)
-            Text(line.en)
+            if script == .pinyin {
+                if !pinyin.isEmpty {
+                    TonePinyinText(
+                        pinyin: pinyin,
+                        font: .title3,
+                        showColors: toneColors
+                    )
+                }
+            } else {
+                Text(charset == .traditional ? line.hanziTrad : line.hanzi)
+                    .font(.title3)
+                    .foregroundStyle(Tokens.textPrimary)
+                Text(line.pinyin)
+                    .font(.subheadline)
+                    .foregroundStyle(Tokens.textSecondary)
+            }
+            Text(StudyText.note(line.en, script: script))
                 .font(.subheadline)
                 .foregroundStyle(Tokens.textSecondary)
             HStack {
@@ -185,10 +216,18 @@ struct WordSheet: View {
                         environment.tts.speak(example.line.hanzi, rate: 0.44)
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(example.line.hanzi)
-                                .font(.body.weight(.medium))
-                                .foregroundStyle(Tokens.textPrimary)
-                            Text(example.line.en)
+                            if script == .pinyin {
+                                TonePinyinText(
+                                    pinyin: StudyText.line(example.line, script: .pinyin),
+                                    font: .body.weight(.medium),
+                                    showColors: toneColors
+                                )
+                            } else {
+                                Text(example.line.hanzi)
+                                    .font(.body.weight(.medium))
+                                    .foregroundStyle(Tokens.textPrimary)
+                            }
+                            Text(StudyText.note(example.line.en, script: script))
                                 .font(.caption)
                                 .foregroundStyle(Tokens.textSecondary)
                                 .multilineTextAlignment(.leading)

@@ -1,9 +1,11 @@
 # Plan — listen-and-speak mode (no characters)
 
-**Status:** phase 1 code complete. The mode type, the pinyin display helper,
-the preference migration test, the Settings picker and the onboarding choice
-are in. The learning screens are unchanged. CI is the gate; this machine has no
-Swift toolchain.
+**Status:** phase 2 code complete. Watch and Review use the pinyin display helper:
+pinyin token chips, the word sheet, the Watch quick check, review faces, the
+source line, deck rows, the deck CSV, the dictionary sheet, saved clip rows in
+Me and the JSON export. The `studyScript` environment key is set once at the
+app root. Full mode keeps the stored text. Learn remains. CI is the gate; this
+machine has no Swift toolchain.
 
 **Date:** 2026-12-13
 
@@ -515,6 +517,17 @@ Phase 1 code status on 2026-12-13: `LearningMode`, `StudyScript`, `StudyText`,
 the preference migration test, the Settings picker and the onboarding choice
 are in. The learning screens are unchanged. CI is the gate.
 
+Phase 2 status on 2026-12-13: the `studyScript` environment key, pinyin token
+chips, the word sheet, the Watch quick check, `PinyinCloze`, review faces, the
+source line, deck rows, the deck CSV, the dictionary sheet, saved clip rows in
+Me and the JSON export are in. Learn, placement, Tone Lab, the pinyin chart and
+Speak are not.
+The pinyin and full-mode checks run in CI on the phase 2 pull request.
+Pinyin mode hides any gloss, title or English line that still holds a
+character, and a stale cloze card shows only the blank. The JSON export writes
+the pinyin and English card text in pinyin mode and keeps the stored text in
+full mode.
+
 Do not ship a user-facing or TestFlight build before the phase 4 gate. Phases
 1–3 would expose the choice while Speak still shows hanzi.
 
@@ -569,7 +582,7 @@ A mode with no pinyin or no English is a different project. Do not mix the rules
 
 - [ ] The rule in §1 is unchanged and enforced by one display helper.
 - [x] Onboarding and Settings both set and show the mode.
-- [ ] An old preferences file decodes with no reset (test).
+- [x] An old preferences file decodes with no reset (test).
 - [ ] Pinyin with tone marks is visible wherever a word or line appears.
 - [ ] No hanzi on any screen or in any export in this mode, including
       onboarding, placement, Review source lines, Tone Lab, the pinyin chart,
