@@ -5,50 +5,3508 @@
     "title": "Ordering noodles",
     "level": 1,
     "topic": "food",
-    "durationMs": 24000,
-    "media": { "kind": "textCard", "url": null, "sha256": null, "bytes": 0 },
+    "durationMs": 6510,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
     "creator": "Self-produced",
-    "license": { "id": "own", "attribution": "" },
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
     "isSeed": true,
     "lines": [
       {
         "id": "clip_0001_l1",
         "idx": 0,
-        "startMs": 500,
-        "endMs": 2800,
+        "startMs": 300,
+        "endMs": 1830,
         "hanzi": "你想吃什么？",
         "hanziTrad": "你想吃什麼？",
-        "pinyin": "nǐ xiǎng chī shénme?",
+        "pinyin": "nǐ xiǎng chī shénme",
         "en": "What do you want to eat?",
         "tokens": [
-          { "s": "你", "st": "你", "p": "nǐ", "lemma": 1001, "t": 500, "e": 900 },
-          { "s": "想", "st": "想", "p": "xiǎng", "lemma": 1002, "t": 900, "e": 1300 },
-          { "s": "吃", "st": "吃", "p": "chī", "lemma": 1003, "t": 1300, "e": 1700 },
-          { "s": "什么", "st": "什麼", "p": "shénme", "lemma": 1004, "t": 1700, "e": 2500 },
-          { "s": "？", "st": "？", "p": "", "lemma": null, "t": 2500, "e": 2800 }
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "想",
+            "st": "想",
+            "p": "xiǎng",
+            "lemma": 1002,
+            "t": 660,
+            "e": 1020
+          },
+          {
+            "s": "吃",
+            "st": "吃",
+            "p": "chī",
+            "lemma": 1003,
+            "t": 1020,
+            "e": 1380
+          },
+          {
+            "s": "什么",
+            "st": "什麼",
+            "p": "shénme",
+            "lemma": 1004,
+            "t": 1380,
+            "e": 1740
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 1740,
+            "e": 1830
+          }
         ],
-        "refF0": null
+        "refF0": null,
+        "needsReview": false
       },
       {
         "id": "clip_0001_l2",
         "idx": 1,
-        "startMs": 2800,
-        "endMs": 6200,
+        "startMs": 2090,
+        "endMs": 3260,
         "hanzi": "我要面条。",
         "hanziTrad": "我要麵條。",
-        "pinyin": "wǒ yào miàntiáo.",
+        "pinyin": "wǒ yào miàntiáo",
         "en": "I want noodles.",
         "tokens": [
-          { "s": "我", "st": "我", "p": "wǒ", "lemma": 1007, "t": 2800, "e": 3200 },
-          { "s": "要", "st": "要", "p": "yào", "lemma": null, "t": 3200, "e": 3700 },
-          { "s": "面条", "st": "麵條", "p": "miàntiáo", "lemma": 1012, "t": 3700, "e": 4600 },
-          { "s": "。", "st": "。", "p": "", "lemma": null, "t": 4600, "e": 4600 }
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 2090,
+            "e": 2450
+          },
+          {
+            "s": "要",
+            "st": "要",
+            "p": "yào",
+            "lemma": 1056,
+            "t": 2450,
+            "e": 2810
+          },
+          {
+            "s": "面条",
+            "st": "麵條",
+            "p": "miàntiáo",
+            "lemma": 1012,
+            "t": 2810,
+            "e": 3170
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 3170,
+            "e": 3260
+          }
         ],
-        "refF0": null
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0001_l3",
+        "idx": 2,
+        "startMs": 3520,
+        "endMs": 5050,
+        "hanzi": "你要喝水吗？",
+        "hanziTrad": "你要喝水嗎？",
+        "pinyin": "nǐ yào hēshuǐ ma",
+        "en": "Do you want water?",
+        "tokens": [
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 3520,
+            "e": 3880
+          },
+          {
+            "s": "要",
+            "st": "要",
+            "p": "yào",
+            "lemma": 1056,
+            "t": 3880,
+            "e": 4240
+          },
+          {
+            "s": "喝水",
+            "st": "喝水",
+            "p": "hēshuǐ",
+            "lemma": 1100,
+            "t": 4240,
+            "e": 4600
+          },
+          {
+            "s": "吗",
+            "st": "嗎",
+            "p": "ma",
+            "lemma": 1238,
+            "t": 4600,
+            "e": 4960
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 4960,
+            "e": 5050
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0001_l4",
+        "idx": 3,
+        "startMs": 5310,
+        "endMs": 6210,
+        "hanzi": "好的，谢谢。",
+        "hanziTrad": "好的，謝謝。",
+        "pinyin": "hǎode xièxie",
+        "en": "Okay, thanks.",
+        "tokens": [
+          {
+            "s": "好的",
+            "st": "好的",
+            "p": "hǎode",
+            "lemma": 1275,
+            "t": 5310,
+            "e": 5670
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 5670,
+            "e": 5760
+          },
+          {
+            "s": "谢谢",
+            "st": "謝謝",
+            "p": "xièxie",
+            "lemma": 1010,
+            "t": 5760,
+            "e": 6120
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 6120,
+            "e": 6210
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
       }
     ],
     "quiz": [
-      { "type": "cloze", "lineId": "clip_0001_l1", "tokenIndex": 2, "distractors": [1005, 1013] }
+      {
+        "type": "cloze",
+        "lineId": "clip_0001_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1007,
+          1015
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0002",
+    "version": 1,
+    "title": "Saying hello",
+    "level": 1,
+    "topic": "greetings",
+    "durationMs": 6510,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0002_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 750,
+        "hanzi": "你好！",
+        "hanziTrad": "你好！",
+        "pinyin": "nǐhǎo",
+        "en": "Hello!",
+        "tokens": [
+          {
+            "s": "你好",
+            "st": "你好",
+            "p": "nǐhǎo",
+            "lemma": 1266,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "！",
+            "st": "！",
+            "p": "",
+            "lemma": null,
+            "t": 660,
+            "e": 750
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0002_l2",
+        "idx": 1,
+        "startMs": 1010,
+        "endMs": 2990,
+        "hanzi": "你好！你叫什么名字？",
+        "hanziTrad": "你好！你叫什麼名字？",
+        "pinyin": "nǐhǎo nǐ jiào shénme míngzì",
+        "en": "Hello! What is your name?",
+        "tokens": [
+          {
+            "s": "你好",
+            "st": "你好",
+            "p": "nǐhǎo",
+            "lemma": 1266,
+            "t": 1010,
+            "e": 1370
+          },
+          {
+            "s": "！",
+            "st": "！",
+            "p": "",
+            "lemma": null,
+            "t": 1370,
+            "e": 1460
+          },
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 1460,
+            "e": 1820
+          },
+          {
+            "s": "叫",
+            "st": "叫",
+            "p": "jiào",
+            "lemma": 1074,
+            "t": 1820,
+            "e": 2180
+          },
+          {
+            "s": "什么",
+            "st": "什麼",
+            "p": "shénme",
+            "lemma": 1004,
+            "t": 2180,
+            "e": 2540
+          },
+          {
+            "s": "名字",
+            "st": "名字",
+            "p": "míngzì",
+            "lemma": 1033,
+            "t": 2540,
+            "e": 2900
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 2900,
+            "e": 2990
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0002_l3",
+        "idx": 2,
+        "startMs": 3250,
+        "endMs": 4420,
+        "hanzi": "我叫小明。",
+        "hanziTrad": "我叫小明。",
+        "pinyin": "wǒ jiào Xiǎomíng",
+        "en": "My name is Xiaoming.",
+        "tokens": [
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 3250,
+            "e": 3610
+          },
+          {
+            "s": "叫",
+            "st": "叫",
+            "p": "jiào",
+            "lemma": 1074,
+            "t": 3610,
+            "e": 3970
+          },
+          {
+            "s": "小明",
+            "st": "小明",
+            "p": "Xiǎomíng",
+            "lemma": 1901,
+            "t": 3970,
+            "e": 4330
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 4330,
+            "e": 4420
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0002_l4",
+        "idx": 3,
+        "startMs": 4680,
+        "endMs": 6210,
+        "hanzi": "很高兴认识你。",
+        "hanziTrad": "很高興認識你。",
+        "pinyin": "hěn gāoxìng rènshi nǐ",
+        "en": "Nice to meet you.",
+        "tokens": [
+          {
+            "s": "很",
+            "st": "很",
+            "p": "hěn",
+            "lemma": 1018,
+            "t": 4680,
+            "e": 5040
+          },
+          {
+            "s": "高兴",
+            "st": "高興",
+            "p": "gāoxìng",
+            "lemma": 1208,
+            "t": 5040,
+            "e": 5400
+          },
+          {
+            "s": "认识",
+            "st": "認識",
+            "p": "rènshi",
+            "lemma": 1073,
+            "t": 5400,
+            "e": 5760
+          },
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 5760,
+            "e": 6120
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 6120,
+            "e": 6210
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0002_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1014,
+          1267
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0003",
+    "version": 1,
+    "title": "Telling the time",
+    "level": 1,
+    "topic": "daily",
+    "durationMs": 7230,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0003_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 1470,
+        "hanzi": "现在几点？",
+        "hanziTrad": "現在幾點？",
+        "pinyin": "xiànzài jǐ diǎn",
+        "en": "What time is it now?",
+        "tokens": [
+          {
+            "s": "现在",
+            "st": "現在",
+            "p": "xiànzài",
+            "lemma": 1281,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "几",
+            "st": "幾",
+            "p": "jǐ",
+            "lemma": 1262,
+            "t": 660,
+            "e": 1020
+          },
+          {
+            "s": "点",
+            "st": "點",
+            "p": "diǎn",
+            "lemma": 1170,
+            "t": 1020,
+            "e": 1380
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 1380,
+            "e": 1470
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0003_l2",
+        "idx": 1,
+        "startMs": 1730,
+        "endMs": 2900,
+        "hanzi": "现在三点。",
+        "hanziTrad": "現在三點。",
+        "pinyin": "xiànzài sān diǎn",
+        "en": "It is three o'clock.",
+        "tokens": [
+          {
+            "s": "现在",
+            "st": "現在",
+            "p": "xiànzài",
+            "lemma": 1281,
+            "t": 1730,
+            "e": 2090
+          },
+          {
+            "s": "三",
+            "st": "三",
+            "p": "sān",
+            "lemma": 1249,
+            "t": 2090,
+            "e": 2450
+          },
+          {
+            "s": "点",
+            "st": "點",
+            "p": "diǎn",
+            "lemma": 1170,
+            "t": 2450,
+            "e": 2810
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 2810,
+            "e": 2900
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0003_l3",
+        "idx": 2,
+        "startMs": 3160,
+        "endMs": 5860,
+        "hanzi": "我们四点去吃饭，好吗？",
+        "hanziTrad": "我們四點去吃飯，好嗎？",
+        "pinyin": "wǒmen sì diǎn qù chīfàn hǎo ma",
+        "en": "Let's eat at four, okay?",
+        "tokens": [
+          {
+            "s": "我们",
+            "st": "我們",
+            "p": "wǒmen",
+            "lemma": 1023,
+            "t": 3160,
+            "e": 3520
+          },
+          {
+            "s": "四",
+            "st": "四",
+            "p": "sì",
+            "lemma": 1250,
+            "t": 3520,
+            "e": 3880
+          },
+          {
+            "s": "点",
+            "st": "點",
+            "p": "diǎn",
+            "lemma": 1170,
+            "t": 3880,
+            "e": 4240
+          },
+          {
+            "s": "去",
+            "st": "去",
+            "p": "qù",
+            "lemma": 1053,
+            "t": 4240,
+            "e": 4600
+          },
+          {
+            "s": "吃饭",
+            "st": "吃飯",
+            "p": "chīfàn",
+            "lemma": 1099,
+            "t": 4600,
+            "e": 4960
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 4960,
+            "e": 5050
+          },
+          {
+            "s": "好",
+            "st": "好",
+            "p": "hǎo",
+            "lemma": 1006,
+            "t": 5050,
+            "e": 5410
+          },
+          {
+            "s": "吗",
+            "st": "嗎",
+            "p": "ma",
+            "lemma": 1238,
+            "t": 5410,
+            "e": 5770
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 5770,
+            "e": 5860
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0003_l4",
+        "idx": 3,
+        "startMs": 6120,
+        "endMs": 6930,
+        "hanzi": "好啊！",
+        "hanziTrad": "好啊！",
+        "pinyin": "hǎo a",
+        "en": "Sure!",
+        "tokens": [
+          {
+            "s": "好",
+            "st": "好",
+            "p": "hǎo",
+            "lemma": 1006,
+            "t": 6120,
+            "e": 6480
+          },
+          {
+            "s": "啊",
+            "st": "啊",
+            "p": "a",
+            "lemma": 1241,
+            "t": 6480,
+            "e": 6840
+          },
+          {
+            "s": "！",
+            "st": "！",
+            "p": "",
+            "lemma": null,
+            "t": 6840,
+            "e": 6930
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0003_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1012,
+          1013
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0004",
+    "version": 1,
+    "title": "At the market",
+    "level": 1,
+    "topic": "shopping",
+    "durationMs": 6780,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0004_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 1470,
+        "hanzi": "苹果多少钱？",
+        "hanziTrad": "蘋果多少錢？",
+        "pinyin": "píngguǒ duōshao qián",
+        "en": "How much are the apples?",
+        "tokens": [
+          {
+            "s": "苹果",
+            "st": "蘋果",
+            "p": "píngguǒ",
+            "lemma": 1122,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "多少",
+            "st": "多少",
+            "p": "duōshao",
+            "lemma": 1015,
+            "t": 660,
+            "e": 1020
+          },
+          {
+            "s": "钱",
+            "st": "錢",
+            "p": "qián",
+            "lemma": 1131,
+            "t": 1020,
+            "e": 1380
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 1380,
+            "e": 1470
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0004_l2",
+        "idx": 1,
+        "startMs": 1730,
+        "endMs": 2900,
+        "hanzi": "五块钱。",
+        "hanziTrad": "五塊錢。",
+        "pinyin": "wǔ kuài qián",
+        "en": "Five yuan.",
+        "tokens": [
+          {
+            "s": "五",
+            "st": "五",
+            "p": "wǔ",
+            "lemma": 1251,
+            "t": 1730,
+            "e": 2090
+          },
+          {
+            "s": "块",
+            "st": "塊",
+            "p": "kuài",
+            "lemma": 1132,
+            "t": 2090,
+            "e": 2450
+          },
+          {
+            "s": "钱",
+            "st": "錢",
+            "p": "qián",
+            "lemma": 1131,
+            "t": 2450,
+            "e": 2810
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 2810,
+            "e": 2900
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0004_l3",
+        "idx": 2,
+        "startMs": 3160,
+        "endMs": 4330,
+        "hanzi": "太贵了！",
+        "hanziTrad": "太貴了！",
+        "pinyin": "tài guì le",
+        "en": "Too expensive!",
+        "tokens": [
+          {
+            "s": "太",
+            "st": "太",
+            "p": "tài",
+            "lemma": 1218,
+            "t": 3160,
+            "e": 3520
+          },
+          {
+            "s": "贵",
+            "st": "貴",
+            "p": "guì",
+            "lemma": 1205,
+            "t": 3520,
+            "e": 3880
+          },
+          {
+            "s": "了",
+            "st": "了",
+            "p": "le",
+            "lemma": 1243,
+            "t": 3880,
+            "e": 4240
+          },
+          {
+            "s": "！",
+            "st": "！",
+            "p": "",
+            "lemma": null,
+            "t": 4240,
+            "e": 4330
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0004_l4",
+        "idx": 3,
+        "startMs": 4590,
+        "endMs": 6480,
+        "hanzi": "那给你四块。",
+        "hanziTrad": "那給你四塊。",
+        "pinyin": "nà gěi nǐ sì kuài",
+        "en": "Then I'll give you four yuan.",
+        "tokens": [
+          {
+            "s": "那",
+            "st": "那",
+            "p": "nà",
+            "lemma": 1031,
+            "t": 4590,
+            "e": 4950
+          },
+          {
+            "s": "给",
+            "st": "給",
+            "p": "gěi",
+            "lemma": 1088,
+            "t": 4950,
+            "e": 5310
+          },
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 5310,
+            "e": 5670
+          },
+          {
+            "s": "四",
+            "st": "四",
+            "p": "sì",
+            "lemma": 1250,
+            "t": 5670,
+            "e": 6030
+          },
+          {
+            "s": "块",
+            "st": "塊",
+            "p": "kuài",
+            "lemma": 1132,
+            "t": 6030,
+            "e": 6390
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 6390,
+            "e": 6480
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0004_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1012,
+          1013
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0005",
+    "version": 1,
+    "title": "The weather",
+    "level": 1,
+    "topic": "weather",
+    "durationMs": 8310,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0005_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 1830,
+        "hanzi": "今天天气很好。",
+        "hanziTrad": "今天天氣很好。",
+        "pinyin": "jīntiān tiānqì hěn hǎo",
+        "en": "The weather is nice today.",
+        "tokens": [
+          {
+            "s": "今天",
+            "st": "今天",
+            "p": "jīntiān",
+            "lemma": 1282,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "天气",
+            "st": "天氣",
+            "p": "tiānqì",
+            "lemma": 1179,
+            "t": 660,
+            "e": 1020
+          },
+          {
+            "s": "很",
+            "st": "很",
+            "p": "hěn",
+            "lemma": 1018,
+            "t": 1020,
+            "e": 1380
+          },
+          {
+            "s": "好",
+            "st": "好",
+            "p": "hǎo",
+            "lemma": 1006,
+            "t": 1380,
+            "e": 1740
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 1740,
+            "e": 1830
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0005_l2",
+        "idx": 1,
+        "startMs": 2090,
+        "endMs": 3620,
+        "hanzi": "明天会下雨吗？",
+        "hanziTrad": "明天會下雨嗎？",
+        "pinyin": "míngtiān huì xiàyǔ ma",
+        "en": "Will it rain tomorrow?",
+        "tokens": [
+          {
+            "s": "明天",
+            "st": "明天",
+            "p": "míngtiān",
+            "lemma": 1283,
+            "t": 2090,
+            "e": 2450
+          },
+          {
+            "s": "会",
+            "st": "會",
+            "p": "huì",
+            "lemma": 1057,
+            "t": 2450,
+            "e": 2810
+          },
+          {
+            "s": "下雨",
+            "st": "下雨",
+            "p": "xiàyǔ",
+            "lemma": 1101,
+            "t": 2810,
+            "e": 3170
+          },
+          {
+            "s": "吗",
+            "st": "嗎",
+            "p": "ma",
+            "lemma": 1238,
+            "t": 3170,
+            "e": 3530
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 3530,
+            "e": 3620
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0005_l3",
+        "idx": 2,
+        "startMs": 3880,
+        "endMs": 5860,
+        "hanzi": "不会，明天很热。",
+        "hanziTrad": "不會，明天很熱。",
+        "pinyin": "bù huì míngtiān hěn rè",
+        "en": "No, tomorrow will be hot.",
+        "tokens": [
+          {
+            "s": "不",
+            "st": "不",
+            "p": "bù",
+            "lemma": 1009,
+            "t": 3880,
+            "e": 4240
+          },
+          {
+            "s": "会",
+            "st": "會",
+            "p": "huì",
+            "lemma": 1057,
+            "t": 4240,
+            "e": 4600
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 4600,
+            "e": 4690
+          },
+          {
+            "s": "明天",
+            "st": "明天",
+            "p": "míngtiān",
+            "lemma": 1283,
+            "t": 4690,
+            "e": 5050
+          },
+          {
+            "s": "很",
+            "st": "很",
+            "p": "hěn",
+            "lemma": 1018,
+            "t": 5050,
+            "e": 5410
+          },
+          {
+            "s": "热",
+            "st": "熱",
+            "p": "rè",
+            "lemma": 1201,
+            "t": 5410,
+            "e": 5770
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 5770,
+            "e": 5860
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0005_l4",
+        "idx": 3,
+        "startMs": 6120,
+        "endMs": 8010,
+        "hanzi": "那我们去公园吧。",
+        "hanziTrad": "那我們去公園吧。",
+        "pinyin": "nà wǒmen qù gōngyuán ba",
+        "en": "Then let's go to the park.",
+        "tokens": [
+          {
+            "s": "那",
+            "st": "那",
+            "p": "nà",
+            "lemma": 1031,
+            "t": 6120,
+            "e": 6480
+          },
+          {
+            "s": "我们",
+            "st": "我們",
+            "p": "wǒmen",
+            "lemma": 1023,
+            "t": 6480,
+            "e": 6840
+          },
+          {
+            "s": "去",
+            "st": "去",
+            "p": "qù",
+            "lemma": 1053,
+            "t": 6840,
+            "e": 7200
+          },
+          {
+            "s": "公园",
+            "st": "公園",
+            "p": "gōngyuán",
+            "lemma": 1161,
+            "t": 7200,
+            "e": 7560
+          },
+          {
+            "s": "吧",
+            "st": "吧",
+            "p": "ba",
+            "lemma": 1240,
+            "t": 7560,
+            "e": 7920
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 7920,
+            "e": 8010
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0005_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1012,
+          1013
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0006",
+    "version": 1,
+    "title": "My family",
+    "level": 1,
+    "topic": "family",
+    "durationMs": 8940,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0006_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 2550,
+        "hanzi": "你家有几口人？",
+        "hanziTrad": "你家有幾口人？",
+        "pinyin": "nǐ jiā yǒu jǐ kǒu rén",
+        "en": "How many people are in your family?",
+        "tokens": [
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "家",
+            "st": "家",
+            "p": "jiā",
+            "lemma": 1043,
+            "t": 660,
+            "e": 1020
+          },
+          {
+            "s": "有",
+            "st": "有",
+            "p": "yǒu",
+            "lemma": 1050,
+            "t": 1020,
+            "e": 1380
+          },
+          {
+            "s": "几",
+            "st": "幾",
+            "p": "jǐ",
+            "lemma": 1262,
+            "t": 1380,
+            "e": 1740
+          },
+          {
+            "s": "口",
+            "st": "口",
+            "p": "kǒu",
+            "lemma": 1188,
+            "t": 1740,
+            "e": 2100
+          },
+          {
+            "s": "人",
+            "st": "人",
+            "p": "rén",
+            "lemma": 1032,
+            "t": 2100,
+            "e": 2460
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 2460,
+            "e": 2550
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0006_l2",
+        "idx": 1,
+        "startMs": 2810,
+        "endMs": 5060,
+        "hanzi": "我家有四口人。",
+        "hanziTrad": "我家有四口人。",
+        "pinyin": "wǒ jiā yǒu sì kǒu rén",
+        "en": "There are four people in my family.",
+        "tokens": [
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 2810,
+            "e": 3170
+          },
+          {
+            "s": "家",
+            "st": "家",
+            "p": "jiā",
+            "lemma": 1043,
+            "t": 3170,
+            "e": 3530
+          },
+          {
+            "s": "有",
+            "st": "有",
+            "p": "yǒu",
+            "lemma": 1050,
+            "t": 3530,
+            "e": 3890
+          },
+          {
+            "s": "四",
+            "st": "四",
+            "p": "sì",
+            "lemma": 1250,
+            "t": 3890,
+            "e": 4250
+          },
+          {
+            "s": "口",
+            "st": "口",
+            "p": "kǒu",
+            "lemma": 1188,
+            "t": 4250,
+            "e": 4610
+          },
+          {
+            "s": "人",
+            "st": "人",
+            "p": "rén",
+            "lemma": 1032,
+            "t": 4610,
+            "e": 4970
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 4970,
+            "e": 5060
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0006_l3",
+        "idx": 2,
+        "startMs": 5320,
+        "endMs": 7210,
+        "hanzi": "这是我的妈妈。",
+        "hanziTrad": "這是我的媽媽。",
+        "pinyin": "zhè shì wǒ de māmā",
+        "en": "This is my mother.",
+        "tokens": [
+          {
+            "s": "这",
+            "st": "這",
+            "p": "zhè",
+            "lemma": 1030,
+            "t": 5320,
+            "e": 5680
+          },
+          {
+            "s": "是",
+            "st": "是",
+            "p": "shì",
+            "lemma": 1008,
+            "t": 5680,
+            "e": 6040
+          },
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 6040,
+            "e": 6400
+          },
+          {
+            "s": "的",
+            "st": "的",
+            "p": "de",
+            "lemma": 1242,
+            "t": 6400,
+            "e": 6760
+          },
+          {
+            "s": "妈妈",
+            "st": "媽媽",
+            "p": "māmā",
+            "lemma": 1035,
+            "t": 6760,
+            "e": 7120
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 7120,
+            "e": 7210
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0006_l4",
+        "idx": 3,
+        "startMs": 7470,
+        "endMs": 8640,
+        "hanzi": "她很好。",
+        "hanziTrad": "她很好。",
+        "pinyin": "tā hěn hǎo",
+        "en": "She is very kind.",
+        "tokens": [
+          {
+            "s": "她",
+            "st": "她",
+            "p": "tā",
+            "lemma": 1022,
+            "t": 7470,
+            "e": 7830
+          },
+          {
+            "s": "很",
+            "st": "很",
+            "p": "hěn",
+            "lemma": 1018,
+            "t": 7830,
+            "e": 8190
+          },
+          {
+            "s": "好",
+            "st": "好",
+            "p": "hǎo",
+            "lemma": 1006,
+            "t": 8190,
+            "e": 8550
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 8550,
+            "e": 8640
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0006_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1004,
+          1007
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0007",
+    "version": 1,
+    "title": "At school",
+    "level": 1,
+    "topic": "study",
+    "durationMs": 7950,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0007_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 1830,
+        "hanzi": "你是学生吗？",
+        "hanziTrad": "你是學生嗎？",
+        "pinyin": "nǐ shì xuéshēng ma",
+        "en": "Are you a student?",
+        "tokens": [
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "是",
+            "st": "是",
+            "p": "shì",
+            "lemma": 1008,
+            "t": 660,
+            "e": 1020
+          },
+          {
+            "s": "学生",
+            "st": "學生",
+            "p": "xuéshēng",
+            "lemma": 1047,
+            "t": 1020,
+            "e": 1380
+          },
+          {
+            "s": "吗",
+            "st": "嗎",
+            "p": "ma",
+            "lemma": 1238,
+            "t": 1380,
+            "e": 1740
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 1740,
+            "e": 1830
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0007_l2",
+        "idx": 1,
+        "startMs": 2090,
+        "endMs": 3710,
+        "hanzi": "是，我学汉语。",
+        "hanziTrad": "是，我學漢語。",
+        "pinyin": "shì wǒ xué Hànyǔ",
+        "en": "Yes, I study Chinese.",
+        "tokens": [
+          {
+            "s": "是",
+            "st": "是",
+            "p": "shì",
+            "lemma": 1008,
+            "t": 2090,
+            "e": 2450
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 2450,
+            "e": 2540
+          },
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 2540,
+            "e": 2900
+          },
+          {
+            "s": "学",
+            "st": "學",
+            "p": "xué",
+            "lemma": 1067,
+            "t": 2900,
+            "e": 3260
+          },
+          {
+            "s": "汉语",
+            "st": "漢語",
+            "p": "Hànyǔ",
+            "lemma": 1185,
+            "t": 3260,
+            "e": 3620
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 3620,
+            "e": 3710
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0007_l3",
+        "idx": 2,
+        "startMs": 3970,
+        "endMs": 5860,
+        "hanzi": "你的老师是谁？",
+        "hanziTrad": "你的老師是誰？",
+        "pinyin": "nǐ de lǎoshī shì shéi",
+        "en": "Who is your teacher?",
+        "tokens": [
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 3970,
+            "e": 4330
+          },
+          {
+            "s": "的",
+            "st": "的",
+            "p": "de",
+            "lemma": 1242,
+            "t": 4330,
+            "e": 4690
+          },
+          {
+            "s": "老师",
+            "st": "老師",
+            "p": "lǎoshī",
+            "lemma": 1046,
+            "t": 4690,
+            "e": 5050
+          },
+          {
+            "s": "是",
+            "st": "是",
+            "p": "shì",
+            "lemma": 1008,
+            "t": 5050,
+            "e": 5410
+          },
+          {
+            "s": "谁",
+            "st": "誰",
+            "p": "shéi",
+            "lemma": 1027,
+            "t": 5410,
+            "e": 5770
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 5770,
+            "e": 5860
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0007_l4",
+        "idx": 3,
+        "startMs": 6120,
+        "endMs": 7650,
+        "hanzi": "王老师很好。",
+        "hanziTrad": "王老師很好。",
+        "pinyin": "Wáng lǎoshī hěn hǎo",
+        "en": "Teacher Wang is very good.",
+        "tokens": [
+          {
+            "s": "王",
+            "st": "王",
+            "p": "Wáng",
+            "lemma": 1902,
+            "t": 6120,
+            "e": 6480
+          },
+          {
+            "s": "老师",
+            "st": "老師",
+            "p": "lǎoshī",
+            "lemma": 1046,
+            "t": 6480,
+            "e": 6840
+          },
+          {
+            "s": "很",
+            "st": "很",
+            "p": "hěn",
+            "lemma": 1018,
+            "t": 6840,
+            "e": 7200
+          },
+          {
+            "s": "好",
+            "st": "好",
+            "p": "hǎo",
+            "lemma": 1006,
+            "t": 7200,
+            "e": 7560
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 7560,
+            "e": 7650
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0007_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1004,
+          1007
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0008",
+    "version": 1,
+    "title": "Asking the way",
+    "level": 1,
+    "topic": "travel",
+    "durationMs": 8070,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0008_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 2310,
+        "hanzi": "请问，去火车站怎么走？",
+        "hanziTrad": "請問，去火車站怎麼走？",
+        "pinyin": "qǐngwèn qù huǒchēzhàn zěnme zǒu",
+        "en": "Excuse me, how do I get to the train station?",
+        "tokens": [
+          {
+            "s": "请问",
+            "st": "請問",
+            "p": "qǐngwèn",
+            "lemma": 1014,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 660,
+            "e": 750
+          },
+          {
+            "s": "去",
+            "st": "去",
+            "p": "qù",
+            "lemma": 1053,
+            "t": 750,
+            "e": 1110
+          },
+          {
+            "s": "火车站",
+            "st": "火車站",
+            "p": "huǒchēzhàn",
+            "lemma": 1153,
+            "t": 1110,
+            "e": 1500
+          },
+          {
+            "s": "怎么",
+            "st": "怎麼",
+            "p": "zěnme",
+            "lemma": 1285,
+            "t": 1500,
+            "e": 1860
+          },
+          {
+            "s": "走",
+            "st": "走",
+            "p": "zǒu",
+            "lemma": 1084,
+            "t": 1860,
+            "e": 2220
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 2220,
+            "e": 2310
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0008_l2",
+        "idx": 1,
+        "startMs": 2570,
+        "endMs": 4100,
+        "hanzi": "一直往前走。",
+        "hanziTrad": "一直往前走。",
+        "pinyin": "yīzhí wǎng qián zǒu",
+        "en": "Go straight ahead.",
+        "tokens": [
+          {
+            "s": "一直",
+            "st": "一直",
+            "p": "yīzhí",
+            "lemma": 1228,
+            "t": 2570,
+            "e": 2930
+          },
+          {
+            "s": "往",
+            "st": "往",
+            "p": "wǎng",
+            "lemma": 1277,
+            "t": 2930,
+            "e": 3290
+          },
+          {
+            "s": "前",
+            "st": "前",
+            "p": "qián",
+            "lemma": 1278,
+            "t": 3290,
+            "e": 3650
+          },
+          {
+            "s": "走",
+            "st": "走",
+            "p": "zǒu",
+            "lemma": 1084,
+            "t": 3650,
+            "e": 4010
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 4010,
+            "e": 4100
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0008_l3",
+        "idx": 2,
+        "startMs": 4360,
+        "endMs": 5530,
+        "hanzi": "远不远？",
+        "hanziTrad": "遠不遠？",
+        "pinyin": "yuǎn bù yuǎn",
+        "en": "Is it far?",
+        "tokens": [
+          {
+            "s": "远",
+            "st": "遠",
+            "p": "yuǎn",
+            "lemma": 1203,
+            "t": 4360,
+            "e": 4720
+          },
+          {
+            "s": "不",
+            "st": "不",
+            "p": "bù",
+            "lemma": 1009,
+            "t": 4720,
+            "e": 5080
+          },
+          {
+            "s": "远",
+            "st": "遠",
+            "p": "yuǎn",
+            "lemma": 1203,
+            "t": 5080,
+            "e": 5440
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 5440,
+            "e": 5530
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0008_l4",
+        "idx": 3,
+        "startMs": 5790,
+        "endMs": 7770,
+        "hanzi": "不远，走路十分钟。",
+        "hanziTrad": "不遠，走路十分鐘。",
+        "pinyin": "bù yuǎn zǒulù shí fēnzhōng",
+        "en": "Not far, ten minutes on foot.",
+        "tokens": [
+          {
+            "s": "不",
+            "st": "不",
+            "p": "bù",
+            "lemma": 1009,
+            "t": 5790,
+            "e": 6150
+          },
+          {
+            "s": "远",
+            "st": "遠",
+            "p": "yuǎn",
+            "lemma": 1203,
+            "t": 6150,
+            "e": 6510
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 6510,
+            "e": 6600
+          },
+          {
+            "s": "走路",
+            "st": "走路",
+            "p": "zǒulù",
+            "lemma": 1116,
+            "t": 6600,
+            "e": 6960
+          },
+          {
+            "s": "十",
+            "st": "十",
+            "p": "shí",
+            "lemma": 1256,
+            "t": 6960,
+            "e": 7320
+          },
+          {
+            "s": "分钟",
+            "st": "分鐘",
+            "p": "fēnzhōng",
+            "lemma": 1169,
+            "t": 7320,
+            "e": 7680
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 7680,
+            "e": 7770
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0008_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1266,
+          1267
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0009",
+    "version": 1,
+    "title": "Feeling unwell",
+    "level": 1,
+    "topic": "health",
+    "durationMs": 6960,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0009_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 1470,
+        "hanzi": "你怎么了？",
+        "hanziTrad": "你怎麼了？",
+        "pinyin": "nǐ zěnme le",
+        "en": "What's wrong?",
+        "tokens": [
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "怎么",
+            "st": "怎麼",
+            "p": "zěnme",
+            "lemma": 1285,
+            "t": 660,
+            "e": 1020
+          },
+          {
+            "s": "了",
+            "st": "了",
+            "p": "le",
+            "lemma": 1243,
+            "t": 1020,
+            "e": 1380
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 1380,
+            "e": 1470
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0009_l2",
+        "idx": 1,
+        "startMs": 1730,
+        "endMs": 3350,
+        "hanzi": "我头疼，有点累。",
+        "hanziTrad": "我頭疼，有點累。",
+        "pinyin": "wǒ tóuténg yǒudiǎn lèi",
+        "en": "I have a headache and feel a bit tired.",
+        "tokens": [
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 1730,
+            "e": 2090
+          },
+          {
+            "s": "头疼",
+            "st": "頭疼",
+            "p": "tóuténg",
+            "lemma": 1187,
+            "t": 2090,
+            "e": 2450
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 2450,
+            "e": 2540
+          },
+          {
+            "s": "有点",
+            "st": "有點",
+            "p": "yǒudiǎn",
+            "lemma": 1220,
+            "t": 2540,
+            "e": 2900
+          },
+          {
+            "s": "累",
+            "st": "累",
+            "p": "lèi",
+            "lemma": 1211,
+            "t": 2900,
+            "e": 3260
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 3260,
+            "e": 3350
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0009_l3",
+        "idx": 2,
+        "startMs": 3610,
+        "endMs": 4780,
+        "hanzi": "你要休息。",
+        "hanziTrad": "你要休息。",
+        "pinyin": "nǐ yào xiūxi",
+        "en": "You should rest.",
+        "tokens": [
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 3610,
+            "e": 3970
+          },
+          {
+            "s": "要",
+            "st": "要",
+            "p": "yào",
+            "lemma": 1056,
+            "t": 3970,
+            "e": 4330
+          },
+          {
+            "s": "休息",
+            "st": "休息",
+            "p": "xiūxi",
+            "lemma": 1092,
+            "t": 4330,
+            "e": 4690
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 4690,
+            "e": 4780
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0009_l4",
+        "idx": 3,
+        "startMs": 5040,
+        "endMs": 6660,
+        "hanzi": "好的，我去医院。",
+        "hanziTrad": "好的，我去醫院。",
+        "pinyin": "hǎode wǒ qù yīyuàn",
+        "en": "Okay, I'll go to the hospital.",
+        "tokens": [
+          {
+            "s": "好的",
+            "st": "好的",
+            "p": "hǎode",
+            "lemma": 1275,
+            "t": 5040,
+            "e": 5400
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 5400,
+            "e": 5490
+          },
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 5490,
+            "e": 5850
+          },
+          {
+            "s": "去",
+            "st": "去",
+            "p": "qù",
+            "lemma": 1053,
+            "t": 5850,
+            "e": 6210
+          },
+          {
+            "s": "医院",
+            "st": "醫院",
+            "p": "yīyuàn",
+            "lemma": 1155,
+            "t": 6210,
+            "e": 6570
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 6570,
+            "e": 6660
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0009_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1004,
+          1007
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0010",
+    "version": 1,
+    "title": "A phone call",
+    "level": 1,
+    "topic": "daily",
+    "durationMs": 7770,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0010_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 1200,
+        "hanzi": "喂，你好。",
+        "hanziTrad": "喂，你好。",
+        "pinyin": "wèi nǐhǎo",
+        "en": "Hello?",
+        "tokens": [
+          {
+            "s": "喂",
+            "st": "喂",
+            "p": "wèi",
+            "lemma": 1286,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 660,
+            "e": 750
+          },
+          {
+            "s": "你好",
+            "st": "你好",
+            "p": "nǐhǎo",
+            "lemma": 1266,
+            "t": 750,
+            "e": 1110
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 1110,
+            "e": 1200
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0010_l2",
+        "idx": 1,
+        "startMs": 1460,
+        "endMs": 3350,
+        "hanzi": "请问李老师在吗？",
+        "hanziTrad": "請問李老師在嗎？",
+        "pinyin": "qǐngwèn Lǐ lǎoshī zài ma",
+        "en": "Is Teacher Li there?",
+        "tokens": [
+          {
+            "s": "请问",
+            "st": "請問",
+            "p": "qǐngwèn",
+            "lemma": 1014,
+            "t": 1460,
+            "e": 1820
+          },
+          {
+            "s": "李",
+            "st": "李",
+            "p": "Lǐ",
+            "lemma": 1903,
+            "t": 1820,
+            "e": 2180
+          },
+          {
+            "s": "老师",
+            "st": "老師",
+            "p": "lǎoshī",
+            "lemma": 1046,
+            "t": 2180,
+            "e": 2540
+          },
+          {
+            "s": "在",
+            "st": "在",
+            "p": "zài",
+            "lemma": 1052,
+            "t": 2540,
+            "e": 2900
+          },
+          {
+            "s": "吗",
+            "st": "嗎",
+            "p": "ma",
+            "lemma": 1238,
+            "t": 2900,
+            "e": 3260
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 3260,
+            "e": 3350
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0010_l3",
+        "idx": 2,
+        "startMs": 3610,
+        "endMs": 6310,
+        "hanzi": "他不在，请晚上再打。",
+        "hanziTrad": "他不在，請晚上再打。",
+        "pinyin": "tā bù zài qǐng wǎnshang zài dǎ",
+        "en": "He's not here; please call again in the evening.",
+        "tokens": [
+          {
+            "s": "他",
+            "st": "他",
+            "p": "tā",
+            "lemma": 1021,
+            "t": 3610,
+            "e": 3970
+          },
+          {
+            "s": "不",
+            "st": "不",
+            "p": "bù",
+            "lemma": 1009,
+            "t": 3970,
+            "e": 4330
+          },
+          {
+            "s": "在",
+            "st": "在",
+            "p": "zài",
+            "lemma": 1052,
+            "t": 4330,
+            "e": 4690
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 4690,
+            "e": 4780
+          },
+          {
+            "s": "请",
+            "st": "請",
+            "p": "qǐng",
+            "lemma": 1271,
+            "t": 4780,
+            "e": 5140
+          },
+          {
+            "s": "晚上",
+            "st": "晚上",
+            "p": "wǎnshang",
+            "lemma": 1287,
+            "t": 5140,
+            "e": 5500
+          },
+          {
+            "s": "再",
+            "st": "再",
+            "p": "zài",
+            "lemma": 1224,
+            "t": 5500,
+            "e": 5860
+          },
+          {
+            "s": "打",
+            "st": "打",
+            "p": "dǎ",
+            "lemma": 1103,
+            "t": 5860,
+            "e": 6220
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 6220,
+            "e": 6310
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0010_l4",
+        "idx": 3,
+        "startMs": 6570,
+        "endMs": 7470,
+        "hanzi": "好的，谢谢。",
+        "hanziTrad": "好的，謝謝。",
+        "pinyin": "hǎode xièxie",
+        "en": "Okay, thanks.",
+        "tokens": [
+          {
+            "s": "好的",
+            "st": "好的",
+            "p": "hǎode",
+            "lemma": 1275,
+            "t": 6570,
+            "e": 6930
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 6930,
+            "e": 7020
+          },
+          {
+            "s": "谢谢",
+            "st": "謝謝",
+            "p": "xièxie",
+            "lemma": 1010,
+            "t": 7020,
+            "e": 7380
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 7380,
+            "e": 7470
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0010_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1014,
+          1267
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0011",
+    "version": 1,
+    "title": "Weekend plans",
+    "level": 1,
+    "topic": "leisure",
+    "durationMs": 7500,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0011_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 2190,
+        "hanzi": "周末你想做什么？",
+        "hanziTrad": "週末你想做什麼？",
+        "pinyin": "zhōumò nǐ xiǎng zuò shénme",
+        "en": "What do you want to do this weekend?",
+        "tokens": [
+          {
+            "s": "周末",
+            "st": "週末",
+            "p": "zhōumò",
+            "lemma": 1174,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 660,
+            "e": 1020
+          },
+          {
+            "s": "想",
+            "st": "想",
+            "p": "xiǎng",
+            "lemma": 1002,
+            "t": 1020,
+            "e": 1380
+          },
+          {
+            "s": "做",
+            "st": "做",
+            "p": "zuò",
+            "lemma": 1077,
+            "t": 1380,
+            "e": 1740
+          },
+          {
+            "s": "什么",
+            "st": "什麼",
+            "p": "shénme",
+            "lemma": 1004,
+            "t": 1740,
+            "e": 2100
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 2100,
+            "e": 2190
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0011_l2",
+        "idx": 1,
+        "startMs": 2450,
+        "endMs": 3980,
+        "hanzi": "我想看电影。",
+        "hanziTrad": "我想看電影。",
+        "pinyin": "wǒ xiǎng kàn diànyǐng",
+        "en": "I want to watch a movie.",
+        "tokens": [
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 2450,
+            "e": 2810
+          },
+          {
+            "s": "想",
+            "st": "想",
+            "p": "xiǎng",
+            "lemma": 1002,
+            "t": 2810,
+            "e": 3170
+          },
+          {
+            "s": "看",
+            "st": "看",
+            "p": "kàn",
+            "lemma": 1062,
+            "t": 3170,
+            "e": 3530
+          },
+          {
+            "s": "电影",
+            "st": "電影",
+            "p": "diànyǐng",
+            "lemma": 1144,
+            "t": 3530,
+            "e": 3890
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 3890,
+            "e": 3980
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0011_l3",
+        "idx": 2,
+        "startMs": 4240,
+        "endMs": 5770,
+        "hanzi": "我们一起去吧。",
+        "hanziTrad": "我們一起去吧。",
+        "pinyin": "wǒmen yīqǐ qù ba",
+        "en": "Let's go together.",
+        "tokens": [
+          {
+            "s": "我们",
+            "st": "我們",
+            "p": "wǒmen",
+            "lemma": 1023,
+            "t": 4240,
+            "e": 4600
+          },
+          {
+            "s": "一起",
+            "st": "一起",
+            "p": "yīqǐ",
+            "lemma": 1227,
+            "t": 4600,
+            "e": 4960
+          },
+          {
+            "s": "去",
+            "st": "去",
+            "p": "qù",
+            "lemma": 1053,
+            "t": 4960,
+            "e": 5320
+          },
+          {
+            "s": "吧",
+            "st": "吧",
+            "p": "ba",
+            "lemma": 1240,
+            "t": 5320,
+            "e": 5680
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 5680,
+            "e": 5770
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0011_l4",
+        "idx": 3,
+        "startMs": 6030,
+        "endMs": 7200,
+        "hanzi": "太好了！",
+        "hanziTrad": "太好了！",
+        "pinyin": "tài hǎo le",
+        "en": "That's great!",
+        "tokens": [
+          {
+            "s": "太",
+            "st": "太",
+            "p": "tài",
+            "lemma": 1218,
+            "t": 6030,
+            "e": 6390
+          },
+          {
+            "s": "好",
+            "st": "好",
+            "p": "hǎo",
+            "lemma": 1006,
+            "t": 6390,
+            "e": 6750
+          },
+          {
+            "s": "了",
+            "st": "了",
+            "p": "le",
+            "lemma": 1243,
+            "t": 6750,
+            "e": 7110
+          },
+          {
+            "s": "！",
+            "st": "！",
+            "p": "",
+            "lemma": null,
+            "t": 7110,
+            "e": 7200
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0011_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1012,
+          1013
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0012",
+    "version": 1,
+    "title": "A birthday",
+    "level": 1,
+    "topic": "culture",
+    "durationMs": 6990,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0012_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 870,
+        "hanzi": "生日快乐！",
+        "hanziTrad": "生日快樂！",
+        "pinyin": "shēngrìkuàilè",
+        "en": "Happy birthday!",
+        "tokens": [
+          {
+            "s": "生日快乐",
+            "st": "生日快樂",
+            "p": "shēngrìkuàilè",
+            "lemma": 1274,
+            "t": 300,
+            "e": 780
+          },
+          {
+            "s": "！",
+            "st": "！",
+            "p": "",
+            "lemma": null,
+            "t": 780,
+            "e": 870
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0012_l2",
+        "idx": 1,
+        "startMs": 1130,
+        "endMs": 3470,
+        "hanzi": "谢谢！今天是我的生日。",
+        "hanziTrad": "謝謝！今天是我的生日。",
+        "pinyin": "xièxie jīntiān shì wǒ de shēngrì",
+        "en": "Thanks! Today is my birthday.",
+        "tokens": [
+          {
+            "s": "谢谢",
+            "st": "謝謝",
+            "p": "xièxie",
+            "lemma": 1010,
+            "t": 1130,
+            "e": 1490
+          },
+          {
+            "s": "！",
+            "st": "！",
+            "p": "",
+            "lemma": null,
+            "t": 1490,
+            "e": 1580
+          },
+          {
+            "s": "今天",
+            "st": "今天",
+            "p": "jīntiān",
+            "lemma": 1282,
+            "t": 1580,
+            "e": 1940
+          },
+          {
+            "s": "是",
+            "st": "是",
+            "p": "shì",
+            "lemma": 1008,
+            "t": 1940,
+            "e": 2300
+          },
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 2300,
+            "e": 2660
+          },
+          {
+            "s": "的",
+            "st": "的",
+            "p": "de",
+            "lemma": 1242,
+            "t": 2660,
+            "e": 3020
+          },
+          {
+            "s": "生日",
+            "st": "生日",
+            "p": "shēngrì",
+            "lemma": 1178,
+            "t": 3020,
+            "e": 3380
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 3380,
+            "e": 3470
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0012_l3",
+        "idx": 2,
+        "startMs": 3730,
+        "endMs": 5260,
+        "hanzi": "你几岁了？",
+        "hanziTrad": "你幾歲了？",
+        "pinyin": "nǐ jǐ suì le",
+        "en": "How old are you?",
+        "tokens": [
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 3730,
+            "e": 4090
+          },
+          {
+            "s": "几",
+            "st": "幾",
+            "p": "jǐ",
+            "lemma": 1262,
+            "t": 4090,
+            "e": 4450
+          },
+          {
+            "s": "岁",
+            "st": "歲",
+            "p": "suì",
+            "lemma": 1177,
+            "t": 4450,
+            "e": 4810
+          },
+          {
+            "s": "了",
+            "st": "了",
+            "p": "le",
+            "lemma": 1243,
+            "t": 4810,
+            "e": 5170
+          },
+          {
+            "s": "？",
+            "st": "？",
+            "p": "",
+            "lemma": null,
+            "t": 5170,
+            "e": 5260
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0012_l4",
+        "idx": 3,
+        "startMs": 5520,
+        "endMs": 6690,
+        "hanzi": "我二十岁。",
+        "hanziTrad": "我二十歲。",
+        "pinyin": "wǒ èrshí suì",
+        "en": "I'm twenty.",
+        "tokens": [
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 5520,
+            "e": 5880
+          },
+          {
+            "s": "二十",
+            "st": "二十",
+            "p": "èrshí",
+            "lemma": 1257,
+            "t": 5880,
+            "e": 6240
+          },
+          {
+            "s": "岁",
+            "st": "歲",
+            "p": "suì",
+            "lemma": 1177,
+            "t": 6240,
+            "e": 6600
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 6600,
+            "e": 6690
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0012_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1014,
+          1266
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0013",
+    "version": 1,
+    "title": "At the restaurant",
+    "level": 1,
+    "topic": "food",
+    "durationMs": 6270,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0013_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 1950,
+        "hanzi": "服务员，我要米饭。",
+        "hanziTrad": "服務員，我要米飯。",
+        "pinyin": "fúwùyuán wǒ yào mǐfàn",
+        "en": "Waiter, I'd like rice.",
+        "tokens": [
+          {
+            "s": "服务员",
+            "st": "服務員",
+            "p": "fúwùyuán",
+            "lemma": 1049,
+            "t": 300,
+            "e": 690
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 690,
+            "e": 780
+          },
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 780,
+            "e": 1140
+          },
+          {
+            "s": "要",
+            "st": "要",
+            "p": "yào",
+            "lemma": 1056,
+            "t": 1140,
+            "e": 1500
+          },
+          {
+            "s": "米饭",
+            "st": "米飯",
+            "p": "mǐfàn",
+            "lemma": 1016,
+            "t": 1500,
+            "e": 1860
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 1860,
+            "e": 1950
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0013_l2",
+        "idx": 1,
+        "startMs": 2210,
+        "endMs": 3830,
+        "hanzi": "好，请等一下。",
+        "hanziTrad": "好，請等一下。",
+        "pinyin": "hǎo qǐng děng yīxià",
+        "en": "Okay, please wait a moment.",
+        "tokens": [
+          {
+            "s": "好",
+            "st": "好",
+            "p": "hǎo",
+            "lemma": 1006,
+            "t": 2210,
+            "e": 2570
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 2570,
+            "e": 2660
+          },
+          {
+            "s": "请",
+            "st": "請",
+            "p": "qǐng",
+            "lemma": 1271,
+            "t": 2660,
+            "e": 3020
+          },
+          {
+            "s": "等",
+            "st": "等",
+            "p": "děng",
+            "lemma": 1086,
+            "t": 3020,
+            "e": 3380
+          },
+          {
+            "s": "一下",
+            "st": "一下",
+            "p": "yīxià",
+            "lemma": 1231,
+            "t": 3380,
+            "e": 3740
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 3740,
+            "e": 3830
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0013_l3",
+        "idx": 2,
+        "startMs": 4090,
+        "endMs": 5260,
+        "hanzi": "你的茶。",
+        "hanziTrad": "你的茶。",
+        "pinyin": "nǐ de chá",
+        "en": "Your tea.",
+        "tokens": [
+          {
+            "s": "你",
+            "st": "你",
+            "p": "nǐ",
+            "lemma": 1001,
+            "t": 4090,
+            "e": 4450
+          },
+          {
+            "s": "的",
+            "st": "的",
+            "p": "de",
+            "lemma": 1242,
+            "t": 4450,
+            "e": 4810
+          },
+          {
+            "s": "茶",
+            "st": "茶",
+            "p": "chá",
+            "lemma": 1017,
+            "t": 4810,
+            "e": 5170
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 5170,
+            "e": 5260
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0013_l4",
+        "idx": 3,
+        "startMs": 5520,
+        "endMs": 5970,
+        "hanzi": "谢谢。",
+        "hanziTrad": "謝謝。",
+        "pinyin": "xièxie",
+        "en": "Thank you.",
+        "tokens": [
+          {
+            "s": "谢谢",
+            "st": "謝謝",
+            "p": "xièxie",
+            "lemma": 1010,
+            "t": 5520,
+            "e": 5880
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 5880,
+            "e": 5970
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0013_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1012,
+          1013
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clip_0014",
+    "version": 1,
+    "title": "Saying goodbye",
+    "level": 1,
+    "topic": "greetings",
+    "durationMs": 5880,
+    "media": {
+      "kind": "textCard",
+      "url": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    "creator": "Self-produced",
+    "license": {
+      "id": "own",
+      "attribution": ""
+    },
+    "isSeed": true,
+    "lines": [
+      {
+        "id": "clip_0014_l1",
+        "idx": 0,
+        "startMs": 300,
+        "endMs": 1830,
+        "hanzi": "我要回家了。",
+        "hanziTrad": "我要回家了。",
+        "pinyin": "wǒ yào huíjiā le",
+        "en": "I'm going home.",
+        "tokens": [
+          {
+            "s": "我",
+            "st": "我",
+            "p": "wǒ",
+            "lemma": 1007,
+            "t": 300,
+            "e": 660
+          },
+          {
+            "s": "要",
+            "st": "要",
+            "p": "yào",
+            "lemma": 1056,
+            "t": 660,
+            "e": 1020
+          },
+          {
+            "s": "回家",
+            "st": "回家",
+            "p": "huíjiā",
+            "lemma": 1115,
+            "t": 1020,
+            "e": 1380
+          },
+          {
+            "s": "了",
+            "st": "了",
+            "p": "le",
+            "lemma": 1243,
+            "t": 1380,
+            "e": 1740
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 1740,
+            "e": 1830
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0014_l2",
+        "idx": 1,
+        "startMs": 2090,
+        "endMs": 3350,
+        "hanzi": "再见！明天见。",
+        "hanziTrad": "再見！明天見。",
+        "pinyin": "zàijiàn míngtiān jiàn",
+        "en": "Goodbye! See you tomorrow.",
+        "tokens": [
+          {
+            "s": "再见",
+            "st": "再見",
+            "p": "zàijiàn",
+            "lemma": 1011,
+            "t": 2090,
+            "e": 2450
+          },
+          {
+            "s": "！",
+            "st": "！",
+            "p": "",
+            "lemma": null,
+            "t": 2450,
+            "e": 2540
+          },
+          {
+            "s": "明天",
+            "st": "明天",
+            "p": "míngtiān",
+            "lemma": 1283,
+            "t": 2540,
+            "e": 2900
+          },
+          {
+            "s": "见",
+            "st": "見",
+            "p": "jiàn",
+            "lemma": 1104,
+            "t": 2900,
+            "e": 3260
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 3260,
+            "e": 3350
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0014_l3",
+        "idx": 2,
+        "startMs": 3610,
+        "endMs": 4420,
+        "hanzi": "路上小心。",
+        "hanziTrad": "路上小心。",
+        "pinyin": "lùshang xiǎoxīn",
+        "en": "Take care on the way.",
+        "tokens": [
+          {
+            "s": "路上",
+            "st": "路上",
+            "p": "lùshang",
+            "lemma": 1165,
+            "t": 3610,
+            "e": 3970
+          },
+          {
+            "s": "小心",
+            "st": "小心",
+            "p": "xiǎoxīn",
+            "lemma": 1117,
+            "t": 3970,
+            "e": 4330
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 4330,
+            "e": 4420
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      },
+      {
+        "id": "clip_0014_l4",
+        "idx": 3,
+        "startMs": 4680,
+        "endMs": 5580,
+        "hanzi": "谢谢，再见。",
+        "hanziTrad": "謝謝，再見。",
+        "pinyin": "xièxie zàijiàn",
+        "en": "Thanks, goodbye.",
+        "tokens": [
+          {
+            "s": "谢谢",
+            "st": "謝謝",
+            "p": "xièxie",
+            "lemma": 1010,
+            "t": 4680,
+            "e": 5040
+          },
+          {
+            "s": "，",
+            "st": "，",
+            "p": "",
+            "lemma": null,
+            "t": 5040,
+            "e": 5130
+          },
+          {
+            "s": "再见",
+            "st": "再見",
+            "p": "zàijiàn",
+            "lemma": 1011,
+            "t": 5130,
+            "e": 5490
+          },
+          {
+            "s": "。",
+            "st": "。",
+            "p": "",
+            "lemma": null,
+            "t": 5490,
+            "e": 5580
+          }
+        ],
+        "refF0": null,
+        "needsReview": false
+      }
+    ],
+    "quiz": [
+      {
+        "type": "cloze",
+        "lineId": "clip_0014_l1",
+        "tokenIndex": 0,
+        "distractors": [
+          1001,
+          1004
+        ]
+      }
     ]
   }
 ]

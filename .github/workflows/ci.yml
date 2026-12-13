@@ -21,10 +21,27 @@ jobs:
       - uses: actions/checkout@v4
       - name: swift test in the official Swift image
         run: |
+          set -o pipefail
+          mkdir -p build
           docker run --rm \
             -v "${{ github.workspace }}":/src \
             -w /src/Packages/MandarinCore \
-            swift:6.0 swift test
+            swift:6.0 swift test 2>&1 | tee build/core-tests.log
+      - name: Show test and compiler failures as annotations
+        if: failure()
+        run: |
+          if [ -f build/core-tests.log ]; then
+            grep -E "error:|error :|failed|XCTAssert" build/core-tests.log | head -n 30 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+      - name: Upload core logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-test-logs
+          path: build/core-tests.log
+          retention-days: 7
 
   app-build-test:
     name: App build and tests (iOS simulator)
@@ -53,6 +70,15 @@ jobs:
           xcodebuild test -project MandarinLoop.xcodeproj -scheme MandarinLoop \
             -destination "id=$SIM_UDID" -resultBundlePath build/test.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/xcodebuild.log | tail -n 200
+
+      - name: Show compiler failures as annotations
+        if: failure()
+        run: |
+          if [ -f build/xcodebuild.log ]; then
+            grep -E "error:|Testing failed|BUILD FAILED" build/xcodebuild.log | head -n 30 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
 
       - name: Upload logs on failure
         if: failure()

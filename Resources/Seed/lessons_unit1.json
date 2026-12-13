@@ -1,0 +1,192 @@
+{
+  "unit": {
+    "id": "u1",
+    "idx": 0,
+    "title": "First conversations",
+    "level": 1
+  },
+  "lessons": [
+    {
+      "id": "u1_l1",
+      "unitId": "u1",
+      "idx": 0,
+      "title": "Hello & goodbye",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "watch",
+          "clipId": "clip_0002"
+        },
+        {
+          "type": "chunkCard",
+          "lemmaIds": [
+            1266
+          ],
+          "chunk": {
+            "hanzi": "你好",
+            "pinyin": "nǐ hǎo",
+            "en": "hello",
+            "note": "Two 3rd tones: the first sounds like 2nd (ní hǎo)."
+          }
+        },
+        {
+          "type": "listenMatch",
+          "audioText": "你好",
+          "options": [
+            "hello",
+            "thank you",
+            "goodbye"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "toneDiscrim",
+          "pairId": "tp_ma"
+        },
+        {
+          "type": "speakRepeat",
+          "text": "你好",
+          "pinyin": "nǐ hǎo"
+        },
+        {
+          "type": "buildSentence",
+          "tiles": [
+            "你",
+            "好",
+            "吗"
+          ],
+          "answer": [
+            "你",
+            "好",
+            "吗"
+          ]
+        },
+        {
+          "type": "recap"
+        }
+      ]
+    },
+    {
+      "id": "u1_l2",
+      "unitId": "u1",
+      "idx": 1,
+      "title": "Ordering food",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "watch",
+          "clipId": "clip_0001"
+        },
+        {
+          "type": "chunkCard",
+          "lemmaIds": [
+            1012
+          ],
+          "chunk": {
+            "hanzi": "面条",
+            "pinyin": "miàntiáo",
+            "en": "noodles",
+            "note": "面条 is one word. Say both syllables with a clear tone."
+          }
+        },
+        {
+          "type": "listenMatch",
+          "audioText": "你要喝水吗？",
+          "options": [
+            "Do you want water?",
+            "Do you want noodles?",
+            "What do you want to eat?"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "toneDiscrim",
+          "pairId": "tp_shi"
+        },
+        {
+          "type": "speakRepeat",
+          "text": "我要面条",
+          "pinyin": "wǒ yào miàntiáo"
+        },
+        {
+          "type": "buildSentence",
+          "tiles": [
+            "我",
+            "想",
+            "吃",
+            "面条"
+          ],
+          "answer": [
+            "我",
+            "想",
+            "吃",
+            "面条"
+          ]
+        },
+        {
+          "type": "recap"
+        }
+      ]
+    },
+    {
+      "id": "u1_l3",
+      "unitId": "u1",
+      "idx": 2,
+      "title": "Numbers and money",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "watch",
+          "clipId": "clip_0004"
+        },
+        {
+          "type": "chunkCard",
+          "lemmaIds": [
+            1015
+          ],
+          "chunk": {
+            "hanzi": "多少",
+            "pinyin": "duōshao",
+            "en": "how many / how much",
+            "note": "多少 is the general question for amounts."
+          }
+        },
+        {
+          "type": "listenMatch",
+          "audioText": "五块钱",
+          "options": [
+            "Five yuan",
+            "Four yuan",
+            "Ten yuan"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "toneDiscrim",
+          "pairId": "tp_zhu"
+        },
+        {
+          "type": "speakRepeat",
+          "text": "苹果多少钱",
+          "pinyin": "píngguǒ duōshao qián"
+        },
+        {
+          "type": "buildSentence",
+          "tiles": [
+            "苹果",
+            "多少",
+            "钱"
+          ],
+          "answer": [
+            "苹果",
+            "多少",
+            "钱"
+          ]
+        },
+        {
+          "type": "recap"
+        }
+      ]
+    }
+  ]
+}

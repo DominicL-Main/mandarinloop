@@ -1,0 +1,482 @@
+[
+  {
+    "id": "tp_ma",
+    "kind": "minimalPair",
+    "title": "mā má mǎ mà",
+    "items": [
+      {
+        "hanzi": "妈",
+        "pinyin": "mā",
+        "tone": 1,
+        "en": "mother"
+      },
+      {
+        "hanzi": "麻",
+        "pinyin": "má",
+        "tone": 2,
+        "en": "hemp"
+      },
+      {
+        "hanzi": "马",
+        "pinyin": "mǎ",
+        "tone": 3,
+        "en": "horse"
+      },
+      {
+        "hanzi": "骂",
+        "pinyin": "mà",
+        "tone": 4,
+        "en": "to scold"
+      }
+    ],
+    "note": "Keep the vowel the same; only the pitch moves."
+  },
+  {
+    "id": "tp_shi",
+    "kind": "minimalPair",
+    "title": "shī shí shǐ shì",
+    "items": [
+      {
+        "hanzi": "诗",
+        "pinyin": "shī",
+        "tone": 1,
+        "en": "poem"
+      },
+      {
+        "hanzi": "十",
+        "pinyin": "shí",
+        "tone": 2,
+        "en": "ten"
+      },
+      {
+        "hanzi": "史",
+        "pinyin": "shǐ",
+        "tone": 3,
+        "en": "history"
+      },
+      {
+        "hanzi": "是",
+        "pinyin": "shì",
+        "tone": 4,
+        "en": "to be"
+      }
+    ],
+    "note": "The retroflex sh is the same in all four."
+  },
+  {
+    "id": "tp_ba",
+    "kind": "minimalPair",
+    "title": "bā bá bǎ bà",
+    "items": [
+      {
+        "hanzi": "八",
+        "pinyin": "bā",
+        "tone": 1,
+        "en": "eight"
+      },
+      {
+        "hanzi": "拔",
+        "pinyin": "bá",
+        "tone": 2,
+        "en": "to pull"
+      },
+      {
+        "hanzi": "把",
+        "pinyin": "bǎ",
+        "tone": 3,
+        "en": "to hold"
+      },
+      {
+        "hanzi": "爸",
+        "pinyin": "bà",
+        "tone": 4,
+        "en": "father"
+      }
+    ],
+    "note": "The 3rd tone dips low before it rises."
+  },
+  {
+    "id": "tp_zhu",
+    "kind": "minimalPair",
+    "title": "zhū zhú zhǔ zhù",
+    "items": [
+      {
+        "hanzi": "猪",
+        "pinyin": "zhū",
+        "tone": 1,
+        "en": "pig"
+      },
+      {
+        "hanzi": "竹",
+        "pinyin": "zhú",
+        "tone": 2,
+        "en": "bamboo"
+      },
+      {
+        "hanzi": "主",
+        "pinyin": "zhǔ",
+        "tone": 3,
+        "en": "host"
+      },
+      {
+        "hanzi": "住",
+        "pinyin": "zhù",
+        "tone": 4,
+        "en": "to live"
+      }
+    ],
+    "note": "Keep the tongue in the same place for all four."
+  },
+  {
+    "id": "tp_yi",
+    "kind": "minimalPair",
+    "title": "yī yí yǐ yì",
+    "items": [
+      {
+        "hanzi": "一",
+        "pinyin": "yī",
+        "tone": 1,
+        "en": "one"
+      },
+      {
+        "hanzi": "姨",
+        "pinyin": "yí",
+        "tone": 2,
+        "en": "aunt"
+      },
+      {
+        "hanzi": "椅",
+        "pinyin": "yǐ",
+        "tone": 3,
+        "en": "chair"
+      },
+      {
+        "hanzi": "意",
+        "pinyin": "yì",
+        "tone": 4,
+        "en": "meaning"
+      }
+    ],
+    "note": "The vowel is the same; listen for the direction."
+  },
+  {
+    "id": "tp_11",
+    "kind": "tonePair",
+    "title": "Tone 1 + 1",
+    "items": [
+      {
+        "hanzi": "妈妈",
+        "pinyin": "mā ma",
+        "tone": 1,
+        "en": "mother"
+      },
+      {
+        "hanzi": "今天",
+        "pinyin": "jīn tiān",
+        "tone": 1,
+        "en": "today"
+      }
+    ],
+    "note": "Two high level tones. Keep both steady."
+  },
+  {
+    "id": "tp_12",
+    "kind": "tonePair",
+    "title": "Tone 1 + 2",
+    "items": [
+      {
+        "hanzi": "中国",
+        "pinyin": "Zhōng guó",
+        "tone": 1,
+        "en": "China"
+      },
+      {
+        "hanzi": "当然",
+        "pinyin": "dāng rán",
+        "tone": 1,
+        "en": "of course"
+      }
+    ],
+    "note": "High and level, then rise."
+  },
+  {
+    "id": "tp_13",
+    "kind": "tonePair",
+    "title": "Tone 1 + 3",
+    "items": [
+      {
+        "hanzi": "身体",
+        "pinyin": "shēn tǐ",
+        "tone": 1,
+        "en": "body"
+      },
+      {
+        "hanzi": "喝水",
+        "pinyin": "hē shuǐ",
+        "tone": 1,
+        "en": "to drink water"
+      }
+    ],
+    "note": "After a high tone, the 3rd tone still dips low."
+  },
+  {
+    "id": "tp_14",
+    "kind": "tonePair",
+    "title": "Tone 1 + 4",
+    "items": [
+      {
+        "hanzi": "吃饭",
+        "pinyin": "chī fàn",
+        "tone": 1,
+        "en": "to eat a meal"
+      },
+      {
+        "hanzi": "超市",
+        "pinyin": "chāo shì",
+        "tone": 1,
+        "en": "supermarket"
+      }
+    ],
+    "note": "Let the second syllable fall firmly."
+  },
+  {
+    "id": "tp_21",
+    "kind": "tonePair",
+    "title": "Tone 2 + 1",
+    "items": [
+      {
+        "hanzi": "明天",
+        "pinyin": "míng tiān",
+        "tone": 2,
+        "en": "tomorrow"
+      },
+      {
+        "hanzi": "时间",
+        "pinyin": "shí jiān",
+        "tone": 2,
+        "en": "time"
+      }
+    ],
+    "note": "Rise on the first syllable, then stay high."
+  },
+  {
+    "id": "tp_22",
+    "kind": "tonePair",
+    "title": "Tone 2 + 2",
+    "items": [
+      {
+        "hanzi": "学习",
+        "pinyin": "xué xí",
+        "tone": 2,
+        "en": "to study"
+      },
+      {
+        "hanzi": "银行",
+        "pinyin": "yín háng",
+        "tone": 2,
+        "en": "bank"
+      }
+    ],
+    "note": "Two rises. Do not let the first one fall."
+  },
+  {
+    "id": "tp_23",
+    "kind": "tonePair",
+    "title": "Tone 2 + 3",
+    "items": [
+      {
+        "hanzi": "牛奶",
+        "pinyin": "niú nǎi",
+        "tone": 2,
+        "en": "milk"
+      },
+      {
+        "hanzi": "苹果",
+        "pinyin": "píng guǒ",
+        "tone": 2,
+        "en": "apple"
+      }
+    ],
+    "note": "Rise, then dip low."
+  },
+  {
+    "id": "tp_24",
+    "kind": "tonePair",
+    "title": "Tone 2 + 4",
+    "items": [
+      {
+        "hanzi": "时候",
+        "pinyin": "shí hou",
+        "tone": 2,
+        "en": "time, moment"
+      },
+      {
+        "hanzi": "白菜",
+        "pinyin": "bái cài",
+        "tone": 2,
+        "en": "cabbage"
+      }
+    ],
+    "note": "The neutral 候 is short and light."
+  },
+  {
+    "id": "tp_31",
+    "kind": "tonePair",
+    "title": "Tone 3 + 1",
+    "items": [
+      {
+        "hanzi": "老师",
+        "pinyin": "lǎo shī",
+        "tone": 3,
+        "en": "teacher"
+      },
+      {
+        "hanzi": "北京",
+        "pinyin": "Běi jīng",
+        "tone": 3,
+        "en": "Beijing"
+      }
+    ],
+    "note": "Dip low, then a high level tone."
+  },
+  {
+    "id": "tp_32",
+    "kind": "tonePair",
+    "title": "Tone 3 + 2",
+    "items": [
+      {
+        "hanzi": "美国",
+        "pinyin": "Měi guó",
+        "tone": 3,
+        "en": "United States"
+      },
+      {
+        "hanzi": "小时",
+        "pinyin": "xiǎo shí",
+        "tone": 3,
+        "en": "hour"
+      }
+    ],
+    "note": "Dip, then rise."
+  },
+  {
+    "id": "tp_33",
+    "kind": "tonePair",
+    "title": "Tone 3 + 3",
+    "items": [
+      {
+        "hanzi": "你好",
+        "pinyin": "nǐ hǎo",
+        "tone": 3,
+        "en": "hello"
+      },
+      {
+        "hanzi": "水果",
+        "pinyin": "shuǐ guǒ",
+        "tone": 3,
+        "en": "fruit"
+      }
+    ],
+    "note": "Sandhi: the first 3rd tone sounds like a 2nd (ní hǎo)."
+  },
+  {
+    "id": "tp_34",
+    "kind": "tonePair",
+    "title": "Tone 3 + 4",
+    "items": [
+      {
+        "hanzi": "考试",
+        "pinyin": "kǎo shì",
+        "tone": 3,
+        "en": "exam"
+      },
+      {
+        "hanzi": "米饭",
+        "pinyin": "mǐ fàn",
+        "tone": 3,
+        "en": "cooked rice"
+      }
+    ],
+    "note": "Dip low, then fall from high."
+  },
+  {
+    "id": "tp_41",
+    "kind": "tonePair",
+    "title": "Tone 4 + 1",
+    "items": [
+      {
+        "hanzi": "再见",
+        "pinyin": "zài jiàn",
+        "tone": 4,
+        "en": "goodbye"
+      },
+      {
+        "hanzi": "出租车",
+        "pinyin": "chū zū chē",
+        "tone": 4,
+        "en": "taxi"
+      }
+    ],
+    "note": "A firm fall, then a high level tone."
+  },
+  {
+    "id": "tp_42",
+    "kind": "tonePair",
+    "title": "Tone 4 + 2",
+    "items": [
+      {
+        "hanzi": "去年",
+        "pinyin": "qù nián",
+        "tone": 4,
+        "en": "last year"
+      },
+      {
+        "hanzi": "日期",
+        "pinyin": "rì qī",
+        "tone": 4,
+        "en": "date"
+      }
+    ],
+    "note": "Fall, then rise."
+  },
+  {
+    "id": "tp_43",
+    "kind": "tonePair",
+    "title": "Tone 4 + 3",
+    "items": [
+      {
+        "hanzi": "电影",
+        "pinyin": "diàn yǐng",
+        "tone": 4,
+        "en": "movie"
+      },
+      {
+        "hanzi": "报纸",
+        "pinyin": "bào zhǐ",
+        "tone": 4,
+        "en": "newspaper"
+      }
+    ],
+    "note": "Fall, then dip low."
+  },
+  {
+    "id": "tp_44",
+    "kind": "tonePair",
+    "title": "Tone 4 + 4",
+    "items": [
+      {
+        "hanzi": "现在",
+        "pinyin": "xiàn zài",
+        "tone": 4,
+        "en": "now"
+      },
+      {
+        "hanzi": "电话",
+        "pinyin": "diàn huà",
+        "tone": 4,
+        "en": "telephone"
+      }
+    ],
+    "note": "Two firm falls. Keep them separate."
+  }
+]

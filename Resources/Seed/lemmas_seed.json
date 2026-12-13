@@ -1,22 +1,4208 @@
 [
-  { "id": 1001, "hanzi": "你", "hanziTrad": "你", "pinyin": "nǐ", "pinyinNum": "ni3", "pos": "pron", "hsk": 1, "freq": 3, "defs": ["you"], "isProper": false },
-  { "id": 1002, "hanzi": "想", "hanziTrad": "想", "pinyin": "xiǎng", "pinyinNum": "xiang3", "pos": "verb", "hsk": 1, "freq": 42, "defs": ["to want", "to miss", "to think"], "isProper": false },
-  { "id": 1003, "hanzi": "吃", "hanziTrad": "吃", "pinyin": "chī", "pinyinNum": "chi1", "pos": "verb", "hsk": 1, "freq": 88, "defs": ["to eat"], "isProper": false },
-  { "id": 1004, "hanzi": "什么", "hanziTrad": "什麼", "pinyin": "shénme", "pinyinNum": "shen2 me5", "pos": "pron", "hsk": 1, "freq": 31, "defs": ["what"], "isProper": false },
-  { "id": 1005, "hanzi": "喝", "hanziTrad": "喝", "pinyin": "hē", "pinyinNum": "he1", "pos": "verb", "hsk": 1, "freq": 120, "defs": ["to drink"], "isProper": false },
-  { "id": 1006, "hanzi": "好", "hanziTrad": "好", "pinyin": "hǎo", "pinyinNum": "hao3", "pos": "adj", "hsk": 1, "freq": 12, "defs": ["good", "well"], "isProper": false },
-  { "id": 1007, "hanzi": "我", "hanziTrad": "我", "pinyin": "wǒ", "pinyinNum": "wo3", "pos": "pron", "hsk": 1, "freq": 5, "defs": ["I", "me"], "isProper": false },
-  { "id": 1008, "hanzi": "是", "hanziTrad": "是", "pinyin": "shì", "pinyinNum": "shi4", "pos": "verb", "hsk": 1, "freq": 2, "defs": ["to be", "yes"], "isProper": false },
-  { "id": 1009, "hanzi": "不", "hanziTrad": "不", "pinyin": "bù", "pinyinNum": "bu4", "pos": "adv", "hsk": 1, "freq": 4, "defs": ["not", "no"], "isProper": false },
-  { "id": 1010, "hanzi": "谢谢", "hanziTrad": "謝謝", "pinyin": "xièxie", "pinyinNum": "xie4 xie5", "pos": "verb", "hsk": 1, "freq": 210, "defs": ["thank you", "to thank"], "isProper": false },
-  { "id": 1011, "hanzi": "再见", "hanziTrad": "再見", "pinyin": "zàijiàn", "pinyinNum": "zai4 jian4", "pos": "verb", "hsk": 1, "freq": 260, "defs": ["goodbye"], "isProper": false },
-  { "id": 1012, "hanzi": "面条", "hanziTrad": "麵條", "pinyin": "miàntiáo", "pinyinNum": "mian4 tiao2", "pos": "noun", "hsk": 1, "freq": 320, "defs": ["noodles"], "isProper": false },
-  { "id": 1013, "hanzi": "水", "hanziTrad": "水", "pinyin": "shuǐ", "pinyinNum": "shui3", "pos": "noun", "hsk": 1, "freq": 96, "defs": ["water"], "isProper": false },
-  { "id": 1014, "hanzi": "请问", "hanziTrad": "請問", "pinyin": "qǐngwèn", "pinyinNum": "qing3 wen4", "pos": "phrase", "hsk": 1, "freq": 240, "defs": ["may I ask", "excuse me"], "isProper": false },
-  { "id": 1015, "hanzi": "多少", "hanziTrad": "多少", "pinyin": "duōshao", "pinyinNum": "duo1 shao5", "pos": "pron", "hsk": 1, "freq": 58, "defs": ["how many", "how much"], "isProper": false },
-  { "id": 1016, "hanzi": "米饭", "hanziTrad": "米飯", "pinyin": "mǐfàn", "pinyinNum": "mi3 fan4", "pos": "noun", "hsk": 1, "freq": 300, "defs": ["cooked rice"], "isProper": false },
-  { "id": 1017, "hanzi": "茶", "hanziTrad": "茶", "pinyin": "chá", "pinyinNum": "cha2", "pos": "noun", "hsk": 1, "freq": 190, "defs": ["tea"], "isProper": false },
-  { "id": 1018, "hanzi": "很", "hanziTrad": "很", "pinyin": "hěn", "pinyinNum": "hen3", "pos": "adv", "hsk": 1, "freq": 20, "defs": ["very"], "isProper": false },
-  { "id": 1019, "hanzi": "好吃", "hanziTrad": "好吃", "pinyin": "hǎochī", "pinyinNum": "hao3 chi1", "pos": "adj", "hsk": 1, "freq": 280, "defs": ["tasty", "delicious"], "isProper": false },
-  { "id": 1020, "hanzi": "一", "hanziTrad": "一", "pinyin": "yī", "pinyinNum": "yi1", "pos": "num", "hsk": 1, "freq": 6, "defs": ["one"], "isProper": false }
+  {
+    "id": 1001,
+    "hanzi": "你",
+    "hanziTrad": "你",
+    "pinyin": "nǐ",
+    "pinyinNum": "ni3",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 3,
+    "defs": [
+      "you"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1002,
+    "hanzi": "想",
+    "hanziTrad": "想",
+    "pinyin": "xiǎng",
+    "pinyinNum": "xiang3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 4,
+    "defs": [
+      "to want",
+      "to think",
+      "to miss"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1003,
+    "hanzi": "吃",
+    "hanziTrad": "吃",
+    "pinyin": "chī",
+    "pinyinNum": "chi1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 5,
+    "defs": [
+      "to eat"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1004,
+    "hanzi": "什么",
+    "hanziTrad": "什麼",
+    "pinyin": "shénme",
+    "pinyinNum": "shen2 me5",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 6,
+    "defs": [
+      "what"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1005,
+    "hanzi": "喝",
+    "hanziTrad": "喝",
+    "pinyin": "hē",
+    "pinyinNum": "he1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 7,
+    "defs": [
+      "to drink"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1006,
+    "hanzi": "好",
+    "hanziTrad": "好",
+    "pinyin": "hǎo",
+    "pinyinNum": "hao3",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 8,
+    "defs": [
+      "good",
+      "well"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1007,
+    "hanzi": "我",
+    "hanziTrad": "我",
+    "pinyin": "wǒ",
+    "pinyinNum": "wo3",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 9,
+    "defs": [
+      "I",
+      "me"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1008,
+    "hanzi": "是",
+    "hanziTrad": "是",
+    "pinyin": "shì",
+    "pinyinNum": "shi4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 10,
+    "defs": [
+      "to be",
+      "yes"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1009,
+    "hanzi": "不",
+    "hanziTrad": "不",
+    "pinyin": "bù",
+    "pinyinNum": "bu4",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 11,
+    "defs": [
+      "not",
+      "no"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1010,
+    "hanzi": "谢谢",
+    "hanziTrad": "謝謝",
+    "pinyin": "xièxie",
+    "pinyinNum": "xie4 xie4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 12,
+    "defs": [
+      "thank you",
+      "to thank"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1011,
+    "hanzi": "再见",
+    "hanziTrad": "再見",
+    "pinyin": "zàijiàn",
+    "pinyinNum": "zai4 jian4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 13,
+    "defs": [
+      "goodbye"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1012,
+    "hanzi": "面条",
+    "hanziTrad": "麵條",
+    "pinyin": "miàntiáo",
+    "pinyinNum": "mian4 tiao2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 14,
+    "defs": [
+      "noodles"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1013,
+    "hanzi": "水",
+    "hanziTrad": "水",
+    "pinyin": "shuǐ",
+    "pinyinNum": "shui3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 15,
+    "defs": [
+      "water"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1014,
+    "hanzi": "请问",
+    "hanziTrad": "請問",
+    "pinyin": "qǐngwèn",
+    "pinyinNum": "qing3 wen4",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 16,
+    "defs": [
+      "may I ask",
+      "excuse me"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1015,
+    "hanzi": "多少",
+    "hanziTrad": "多少",
+    "pinyin": "duōshao",
+    "pinyinNum": "duo1 shao3",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 17,
+    "defs": [
+      "how many",
+      "how much"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1016,
+    "hanzi": "米饭",
+    "hanziTrad": "米飯",
+    "pinyin": "mǐfàn",
+    "pinyinNum": "mi3 fan4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 18,
+    "defs": [
+      "cooked rice"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1017,
+    "hanzi": "茶",
+    "hanziTrad": "茶",
+    "pinyin": "chá",
+    "pinyinNum": "cha2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 19,
+    "defs": [
+      "tea"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1018,
+    "hanzi": "很",
+    "hanziTrad": "很",
+    "pinyin": "hěn",
+    "pinyinNum": "hen3",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 20,
+    "defs": [
+      "very"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1019,
+    "hanzi": "好吃",
+    "hanziTrad": "好吃",
+    "pinyin": "hǎochī",
+    "pinyinNum": "hao3 chi1",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 21,
+    "defs": [
+      "tasty",
+      "delicious"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1020,
+    "hanzi": "一",
+    "hanziTrad": "一",
+    "pinyin": "yī",
+    "pinyinNum": "yi1",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 22,
+    "defs": [
+      "one"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1021,
+    "hanzi": "他",
+    "hanziTrad": "他",
+    "pinyin": "tā",
+    "pinyinNum": "ta1",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 23,
+    "defs": [
+      "he",
+      "him"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1022,
+    "hanzi": "她",
+    "hanziTrad": "她",
+    "pinyin": "tā",
+    "pinyinNum": "ta1",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 24,
+    "defs": [
+      "she",
+      "her"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1023,
+    "hanzi": "我们",
+    "hanziTrad": "我們",
+    "pinyin": "wǒmen",
+    "pinyinNum": "wo3 men5",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 25,
+    "defs": [
+      "we",
+      "us"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1024,
+    "hanzi": "你们",
+    "hanziTrad": "你們",
+    "pinyin": "nǐmen",
+    "pinyinNum": "ni3 men5",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 26,
+    "defs": [
+      "you (plural)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1025,
+    "hanzi": "他们",
+    "hanziTrad": "他們",
+    "pinyin": "tāmen",
+    "pinyinNum": "ta1 men5",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 27,
+    "defs": [
+      "they (male or mixed)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1026,
+    "hanzi": "她们",
+    "hanziTrad": "她們",
+    "pinyin": "tāmen",
+    "pinyinNum": "ta1 men5",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 28,
+    "defs": [
+      "they (female)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1027,
+    "hanzi": "谁",
+    "hanziTrad": "誰",
+    "pinyin": "shéi",
+    "pinyinNum": "shui2",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 29,
+    "defs": [
+      "who"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1028,
+    "hanzi": "哪",
+    "hanziTrad": "哪",
+    "pinyin": "nǎ",
+    "pinyinNum": "na3",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 30,
+    "defs": [
+      "which"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1029,
+    "hanzi": "哪儿",
+    "hanziTrad": "哪兒",
+    "pinyin": "nǎér",
+    "pinyinNum": "na3 er2",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 31,
+    "defs": [
+      "where"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1030,
+    "hanzi": "这",
+    "hanziTrad": "這",
+    "pinyin": "zhè",
+    "pinyinNum": "zhe4",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 32,
+    "defs": [
+      "this"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1031,
+    "hanzi": "那",
+    "hanziTrad": "那",
+    "pinyin": "nà",
+    "pinyinNum": "na4",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 33,
+    "defs": [
+      "that"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1032,
+    "hanzi": "人",
+    "hanziTrad": "人",
+    "pinyin": "rén",
+    "pinyinNum": "ren2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 34,
+    "defs": [
+      "person",
+      "people"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1033,
+    "hanzi": "名字",
+    "hanziTrad": "名字",
+    "pinyin": "míngzì",
+    "pinyinNum": "ming2 zi4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 35,
+    "defs": [
+      "name"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1034,
+    "hanzi": "朋友",
+    "hanziTrad": "朋友",
+    "pinyin": "péngyǒu",
+    "pinyinNum": "peng2 you3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 36,
+    "defs": [
+      "friend"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1035,
+    "hanzi": "妈妈",
+    "hanziTrad": "媽媽",
+    "pinyin": "māmā",
+    "pinyinNum": "ma1 ma1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 37,
+    "defs": [
+      "mother",
+      "mom"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1036,
+    "hanzi": "爸爸",
+    "hanziTrad": "爸爸",
+    "pinyin": "bàbà",
+    "pinyinNum": "ba4 ba4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 38,
+    "defs": [
+      "father",
+      "dad"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1037,
+    "hanzi": "哥哥",
+    "hanziTrad": "哥哥",
+    "pinyin": "gēgē",
+    "pinyinNum": "ge1 ge1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 39,
+    "defs": [
+      "older brother"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1038,
+    "hanzi": "姐姐",
+    "hanziTrad": "姐姐",
+    "pinyin": "jiějiě",
+    "pinyinNum": "jie3 jie3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 40,
+    "defs": [
+      "older sister"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1039,
+    "hanzi": "弟弟",
+    "hanziTrad": "弟弟",
+    "pinyin": "dìdi",
+    "pinyinNum": "di4 di5",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 41,
+    "defs": [
+      "younger brother"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1040,
+    "hanzi": "妹妹",
+    "hanziTrad": "妹妹",
+    "pinyin": "mèimèi",
+    "pinyinNum": "mei4 mei4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 42,
+    "defs": [
+      "younger sister"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1041,
+    "hanzi": "儿子",
+    "hanziTrad": "兒子",
+    "pinyin": "érzi",
+    "pinyinNum": "er2 zi5",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 43,
+    "defs": [
+      "son"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1042,
+    "hanzi": "女儿",
+    "hanziTrad": "女兒",
+    "pinyin": "nǚ'ér",
+    "pinyinNum": "nv3 er2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 44,
+    "defs": [
+      "daughter"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1043,
+    "hanzi": "家",
+    "hanziTrad": "家",
+    "pinyin": "jiā",
+    "pinyinNum": "jia1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 45,
+    "defs": [
+      "home",
+      "family"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1044,
+    "hanzi": "先生",
+    "hanziTrad": "先生",
+    "pinyin": "xiānshēng",
+    "pinyinNum": "xian1 sheng1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 46,
+    "defs": [
+      "mister",
+      "sir",
+      "husband"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1045,
+    "hanzi": "小姐",
+    "hanziTrad": "小姐",
+    "pinyin": "xiǎojiě",
+    "pinyinNum": "xiao3 jie3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 47,
+    "defs": [
+      "miss",
+      "young lady"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1046,
+    "hanzi": "老师",
+    "hanziTrad": "老師",
+    "pinyin": "lǎoshī",
+    "pinyinNum": "lao3 shi1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 48,
+    "defs": [
+      "teacher"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1047,
+    "hanzi": "学生",
+    "hanziTrad": "學生",
+    "pinyin": "xuéshēng",
+    "pinyinNum": "xue2 sheng1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 49,
+    "defs": [
+      "student"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1048,
+    "hanzi": "医生",
+    "hanziTrad": "醫生",
+    "pinyin": "yīshēng",
+    "pinyinNum": "yi1 sheng1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 50,
+    "defs": [
+      "doctor"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1049,
+    "hanzi": "服务员",
+    "hanziTrad": "服務員",
+    "pinyin": "fúwùyuán",
+    "pinyinNum": "fu2 wu4 yuan2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 51,
+    "defs": [
+      "waiter",
+      "attendant"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1050,
+    "hanzi": "有",
+    "hanziTrad": "有",
+    "pinyin": "yǒu",
+    "pinyinNum": "you3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 52,
+    "defs": [
+      "to have",
+      "there is"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1051,
+    "hanzi": "没有",
+    "hanziTrad": "沒有",
+    "pinyin": "méiyǒu",
+    "pinyinNum": "mei2 you3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 53,
+    "defs": [
+      "to not have",
+      "there is not"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1052,
+    "hanzi": "在",
+    "hanziTrad": "在",
+    "pinyin": "zài",
+    "pinyinNum": "zai4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 54,
+    "defs": [
+      "to be at",
+      "to exist"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1053,
+    "hanzi": "去",
+    "hanziTrad": "去",
+    "pinyin": "qù",
+    "pinyinNum": "qu4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 55,
+    "defs": [
+      "to go"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1054,
+    "hanzi": "来",
+    "hanziTrad": "來",
+    "pinyin": "lái",
+    "pinyinNum": "lai2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 56,
+    "defs": [
+      "to come"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1055,
+    "hanzi": "回",
+    "hanziTrad": "回",
+    "pinyin": "huí",
+    "pinyinNum": "hui2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 57,
+    "defs": [
+      "to return"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1056,
+    "hanzi": "要",
+    "hanziTrad": "要",
+    "pinyin": "yào",
+    "pinyinNum": "yao4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 58,
+    "defs": [
+      "to want",
+      "to need"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1057,
+    "hanzi": "会",
+    "hanziTrad": "會",
+    "pinyin": "huì",
+    "pinyinNum": "hui4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 59,
+    "defs": [
+      "can",
+      "to be able to",
+      "will"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1058,
+    "hanzi": "能",
+    "hanziTrad": "能",
+    "pinyin": "néng",
+    "pinyinNum": "neng2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 60,
+    "defs": [
+      "can",
+      "to be able to"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1059,
+    "hanzi": "可以",
+    "hanziTrad": "可以",
+    "pinyin": "kěyǐ",
+    "pinyinNum": "ke3 yi3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 61,
+    "defs": [
+      "can",
+      "may"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1060,
+    "hanzi": "喜欢",
+    "hanziTrad": "喜歡",
+    "pinyin": "xǐhuān",
+    "pinyinNum": "xi3 huan1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 62,
+    "defs": [
+      "to like"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1061,
+    "hanzi": "爱",
+    "hanziTrad": "愛",
+    "pinyin": "ài",
+    "pinyinNum": "ai4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 63,
+    "defs": [
+      "to love"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1062,
+    "hanzi": "看",
+    "hanziTrad": "看",
+    "pinyin": "kàn",
+    "pinyinNum": "kan4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 64,
+    "defs": [
+      "to look",
+      "to watch",
+      "to read"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1063,
+    "hanzi": "听",
+    "hanziTrad": "聽",
+    "pinyin": "tīng",
+    "pinyinNum": "ting1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 65,
+    "defs": [
+      "to listen"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1064,
+    "hanzi": "说",
+    "hanziTrad": "說",
+    "pinyin": "shuō",
+    "pinyinNum": "shuo1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 66,
+    "defs": [
+      "to speak",
+      "to say"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1065,
+    "hanzi": "读",
+    "hanziTrad": "讀",
+    "pinyin": "dú",
+    "pinyinNum": "du2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 67,
+    "defs": [
+      "to read aloud",
+      "to study"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1066,
+    "hanzi": "写",
+    "hanziTrad": "寫",
+    "pinyin": "xiě",
+    "pinyinNum": "xie3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 68,
+    "defs": [
+      "to write"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1067,
+    "hanzi": "学",
+    "hanziTrad": "學",
+    "pinyin": "xué",
+    "pinyinNum": "xue2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 69,
+    "defs": [
+      "to learn",
+      "to study"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1068,
+    "hanzi": "学习",
+    "hanziTrad": "學習",
+    "pinyin": "xuéxí",
+    "pinyinNum": "xue2 xi2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 70,
+    "defs": [
+      "to study",
+      "to learn"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1069,
+    "hanzi": "教",
+    "hanziTrad": "教",
+    "pinyin": "jiāo",
+    "pinyinNum": "jiao4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 71,
+    "defs": [
+      "to teach"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1070,
+    "hanzi": "问",
+    "hanziTrad": "問",
+    "pinyin": "wèn",
+    "pinyinNum": "wen4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 72,
+    "defs": [
+      "to ask"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1071,
+    "hanzi": "知道",
+    "hanziTrad": "知道",
+    "pinyin": "zhīdào",
+    "pinyinNum": "zhi1 dao4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 73,
+    "defs": [
+      "to know"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1072,
+    "hanzi": "觉得",
+    "hanziTrad": "覺得",
+    "pinyin": "juéde",
+    "pinyinNum": "jue2 de5",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 74,
+    "defs": [
+      "to feel",
+      "to think"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1073,
+    "hanzi": "认识",
+    "hanziTrad": "認識",
+    "pinyin": "rènshi",
+    "pinyinNum": "ren4 shi2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 75,
+    "defs": [
+      "to know (a person)",
+      "to recognize"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1074,
+    "hanzi": "叫",
+    "hanziTrad": "叫",
+    "pinyin": "jiào",
+    "pinyinNum": "jiao4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 76,
+    "defs": [
+      "to be called",
+      "to call"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1075,
+    "hanzi": "姓",
+    "hanziTrad": "姓",
+    "pinyin": "xìng",
+    "pinyinNum": "xing4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 77,
+    "defs": [
+      "surname",
+      "to be surnamed"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1076,
+    "hanzi": "住",
+    "hanziTrad": "住",
+    "pinyin": "zhù",
+    "pinyinNum": "zhu4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 78,
+    "defs": [
+      "to live",
+      "to stay"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1077,
+    "hanzi": "做",
+    "hanziTrad": "做",
+    "pinyin": "zuò",
+    "pinyinNum": "zuo4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 79,
+    "defs": [
+      "to do",
+      "to make"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1078,
+    "hanzi": "买",
+    "hanziTrad": "買",
+    "pinyin": "mǎi",
+    "pinyinNum": "mai3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 80,
+    "defs": [
+      "to buy"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1079,
+    "hanzi": "卖",
+    "hanziTrad": "賣",
+    "pinyin": "mài",
+    "pinyinNum": "mai4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 81,
+    "defs": [
+      "to sell"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1080,
+    "hanzi": "开",
+    "hanziTrad": "開",
+    "pinyin": "kāi",
+    "pinyinNum": "kai1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 82,
+    "defs": [
+      "to open",
+      "to drive"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1081,
+    "hanzi": "关",
+    "hanziTrad": "關",
+    "pinyin": "guān",
+    "pinyinNum": "guan1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 83,
+    "defs": [
+      "to close",
+      "to turn off"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1082,
+    "hanzi": "坐",
+    "hanziTrad": "坐",
+    "pinyin": "zuò",
+    "pinyinNum": "zuo4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 84,
+    "defs": [
+      "to sit",
+      "to travel by"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1083,
+    "hanzi": "站",
+    "hanziTrad": "站",
+    "pinyin": "zhàn",
+    "pinyinNum": "zhan4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 85,
+    "defs": [
+      "to stand",
+      "station"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1084,
+    "hanzi": "走",
+    "hanziTrad": "走",
+    "pinyin": "zǒu",
+    "pinyinNum": "zou3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 86,
+    "defs": [
+      "to walk",
+      "to go"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1085,
+    "hanzi": "跑",
+    "hanziTrad": "跑",
+    "pinyin": "pǎo",
+    "pinyinNum": "pao3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 87,
+    "defs": [
+      "to run"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1086,
+    "hanzi": "等",
+    "hanziTrad": "等",
+    "pinyin": "děng",
+    "pinyinNum": "deng3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 88,
+    "defs": [
+      "to wait"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1087,
+    "hanzi": "找",
+    "hanziTrad": "找",
+    "pinyin": "zhǎo",
+    "pinyinNum": "zhao3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 89,
+    "defs": [
+      "to look for"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1088,
+    "hanzi": "给",
+    "hanziTrad": "給",
+    "pinyin": "gěi",
+    "pinyinNum": "gei3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 90,
+    "defs": [
+      "to give",
+      "for"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1089,
+    "hanzi": "帮",
+    "hanziTrad": "幫",
+    "pinyin": "bāng",
+    "pinyinNum": "bang1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 91,
+    "defs": [
+      "to help"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1090,
+    "hanzi": "帮助",
+    "hanziTrad": "幫助",
+    "pinyin": "bāngzhù",
+    "pinyinNum": "bang1 zhu4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 92,
+    "defs": [
+      "to help",
+      "help"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1091,
+    "hanzi": "工作",
+    "hanziTrad": "工作",
+    "pinyin": "gōngzuò",
+    "pinyinNum": "gong1 zuo4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 93,
+    "defs": [
+      "to work",
+      "job"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1092,
+    "hanzi": "休息",
+    "hanziTrad": "休息",
+    "pinyin": "xiūxi",
+    "pinyinNum": "xiu1 xi1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 94,
+    "defs": [
+      "to rest"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1093,
+    "hanzi": "玩",
+    "hanziTrad": "玩",
+    "pinyin": "wán",
+    "pinyinNum": "wan2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 95,
+    "defs": [
+      "to play",
+      "to have fun"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1094,
+    "hanzi": "唱歌",
+    "hanziTrad": "唱歌",
+    "pinyin": "chànggē",
+    "pinyinNum": "chang4 ge1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 96,
+    "defs": [
+      "to sing"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1095,
+    "hanzi": "跳舞",
+    "hanziTrad": "跳舞",
+    "pinyin": "tiàowǔ",
+    "pinyinNum": "tiao4 wu3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 97,
+    "defs": [
+      "to dance"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1096,
+    "hanzi": "游泳",
+    "hanziTrad": "游泳",
+    "pinyin": "yóuyǒng",
+    "pinyinNum": "you2 yong3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 98,
+    "defs": [
+      "to swim"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1097,
+    "hanzi": "睡觉",
+    "hanziTrad": "睡覺",
+    "pinyin": "shuìjiào",
+    "pinyinNum": "shui4 jiao4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 99,
+    "defs": [
+      "to sleep"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1098,
+    "hanzi": "起床",
+    "hanziTrad": "起床",
+    "pinyin": "qǐchuáng",
+    "pinyinNum": "qi3 chuang2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 100,
+    "defs": [
+      "to get up"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1099,
+    "hanzi": "吃饭",
+    "hanziTrad": "吃飯",
+    "pinyin": "chīfàn",
+    "pinyinNum": "chi1 fan4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 101,
+    "defs": [
+      "to eat a meal"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1100,
+    "hanzi": "喝水",
+    "hanziTrad": "喝水",
+    "pinyin": "hēshuǐ",
+    "pinyinNum": "he1 shui3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 102,
+    "defs": [
+      "to drink water"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1101,
+    "hanzi": "下雨",
+    "hanziTrad": "下雨",
+    "pinyin": "xiàyǔ",
+    "pinyinNum": "xia4 yu3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 103,
+    "defs": [
+      "to rain"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1102,
+    "hanzi": "打电话",
+    "hanziTrad": "打電話",
+    "pinyin": "dǎdiànhuà",
+    "pinyinNum": "da3 dian4 hua4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 104,
+    "defs": [
+      "to make a phone call"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1103,
+    "hanzi": "打",
+    "hanziTrad": "打",
+    "pinyin": "dǎ",
+    "pinyinNum": "da3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 105,
+    "defs": [
+      "to hit",
+      "to play",
+      "to call"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1104,
+    "hanzi": "见",
+    "hanziTrad": "見",
+    "pinyin": "jiàn",
+    "pinyinNum": "jian4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 106,
+    "defs": [
+      "to see",
+      "to meet"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1105,
+    "hanzi": "开始",
+    "hanziTrad": "開始",
+    "pinyin": "kāishǐ",
+    "pinyinNum": "kai1 shi3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 107,
+    "defs": [
+      "to begin"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1106,
+    "hanzi": "结束",
+    "hanziTrad": "結束",
+    "pinyin": "jiéshù",
+    "pinyinNum": "jie2 shu4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 108,
+    "defs": [
+      "to end"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1107,
+    "hanzi": "欢迎",
+    "hanziTrad": "歡迎",
+    "pinyin": "huānyíng",
+    "pinyinNum": "huan1 ying2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 109,
+    "defs": [
+      "to welcome"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1108,
+    "hanzi": "需要",
+    "hanziTrad": "需要",
+    "pinyin": "xūyào",
+    "pinyinNum": "xu1 yao4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 110,
+    "defs": [
+      "to need"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1109,
+    "hanzi": "送",
+    "hanziTrad": "送",
+    "pinyin": "sòng",
+    "pinyinNum": "song4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 111,
+    "defs": [
+      "to give",
+      "to see off"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1110,
+    "hanzi": "用",
+    "hanziTrad": "用",
+    "pinyin": "yòng",
+    "pinyinNum": "yong4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 112,
+    "defs": [
+      "to use"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1111,
+    "hanzi": "过",
+    "hanziTrad": "過",
+    "pinyin": "guò",
+    "pinyinNum": "guo4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 113,
+    "defs": [
+      "to pass",
+      "to cross"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1112,
+    "hanzi": "到",
+    "hanziTrad": "到",
+    "pinyin": "dào",
+    "pinyinNum": "dao4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 114,
+    "defs": [
+      "to arrive"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1113,
+    "hanzi": "进",
+    "hanziTrad": "進",
+    "pinyin": "jìn",
+    "pinyinNum": "jin4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 115,
+    "defs": [
+      "to enter"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1114,
+    "hanzi": "出",
+    "hanziTrad": "出",
+    "pinyin": "chū",
+    "pinyinNum": "chu1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 116,
+    "defs": [
+      "to go out"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1115,
+    "hanzi": "回家",
+    "hanziTrad": "回家",
+    "pinyin": "huíjiā",
+    "pinyinNum": "hui2 jia1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 117,
+    "defs": [
+      "to go home"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1116,
+    "hanzi": "走路",
+    "hanziTrad": "走路",
+    "pinyin": "zǒulù",
+    "pinyinNum": "zou3 lu4",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 118,
+    "defs": [
+      "to walk"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1117,
+    "hanzi": "小心",
+    "hanziTrad": "小心",
+    "pinyin": "xiǎoxīn",
+    "pinyinNum": "xiao3 xin1",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 119,
+    "defs": [
+      "to be careful"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1118,
+    "hanzi": "咖啡",
+    "hanziTrad": "咖啡",
+    "pinyin": "kāfēi",
+    "pinyinNum": "ka1 fei1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 120,
+    "defs": [
+      "coffee"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1119,
+    "hanzi": "鸡蛋",
+    "hanziTrad": "雞蛋",
+    "pinyin": "jīdàn",
+    "pinyinNum": "ji1 dan4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 121,
+    "defs": [
+      "egg"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1120,
+    "hanzi": "牛奶",
+    "hanziTrad": "牛奶",
+    "pinyin": "niúnǎi",
+    "pinyinNum": "niu2 nai3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 122,
+    "defs": [
+      "milk"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1121,
+    "hanzi": "水果",
+    "hanziTrad": "水果",
+    "pinyin": "shuǐguǒ",
+    "pinyinNum": "shui3 guo3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 123,
+    "defs": [
+      "fruit"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1122,
+    "hanzi": "苹果",
+    "hanziTrad": "蘋果",
+    "pinyin": "píngguǒ",
+    "pinyinNum": "ping2 guo3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 124,
+    "defs": [
+      "apple"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1123,
+    "hanzi": "西瓜",
+    "hanziTrad": "西瓜",
+    "pinyin": "xīguā",
+    "pinyinNum": "xi1 gua1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 125,
+    "defs": [
+      "watermelon"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1124,
+    "hanzi": "菜",
+    "hanziTrad": "菜",
+    "pinyin": "cài",
+    "pinyinNum": "cai4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 126,
+    "defs": [
+      "dish",
+      "vegetable"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1125,
+    "hanzi": "肉",
+    "hanziTrad": "肉",
+    "pinyin": "ròu",
+    "pinyinNum": "rou4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 127,
+    "defs": [
+      "meat"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1126,
+    "hanzi": "鱼",
+    "hanziTrad": "魚",
+    "pinyin": "yú",
+    "pinyinNum": "yu2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 128,
+    "defs": [
+      "fish"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1127,
+    "hanzi": "饭",
+    "hanziTrad": "飯",
+    "pinyin": "fàn",
+    "pinyinNum": "fan4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 129,
+    "defs": [
+      "meal",
+      "rice"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1128,
+    "hanzi": "早饭",
+    "hanziTrad": "早飯",
+    "pinyin": "zǎofàn",
+    "pinyinNum": "zao3 fan4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 130,
+    "defs": [
+      "breakfast"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1129,
+    "hanzi": "午饭",
+    "hanziTrad": "午飯",
+    "pinyin": "wǔfàn",
+    "pinyinNum": "wu3 fan4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 131,
+    "defs": [
+      "lunch"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1130,
+    "hanzi": "晚饭",
+    "hanziTrad": "晚飯",
+    "pinyin": "wǎnfàn",
+    "pinyinNum": "wan3 fan4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 132,
+    "defs": [
+      "dinner"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1131,
+    "hanzi": "钱",
+    "hanziTrad": "錢",
+    "pinyin": "qián",
+    "pinyinNum": "qian2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 133,
+    "defs": [
+      "money"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1132,
+    "hanzi": "块",
+    "hanziTrad": "塊",
+    "pinyin": "kuài",
+    "pinyinNum": "kuai4",
+    "pos": "measure",
+    "hsk": 1,
+    "freq": 134,
+    "defs": [
+      "piece",
+      "yuan (colloquial)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1133,
+    "hanzi": "元",
+    "hanziTrad": "元",
+    "pinyin": "yuán",
+    "pinyinNum": "yuan2",
+    "pos": "measure",
+    "hsk": 1,
+    "freq": 135,
+    "defs": [
+      "yuan (currency)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1134,
+    "hanzi": "东西",
+    "hanziTrad": "東西",
+    "pinyin": "dōngxi",
+    "pinyinNum": "dong1 xi1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 136,
+    "defs": [
+      "thing",
+      "stuff"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1135,
+    "hanzi": "衣服",
+    "hanziTrad": "衣服",
+    "pinyin": "yīfu",
+    "pinyinNum": "yi1 fu2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 137,
+    "defs": [
+      "clothes"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1136,
+    "hanzi": "鞋子",
+    "hanziTrad": "鞋子",
+    "pinyin": "xiézi",
+    "pinyinNum": "xie2 zi5",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 138,
+    "defs": [
+      "shoes"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1137,
+    "hanzi": "书",
+    "hanziTrad": "書",
+    "pinyin": "shū",
+    "pinyinNum": "shu1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 139,
+    "defs": [
+      "book"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1138,
+    "hanzi": "笔",
+    "hanziTrad": "筆",
+    "pinyin": "bǐ",
+    "pinyinNum": "bi3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 140,
+    "defs": [
+      "pen"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1139,
+    "hanzi": "桌子",
+    "hanziTrad": "桌子",
+    "pinyin": "zhuōzi",
+    "pinyinNum": "zhuo1 zi5",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 141,
+    "defs": [
+      "table"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1140,
+    "hanzi": "椅子",
+    "hanziTrad": "椅子",
+    "pinyin": "yǐzi",
+    "pinyinNum": "yi3 zi5",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 142,
+    "defs": [
+      "chair"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1141,
+    "hanzi": "手机",
+    "hanziTrad": "手機",
+    "pinyin": "shǒujī",
+    "pinyinNum": "shou3 ji1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 143,
+    "defs": [
+      "mobile phone"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1142,
+    "hanzi": "电脑",
+    "hanziTrad": "電腦",
+    "pinyin": "diànnǎo",
+    "pinyinNum": "dian4 nao3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 144,
+    "defs": [
+      "computer"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1143,
+    "hanzi": "电视",
+    "hanziTrad": "電視",
+    "pinyin": "diànshì",
+    "pinyinNum": "dian4 shi4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 145,
+    "defs": [
+      "television"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1144,
+    "hanzi": "电影",
+    "hanziTrad": "電影",
+    "pinyin": "diànyǐng",
+    "pinyinNum": "dian4 ying3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 146,
+    "defs": [
+      "movie"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1145,
+    "hanzi": "电话",
+    "hanziTrad": "電話",
+    "pinyin": "diànhuà",
+    "pinyinNum": "dian4 hua4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 147,
+    "defs": [
+      "telephone",
+      "phone call"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1146,
+    "hanzi": "车",
+    "hanziTrad": "車",
+    "pinyin": "chē",
+    "pinyinNum": "che1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 148,
+    "defs": [
+      "vehicle",
+      "car"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1147,
+    "hanzi": "出租车",
+    "hanziTrad": "出租車",
+    "pinyin": "chūzūchē",
+    "pinyinNum": "chu1 zu1 che1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 149,
+    "defs": [
+      "taxi"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1148,
+    "hanzi": "公交车",
+    "hanziTrad": "公交車",
+    "pinyin": "gōngjiāochē",
+    "pinyinNum": "gong1 jiao1 che1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 150,
+    "defs": [
+      "bus"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1149,
+    "hanzi": "地铁",
+    "hanziTrad": "地鐵",
+    "pinyin": "dìtiě",
+    "pinyinNum": "di4 tie3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 151,
+    "defs": [
+      "subway",
+      "metro"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1150,
+    "hanzi": "自行车",
+    "hanziTrad": "自行車",
+    "pinyin": "zìxíngchē",
+    "pinyinNum": "zi4 xing2 che1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 152,
+    "defs": [
+      "bicycle"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1151,
+    "hanzi": "飞机",
+    "hanziTrad": "飛機",
+    "pinyin": "fēijī",
+    "pinyinNum": "fei1 ji1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 153,
+    "defs": [
+      "airplane"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1152,
+    "hanzi": "火车",
+    "hanziTrad": "火車",
+    "pinyin": "huǒchē",
+    "pinyinNum": "huo3 che1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 154,
+    "defs": [
+      "train"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1153,
+    "hanzi": "火车站",
+    "hanziTrad": "火車站",
+    "pinyin": "huǒchēzhàn",
+    "pinyinNum": "huo3 che1 zhan4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 155,
+    "defs": [
+      "train station"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1154,
+    "hanzi": "机场",
+    "hanziTrad": "機場",
+    "pinyin": "jīchǎng",
+    "pinyinNum": "ji1 chang3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 156,
+    "defs": [
+      "airport"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1155,
+    "hanzi": "医院",
+    "hanziTrad": "醫院",
+    "pinyin": "yīyuàn",
+    "pinyinNum": "yi1 yuan4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 157,
+    "defs": [
+      "hospital"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1156,
+    "hanzi": "学校",
+    "hanziTrad": "學校",
+    "pinyin": "xuéxiào",
+    "pinyinNum": "xue2 xiao4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 158,
+    "defs": [
+      "school"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1157,
+    "hanzi": "商店",
+    "hanziTrad": "商店",
+    "pinyin": "shāngdiàn",
+    "pinyinNum": "shang1 dian4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 159,
+    "defs": [
+      "shop"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1158,
+    "hanzi": "饭店",
+    "hanziTrad": "飯店",
+    "pinyin": "fàndiàn",
+    "pinyinNum": "fan4 dian4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 160,
+    "defs": [
+      "restaurant",
+      "hotel"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1159,
+    "hanzi": "银行",
+    "hanziTrad": "銀行",
+    "pinyin": "yínháng",
+    "pinyinNum": "yin2 hang2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 161,
+    "defs": [
+      "bank"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1160,
+    "hanzi": "厕所",
+    "hanziTrad": "廁所",
+    "pinyin": "cèsuǒ",
+    "pinyinNum": "ce4 suo3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 162,
+    "defs": [
+      "toilet",
+      "restroom"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1161,
+    "hanzi": "公园",
+    "hanziTrad": "公園",
+    "pinyin": "gōngyuán",
+    "pinyinNum": "gong1 yuan2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 163,
+    "defs": [
+      "park"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1162,
+    "hanzi": "房间",
+    "hanziTrad": "房間",
+    "pinyin": "fángjiān",
+    "pinyinNum": "fang2 jian1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 164,
+    "defs": [
+      "room"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1163,
+    "hanzi": "房子",
+    "hanziTrad": "房子",
+    "pinyin": "fángzi",
+    "pinyinNum": "fang2 zi5",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 165,
+    "defs": [
+      "house"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1164,
+    "hanzi": "路",
+    "hanziTrad": "路",
+    "pinyin": "lù",
+    "pinyinNum": "lu4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 166,
+    "defs": [
+      "road",
+      "way"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1165,
+    "hanzi": "路上",
+    "hanziTrad": "路上",
+    "pinyin": "lùshang",
+    "pinyinNum": "lu4 shang4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 167,
+    "defs": [
+      "on the way"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1166,
+    "hanzi": "门",
+    "hanziTrad": "門",
+    "pinyin": "mén",
+    "pinyinNum": "men2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 168,
+    "defs": [
+      "door",
+      "gate"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1167,
+    "hanzi": "时间",
+    "hanziTrad": "時間",
+    "pinyin": "shíjiān",
+    "pinyinNum": "shi2 jian1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 169,
+    "defs": [
+      "time"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1168,
+    "hanzi": "时候",
+    "hanziTrad": "時候",
+    "pinyin": "shíhou",
+    "pinyinNum": "shi2 hou4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 170,
+    "defs": [
+      "time",
+      "moment"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1169,
+    "hanzi": "分钟",
+    "hanziTrad": "分鐘",
+    "pinyin": "fēnzhōng",
+    "pinyinNum": "fen1 zhong1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 171,
+    "defs": [
+      "minute"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1170,
+    "hanzi": "点",
+    "hanziTrad": "點",
+    "pinyin": "diǎn",
+    "pinyinNum": "dian3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 172,
+    "defs": [
+      "o'clock",
+      "point"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1171,
+    "hanzi": "小时",
+    "hanziTrad": "小時",
+    "pinyin": "xiǎoshí",
+    "pinyinNum": "xiao3 shi2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 173,
+    "defs": [
+      "hour"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1172,
+    "hanzi": "天",
+    "hanziTrad": "天",
+    "pinyin": "tiān",
+    "pinyinNum": "tian1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 174,
+    "defs": [
+      "day",
+      "sky"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1173,
+    "hanzi": "星期",
+    "hanziTrad": "星期",
+    "pinyin": "xīngqī",
+    "pinyinNum": "xing1 qi1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 175,
+    "defs": [
+      "week"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1174,
+    "hanzi": "周末",
+    "hanziTrad": "週末",
+    "pinyin": "zhōumò",
+    "pinyinNum": "zhou1 mo4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 176,
+    "defs": [
+      "weekend"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1175,
+    "hanzi": "月",
+    "hanziTrad": "月",
+    "pinyin": "yuè",
+    "pinyinNum": "yue4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 177,
+    "defs": [
+      "month",
+      "moon"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1176,
+    "hanzi": "年",
+    "hanziTrad": "年",
+    "pinyin": "nián",
+    "pinyinNum": "nian2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 178,
+    "defs": [
+      "year"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1177,
+    "hanzi": "岁",
+    "hanziTrad": "歲",
+    "pinyin": "suì",
+    "pinyinNum": "sui4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 179,
+    "defs": [
+      "years of age"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1178,
+    "hanzi": "生日",
+    "hanziTrad": "生日",
+    "pinyin": "shēngrì",
+    "pinyinNum": "sheng1 ri4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 180,
+    "defs": [
+      "birthday"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1179,
+    "hanzi": "天气",
+    "hanziTrad": "天氣",
+    "pinyin": "tiānqì",
+    "pinyinNum": "tian1 qi4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 181,
+    "defs": [
+      "weather"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1180,
+    "hanzi": "雨",
+    "hanziTrad": "雨",
+    "pinyin": "yǔ",
+    "pinyinNum": "yu3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 182,
+    "defs": [
+      "rain"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1181,
+    "hanzi": "风",
+    "hanziTrad": "風",
+    "pinyin": "fēng",
+    "pinyinNum": "feng1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 183,
+    "defs": [
+      "wind"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1182,
+    "hanzi": "雪",
+    "hanziTrad": "雪",
+    "pinyin": "xuě",
+    "pinyinNum": "xue3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 184,
+    "defs": [
+      "snow"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1183,
+    "hanzi": "太阳",
+    "hanziTrad": "太陽",
+    "pinyin": "tàiyáng",
+    "pinyinNum": "tai4 yang2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 185,
+    "defs": [
+      "sun"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1184,
+    "hanzi": "问题",
+    "hanziTrad": "問題",
+    "pinyin": "wèntí",
+    "pinyinNum": "wen4 ti2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 186,
+    "defs": [
+      "question",
+      "problem"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1185,
+    "hanzi": "汉语",
+    "hanziTrad": "漢語",
+    "pinyin": "Hànyǔ",
+    "pinyinNum": "han4 yu3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 187,
+    "defs": [
+      "Chinese language"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1186,
+    "hanzi": "英语",
+    "hanziTrad": "英語",
+    "pinyin": "Yīngyǔ",
+    "pinyinNum": "ying1 yu3",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 188,
+    "defs": [
+      "English language"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1187,
+    "hanzi": "头疼",
+    "hanziTrad": "頭疼",
+    "pinyin": "tóuténg",
+    "pinyinNum": "tou2 teng2",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 189,
+    "defs": [
+      "headache",
+      "to have a headache"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1188,
+    "hanzi": "口",
+    "hanziTrad": "口",
+    "pinyin": "kǒu",
+    "pinyinNum": "kou3",
+    "pos": "measure",
+    "hsk": 1,
+    "freq": 190,
+    "defs": [
+      "mouth",
+      "people (in a family)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1189,
+    "hanzi": "大",
+    "hanziTrad": "大",
+    "pinyin": "dà",
+    "pinyinNum": "da4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 191,
+    "defs": [
+      "big"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1190,
+    "hanzi": "小",
+    "hanziTrad": "小",
+    "pinyin": "xiǎo",
+    "pinyinNum": "xiao3",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 192,
+    "defs": [
+      "small"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1191,
+    "hanzi": "多",
+    "hanziTrad": "多",
+    "pinyin": "duō",
+    "pinyinNum": "duo1",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 193,
+    "defs": [
+      "many",
+      "much"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1192,
+    "hanzi": "少",
+    "hanziTrad": "少",
+    "pinyin": "shǎo",
+    "pinyinNum": "shao3",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 194,
+    "defs": [
+      "few",
+      "little"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1193,
+    "hanzi": "高",
+    "hanziTrad": "高",
+    "pinyin": "gāo",
+    "pinyinNum": "gao1",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 195,
+    "defs": [
+      "tall",
+      "high"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1194,
+    "hanzi": "矮",
+    "hanziTrad": "矮",
+    "pinyin": "ǎi",
+    "pinyinNum": "ai3",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 196,
+    "defs": [
+      "short (height)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1195,
+    "hanzi": "长",
+    "hanziTrad": "長",
+    "pinyin": "cháng",
+    "pinyinNum": "zhang3",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 197,
+    "defs": [
+      "long"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1196,
+    "hanzi": "短",
+    "hanziTrad": "短",
+    "pinyin": "duǎn",
+    "pinyinNum": "duan3",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 198,
+    "defs": [
+      "short (length)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1197,
+    "hanzi": "新",
+    "hanziTrad": "新",
+    "pinyin": "xīn",
+    "pinyinNum": "xin1",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 199,
+    "defs": [
+      "new"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1198,
+    "hanzi": "旧",
+    "hanziTrad": "舊",
+    "pinyin": "jiù",
+    "pinyinNum": "jiu4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 200,
+    "defs": [
+      "old (objects)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1199,
+    "hanzi": "快",
+    "hanziTrad": "快",
+    "pinyin": "kuài",
+    "pinyinNum": "kuai4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 201,
+    "defs": [
+      "fast"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1200,
+    "hanzi": "慢",
+    "hanziTrad": "慢",
+    "pinyin": "màn",
+    "pinyinNum": "man4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 202,
+    "defs": [
+      "slow"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1201,
+    "hanzi": "热",
+    "hanziTrad": "熱",
+    "pinyin": "rè",
+    "pinyinNum": "re4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 203,
+    "defs": [
+      "hot"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1202,
+    "hanzi": "冷",
+    "hanziTrad": "冷",
+    "pinyin": "lěng",
+    "pinyinNum": "leng3",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 204,
+    "defs": [
+      "cold"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1203,
+    "hanzi": "远",
+    "hanziTrad": "遠",
+    "pinyin": "yuǎn",
+    "pinyinNum": "yuan3",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 205,
+    "defs": [
+      "far"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1204,
+    "hanzi": "近",
+    "hanziTrad": "近",
+    "pinyin": "jìn",
+    "pinyinNum": "jin4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 206,
+    "defs": [
+      "near"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1205,
+    "hanzi": "贵",
+    "hanziTrad": "貴",
+    "pinyin": "guì",
+    "pinyinNum": "gui4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 207,
+    "defs": [
+      "expensive"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1206,
+    "hanzi": "便宜",
+    "hanziTrad": "便宜",
+    "pinyin": "piányi",
+    "pinyinNum": "pian2 yi5",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 208,
+    "defs": [
+      "cheap"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1207,
+    "hanzi": "好看",
+    "hanziTrad": "好看",
+    "pinyin": "hǎokàn",
+    "pinyinNum": "hao3 kan4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 209,
+    "defs": [
+      "good-looking"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1208,
+    "hanzi": "高兴",
+    "hanziTrad": "高興",
+    "pinyin": "gāoxìng",
+    "pinyinNum": "gao1 xing4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 210,
+    "defs": [
+      "happy",
+      "glad"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1209,
+    "hanzi": "快乐",
+    "hanziTrad": "快樂",
+    "pinyin": "kuàilè",
+    "pinyinNum": "kuai4 le4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 211,
+    "defs": [
+      "happy"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1210,
+    "hanzi": "忙",
+    "hanziTrad": "忙",
+    "pinyin": "máng",
+    "pinyinNum": "mang2",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 212,
+    "defs": [
+      "busy"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1211,
+    "hanzi": "累",
+    "hanziTrad": "累",
+    "pinyin": "lèi",
+    "pinyinNum": "lei4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 213,
+    "defs": [
+      "tired"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1212,
+    "hanzi": "饿",
+    "hanziTrad": "餓",
+    "pinyin": "è",
+    "pinyinNum": "e4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 214,
+    "defs": [
+      "hungry"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1213,
+    "hanzi": "渴",
+    "hanziTrad": "渴",
+    "pinyin": "kě",
+    "pinyinNum": "ke3",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 215,
+    "defs": [
+      "thirsty"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1214,
+    "hanzi": "对",
+    "hanziTrad": "對",
+    "pinyin": "duì",
+    "pinyinNum": "dui4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 216,
+    "defs": [
+      "correct",
+      "right"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1215,
+    "hanzi": "错",
+    "hanziTrad": "錯",
+    "pinyin": "cuò",
+    "pinyinNum": "cuo4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 217,
+    "defs": [
+      "wrong"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1216,
+    "hanzi": "不错",
+    "hanziTrad": "不錯",
+    "pinyin": "bùcuò",
+    "pinyinNum": "bu4 cuo4",
+    "pos": "adj",
+    "hsk": 1,
+    "freq": 218,
+    "defs": [
+      "not bad",
+      "pretty good"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1217,
+    "hanzi": "真",
+    "hanziTrad": "真",
+    "pinyin": "zhēn",
+    "pinyinNum": "zhen1",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 219,
+    "defs": [
+      "really",
+      "true"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1218,
+    "hanzi": "太",
+    "hanziTrad": "太",
+    "pinyin": "tài",
+    "pinyinNum": "tai4",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 220,
+    "defs": [
+      "too",
+      "excessively"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1219,
+    "hanzi": "非常",
+    "hanziTrad": "非常",
+    "pinyin": "fēicháng",
+    "pinyinNum": "fei1 chang2",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 221,
+    "defs": [
+      "very",
+      "extremely"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1220,
+    "hanzi": "有点",
+    "hanziTrad": "有點",
+    "pinyin": "yǒudiǎn",
+    "pinyinNum": "you3 dian3",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 222,
+    "defs": [
+      "a little",
+      "somewhat"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1221,
+    "hanzi": "都",
+    "hanziTrad": "都",
+    "pinyin": "dōu",
+    "pinyinNum": "dou1",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 223,
+    "defs": [
+      "all",
+      "both"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1222,
+    "hanzi": "也",
+    "hanziTrad": "也",
+    "pinyin": "yě",
+    "pinyinNum": "ye3",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 224,
+    "defs": [
+      "also",
+      "too"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1223,
+    "hanzi": "还",
+    "hanziTrad": "還",
+    "pinyin": "hái",
+    "pinyinNum": "hai2",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 225,
+    "defs": [
+      "still",
+      "also"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1224,
+    "hanzi": "再",
+    "hanziTrad": "再",
+    "pinyin": "zài",
+    "pinyinNum": "zai4",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 226,
+    "defs": [
+      "again",
+      "then"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1225,
+    "hanzi": "就",
+    "hanziTrad": "就",
+    "pinyin": "jiù",
+    "pinyinNum": "jiu4",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 227,
+    "defs": [
+      "then",
+      "just"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1226,
+    "hanzi": "只",
+    "hanziTrad": "只",
+    "pinyin": "zhǐ",
+    "pinyinNum": "zhi3",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 228,
+    "defs": [
+      "only"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1227,
+    "hanzi": "一起",
+    "hanziTrad": "一起",
+    "pinyin": "yīqǐ",
+    "pinyinNum": "yi4 qi3",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 229,
+    "defs": [
+      "together"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1228,
+    "hanzi": "一直",
+    "hanziTrad": "一直",
+    "pinyin": "yīzhí",
+    "pinyinNum": "yi4 zhi2",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 230,
+    "defs": [
+      "straight",
+      "continuously"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1229,
+    "hanzi": "已经",
+    "hanziTrad": "已經",
+    "pinyin": "yǐjīng",
+    "pinyinNum": "yi3 jing1",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 231,
+    "defs": [
+      "already"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1230,
+    "hanzi": "正在",
+    "hanziTrad": "正在",
+    "pinyin": "zhèngzài",
+    "pinyinNum": "zheng4 zai4",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 232,
+    "defs": [
+      "in the middle of"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1231,
+    "hanzi": "一下",
+    "hanziTrad": "一下",
+    "pinyin": "yīxià",
+    "pinyinNum": "yi1 xia4",
+    "pos": "adv",
+    "hsk": 1,
+    "freq": 233,
+    "defs": [
+      "a little while",
+      "once"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1232,
+    "hanzi": "和",
+    "hanziTrad": "和",
+    "pinyin": "hé",
+    "pinyinNum": "he2",
+    "pos": "conj",
+    "hsk": 1,
+    "freq": 234,
+    "defs": [
+      "and",
+      "with"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1233,
+    "hanzi": "跟",
+    "hanziTrad": "跟",
+    "pinyin": "gēn",
+    "pinyinNum": "gen1",
+    "pos": "conj",
+    "hsk": 1,
+    "freq": 235,
+    "defs": [
+      "with",
+      "and"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1234,
+    "hanzi": "因为",
+    "hanziTrad": "因為",
+    "pinyin": "yīnwèi",
+    "pinyinNum": "yin1 wei4",
+    "pos": "conj",
+    "hsk": 1,
+    "freq": 236,
+    "defs": [
+      "because"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1235,
+    "hanzi": "所以",
+    "hanziTrad": "所以",
+    "pinyin": "suǒyǐ",
+    "pinyinNum": "suo3 yi3",
+    "pos": "conj",
+    "hsk": 1,
+    "freq": 237,
+    "defs": [
+      "so",
+      "therefore"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1236,
+    "hanzi": "但是",
+    "hanziTrad": "但是",
+    "pinyin": "dànshì",
+    "pinyinNum": "dan4 shi4",
+    "pos": "conj",
+    "hsk": 1,
+    "freq": 238,
+    "defs": [
+      "but"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1237,
+    "hanzi": "如果",
+    "hanziTrad": "如果",
+    "pinyin": "rúguǒ",
+    "pinyinNum": "ru2 guo3",
+    "pos": "conj",
+    "hsk": 1,
+    "freq": 239,
+    "defs": [
+      "if"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1238,
+    "hanzi": "吗",
+    "hanziTrad": "嗎",
+    "pinyin": "ma",
+    "pinyinNum": "ma5",
+    "pos": "particle",
+    "hsk": 1,
+    "freq": 240,
+    "defs": [
+      "question particle"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1239,
+    "hanzi": "呢",
+    "hanziTrad": "呢",
+    "pinyin": "ne",
+    "pinyinNum": "ne5",
+    "pos": "particle",
+    "hsk": 1,
+    "freq": 241,
+    "defs": [
+      "question particle",
+      "and you?"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1240,
+    "hanzi": "吧",
+    "hanziTrad": "吧",
+    "pinyin": "ba",
+    "pinyinNum": "ba5",
+    "pos": "particle",
+    "hsk": 1,
+    "freq": 242,
+    "defs": [
+      "suggestion particle"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1241,
+    "hanzi": "啊",
+    "hanziTrad": "啊",
+    "pinyin": "a",
+    "pinyinNum": "a5",
+    "pos": "particle",
+    "hsk": 1,
+    "freq": 243,
+    "defs": [
+      "exclamation particle"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1242,
+    "hanzi": "的",
+    "hanziTrad": "的",
+    "pinyin": "de",
+    "pinyinNum": "de5",
+    "pos": "particle",
+    "hsk": 1,
+    "freq": 244,
+    "defs": [
+      "possessive particle"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1243,
+    "hanzi": "了",
+    "hanziTrad": "了",
+    "pinyin": "le",
+    "pinyinNum": "le5",
+    "pos": "particle",
+    "hsk": 1,
+    "freq": 245,
+    "defs": [
+      "completed-action particle"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1244,
+    "hanzi": "着",
+    "hanziTrad": "著",
+    "pinyin": "zhe",
+    "pinyinNum": "zhe5",
+    "pos": "particle",
+    "hsk": 1,
+    "freq": 246,
+    "defs": [
+      "ongoing-state particle"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1245,
+    "hanzi": "得",
+    "hanziTrad": "得",
+    "pinyin": "de",
+    "pinyinNum": "de2",
+    "pos": "particle",
+    "hsk": 1,
+    "freq": 247,
+    "defs": [
+      "degree particle"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1246,
+    "hanzi": "地",
+    "hanziTrad": "地",
+    "pinyin": "de",
+    "pinyinNum": "di4",
+    "pos": "particle",
+    "hsk": 1,
+    "freq": 248,
+    "defs": [
+      "adverbial particle"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1247,
+    "hanzi": "二",
+    "hanziTrad": "二",
+    "pinyin": "èr",
+    "pinyinNum": "er4",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 249,
+    "defs": [
+      "two"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1248,
+    "hanzi": "两",
+    "hanziTrad": "兩",
+    "pinyin": "liǎng",
+    "pinyinNum": "liang3",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 250,
+    "defs": [
+      "two (with measure words)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1249,
+    "hanzi": "三",
+    "hanziTrad": "三",
+    "pinyin": "sān",
+    "pinyinNum": "san1",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 251,
+    "defs": [
+      "three"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1250,
+    "hanzi": "四",
+    "hanziTrad": "四",
+    "pinyin": "sì",
+    "pinyinNum": "si4",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 252,
+    "defs": [
+      "four"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1251,
+    "hanzi": "五",
+    "hanziTrad": "五",
+    "pinyin": "wǔ",
+    "pinyinNum": "wu3",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 253,
+    "defs": [
+      "five"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1252,
+    "hanzi": "六",
+    "hanziTrad": "六",
+    "pinyin": "liù",
+    "pinyinNum": "liu4",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 254,
+    "defs": [
+      "six"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1253,
+    "hanzi": "七",
+    "hanziTrad": "七",
+    "pinyin": "qī",
+    "pinyinNum": "qi1",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 255,
+    "defs": [
+      "seven"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1254,
+    "hanzi": "八",
+    "hanziTrad": "八",
+    "pinyin": "bā",
+    "pinyinNum": "ba1",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 256,
+    "defs": [
+      "eight"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1255,
+    "hanzi": "九",
+    "hanziTrad": "九",
+    "pinyin": "jiǔ",
+    "pinyinNum": "jiu3",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 257,
+    "defs": [
+      "nine"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1256,
+    "hanzi": "十",
+    "hanziTrad": "十",
+    "pinyin": "shí",
+    "pinyinNum": "shi2",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 258,
+    "defs": [
+      "ten"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1257,
+    "hanzi": "二十",
+    "hanziTrad": "二十",
+    "pinyin": "èrshí",
+    "pinyinNum": "er4 shi2",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 259,
+    "defs": [
+      "twenty"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1258,
+    "hanzi": "百",
+    "hanziTrad": "百",
+    "pinyin": "bǎi",
+    "pinyinNum": "bai3",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 260,
+    "defs": [
+      "hundred"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1259,
+    "hanzi": "千",
+    "hanziTrad": "千",
+    "pinyin": "qiān",
+    "pinyinNum": "qian1",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 261,
+    "defs": [
+      "thousand"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1260,
+    "hanzi": "万",
+    "hanziTrad": "萬",
+    "pinyin": "wàn",
+    "pinyinNum": "wan4",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 262,
+    "defs": [
+      "ten thousand"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1261,
+    "hanzi": "零",
+    "hanziTrad": "零",
+    "pinyin": "líng",
+    "pinyinNum": "ling2",
+    "pos": "num",
+    "hsk": 1,
+    "freq": 263,
+    "defs": [
+      "zero"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1262,
+    "hanzi": "几",
+    "hanziTrad": "幾",
+    "pinyin": "jǐ",
+    "pinyinNum": "ji3",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 264,
+    "defs": [
+      "how many",
+      "several"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1263,
+    "hanzi": "个",
+    "hanziTrad": "個",
+    "pinyin": "gè",
+    "pinyinNum": "ge4",
+    "pos": "measure",
+    "hsk": 1,
+    "freq": 265,
+    "defs": [
+      "general measure word"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1264,
+    "hanzi": "本",
+    "hanziTrad": "本",
+    "pinyin": "běn",
+    "pinyinNum": "ben3",
+    "pos": "measure",
+    "hsk": 1,
+    "freq": 266,
+    "defs": [
+      "measure word for books"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1265,
+    "hanzi": "张",
+    "hanziTrad": "張",
+    "pinyin": "zhāng",
+    "pinyinNum": "zhang1",
+    "pos": "measure",
+    "hsk": 1,
+    "freq": 267,
+    "defs": [
+      "measure word for flat things"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1266,
+    "hanzi": "你好",
+    "hanziTrad": "你好",
+    "pinyin": "nǐhǎo",
+    "pinyinNum": "ni3 hao3",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 268,
+    "defs": [
+      "hello"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1267,
+    "hanzi": "您好",
+    "hanziTrad": "您好",
+    "pinyin": "nínhǎo",
+    "pinyinNum": "nin2 hao3",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 269,
+    "defs": [
+      "hello (polite)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1268,
+    "hanzi": "不客气",
+    "hanziTrad": "不客氣",
+    "pinyin": "bùkèqi",
+    "pinyinNum": "bu2 ke4 qi4",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 270,
+    "defs": [
+      "you're welcome"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1269,
+    "hanzi": "对不起",
+    "hanziTrad": "對不起",
+    "pinyin": "duìbuqǐ",
+    "pinyinNum": "dui4 bu4 qi3",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 271,
+    "defs": [
+      "sorry"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1270,
+    "hanzi": "没关系",
+    "hanziTrad": "沒關係",
+    "pinyin": "méiguānxi",
+    "pinyinNum": "mei2 guan1 xi4",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 272,
+    "defs": [
+      "it's okay",
+      "never mind"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1271,
+    "hanzi": "请",
+    "hanziTrad": "請",
+    "pinyin": "qǐng",
+    "pinyinNum": "qing3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 273,
+    "defs": [
+      "please",
+      "to invite"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1272,
+    "hanzi": "早上好",
+    "hanziTrad": "早上好",
+    "pinyin": "zǎoshanghǎo",
+    "pinyinNum": "zao3 shang4 hao3",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 274,
+    "defs": [
+      "good morning"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1273,
+    "hanzi": "晚安",
+    "hanziTrad": "晚安",
+    "pinyin": "wǎn'ān",
+    "pinyinNum": "wan3 an1",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 275,
+    "defs": [
+      "good night"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1274,
+    "hanzi": "生日快乐",
+    "hanziTrad": "生日快樂",
+    "pinyin": "shēngrìkuàilè",
+    "pinyinNum": "sheng1 ri4 kuai4 le4",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 276,
+    "defs": [
+      "happy birthday"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1275,
+    "hanzi": "好的",
+    "hanziTrad": "好的",
+    "pinyin": "hǎode",
+    "pinyinNum": "hao3 de5",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 277,
+    "defs": [
+      "okay",
+      "all right"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1276,
+    "hanzi": "不用",
+    "hanziTrad": "不用",
+    "pinyin": "bùyòng",
+    "pinyinNum": "bu4 yong4",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 278,
+    "defs": [
+      "no need"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1277,
+    "hanzi": "往",
+    "hanziTrad": "往",
+    "pinyin": "wǎng",
+    "pinyinNum": "wang3",
+    "pos": "verb",
+    "hsk": 1,
+    "freq": 279,
+    "defs": [
+      "towards",
+      "to go"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1278,
+    "hanzi": "前",
+    "hanziTrad": "前",
+    "pinyin": "qián",
+    "pinyinNum": "qian2",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 280,
+    "defs": [
+      "front",
+      "ahead"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1279,
+    "hanzi": "上",
+    "hanziTrad": "上",
+    "pinyin": "shàng",
+    "pinyinNum": "shang4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 281,
+    "defs": [
+      "up",
+      "on"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1280,
+    "hanzi": "下",
+    "hanziTrad": "下",
+    "pinyin": "xià",
+    "pinyinNum": "xia4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 282,
+    "defs": [
+      "down",
+      "under"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1281,
+    "hanzi": "现在",
+    "hanziTrad": "現在",
+    "pinyin": "xiànzài",
+    "pinyinNum": "xian4 zai4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 283,
+    "defs": [
+      "now"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1282,
+    "hanzi": "今天",
+    "hanziTrad": "今天",
+    "pinyin": "jīntiān",
+    "pinyinNum": "jin1 tian1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 284,
+    "defs": [
+      "today"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1283,
+    "hanzi": "明天",
+    "hanziTrad": "明天",
+    "pinyin": "míngtiān",
+    "pinyinNum": "ming2 tian1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 285,
+    "defs": [
+      "tomorrow"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1284,
+    "hanzi": "昨天",
+    "hanziTrad": "昨天",
+    "pinyin": "zuótiān",
+    "pinyinNum": "zuo2 tian1",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 286,
+    "defs": [
+      "yesterday"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1285,
+    "hanzi": "怎么",
+    "hanziTrad": "怎麼",
+    "pinyin": "zěnme",
+    "pinyinNum": "zen3 me5",
+    "pos": "pron",
+    "hsk": 1,
+    "freq": 287,
+    "defs": [
+      "how",
+      "why"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1286,
+    "hanzi": "喂",
+    "hanziTrad": "喂",
+    "pinyin": "wèi",
+    "pinyinNum": "wei4",
+    "pos": "phrase",
+    "hsk": 1,
+    "freq": 288,
+    "defs": [
+      "hello (on the phone)"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1287,
+    "hanzi": "晚上",
+    "hanziTrad": "晚上",
+    "pinyin": "wǎnshang",
+    "pinyinNum": "wan3 shang4",
+    "pos": "noun",
+    "hsk": 1,
+    "freq": 289,
+    "defs": [
+      "evening",
+      "night"
+    ],
+    "isProper": false
+  },
+  {
+    "id": 1901,
+    "hanzi": "小明",
+    "hanziTrad": "小明",
+    "pinyin": "Xiǎomíng",
+    "pinyinNum": "xiao3 ming2",
+    "pos": "proper",
+    "hsk": 1,
+    "freq": 800,
+    "defs": [
+      "Ming (a common nickname)"
+    ],
+    "isProper": true
+  },
+  {
+    "id": 1902,
+    "hanzi": "王",
+    "hanziTrad": "王",
+    "pinyin": "Wáng",
+    "pinyinNum": "wang2",
+    "pos": "proper",
+    "hsk": 1,
+    "freq": 801,
+    "defs": [
+      "Wang (surname)"
+    ],
+    "isProper": true
+  },
+  {
+    "id": 1903,
+    "hanzi": "李",
+    "hanziTrad": "李",
+    "pinyin": "Lǐ",
+    "pinyinNum": "li3",
+    "pos": "proper",
+    "hsk": 1,
+    "freq": 802,
+    "defs": [
+      "Li (surname)"
+    ],
+    "isProper": true
+  },
+  {
+    "id": 1904,
+    "hanzi": "中国",
+    "hanziTrad": "中國",
+    "pinyin": "Zhōngguó",
+    "pinyinNum": "zhong1 guo2",
+    "pos": "proper",
+    "hsk": 1,
+    "freq": 803,
+    "defs": [
+      "China"
+    ],
+    "isProper": true
+  },
+  {
+    "id": 1905,
+    "hanzi": "美国",
+    "hanziTrad": "美國",
+    "pinyin": "Měiguó",
+    "pinyinNum": "mei3 guo2",
+    "pos": "proper",
+    "hsk": 1,
+    "freq": 804,
+    "defs": [
+      "United States"
+    ],
+    "isProper": true
+  },
+  {
+    "id": 1906,
+    "hanzi": "北京",
+    "hanziTrad": "北京",
+    "pinyin": "Běijīng",
+    "pinyinNum": "bei3 jing1",
+    "pos": "proper",
+    "hsk": 1,
+    "freq": 805,
+    "defs": [
+      "Beijing"
+    ],
+    "isProper": true
+  }
 ]
