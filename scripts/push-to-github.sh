@@ -12,6 +12,7 @@
 # Environment:
 #   REPO_NAME  repository name (default: mandarinloop)
 #   PRIVATE    "true" for a private repo (default: false)
+#   FORGET     "1" deletes the token file after a successful push
 set -euo pipefail
 
 REPO_NAME="${REPO_NAME:-mandarinloop}"
@@ -101,8 +102,11 @@ git -c credential.helper= \
     -c credential.helper='!f() { echo "username=x-access-token"; echo "password=$GH_PUSH_TOKEN"; }; f' \
     push -u origin main
 
-if [ -f "$TOKEN_FILE" ]; then
+if [ -f "$TOKEN_FILE" ] && [ "${FORGET:-0}" = "1" ]; then
   rm -f "$TOKEN_FILE"
+  echo "Removed the temporary token file."
+elif [ -f "$TOKEN_FILE" ]; then
+  echo "Token file kept at $TOKEN_FILE (set FORGET=1 to remove it)."
 fi
 
 cat <<EOF

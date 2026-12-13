@@ -14,12 +14,13 @@ A GitHub personal access token was pasted into the build conversation. Treat it 
   recommended: you set them yourself.
 - Give the token to the agent through your environment (`GH_TOKEN`), never in chat or in a file.
 
+A second token was pasted in chat on 2026-12-13 as well; revoke that one too.
+
 ## 1. Repository
 
-- [ ] Create an empty repository (public recommended: standard GitHub-hosted runners are free and
-      unlimited for public repos; macOS minutes bill at 10× on private repos).
-- [ ] Push `main` (the agent can do this once it has a token).
-- [ ] `Settings → Actions → General`: allow Actions.
+- [x] Create an empty repository: <https://github.com/DominicL-Main/mandarinloop> (public).
+- [x] Push `main`. `scripts/push-to-github.sh` creates the repo with the API and pushes.
+- [ ] `Settings → Actions → General`: allow Actions (the default already lets `ci.yml` run).
 
 ## 2. Apple Developer Program ($99/year)
 

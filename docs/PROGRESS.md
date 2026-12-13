@@ -4,7 +4,7 @@ One entry per milestone. Newest first.
 
 ## M0 — Scaffold & CI
 
-**Status:** code complete, waiting on the first CI run.
+**Status:** done. CI is green on the first run.
 
 **Done**
 
@@ -29,9 +29,16 @@ One entry per milestone. Newest first.
 - Runner label `macos-26` exists (arm64, Xcode 26.x default).
 - GRDB latest 7.x release is 7.12.1; `from: "7.0.0"` resolves.
 
+**CI (first run)**
+
+- Repository: <https://github.com/DominicL-Main/mandarinloop> (public).
+- Run: <https://github.com/DominicL-Main/mandarinloop/actions/runs/49047616804> — passed.
+- Job `App build and tests (iOS simulator)` on `macos-26`: XcodeGen generated the project, the app
+  built and the app tests passed on the simulator. This was the first compile of the code.
+- Job `MandarinCore tests (Linux)` in `swift:6.0` (Docker): `swift test` passed.
+- No compile fixes were needed.
+
 **Not verified yet / open**
 
-- No Swift toolchain on the build machine, so nothing was compiled locally: the first CI run is the
-  first compile. Expect fix-forward commits.
-- The unsigned IPA artifact and `verify-ipa.sh` have not run yet.
-- GitHub push blocked pending the human's answer about repository access (see HANDOFF).
+- `build-ipa-unsigned.yml` has not run yet, so the unsigned `.ipa` and `verify-ipa.sh` are unproven.
+- Nothing was compiled on the build machine itself (no Swift toolchain): CI is the compiler.
