@@ -28,11 +28,12 @@ See `docs/PROGRESS.md` for the evidence and `docs/HANDOFF.md` for the human-only
 steps (Apple account, signing secrets, hosting, store answers). The app layer is
 compiled by CI; this Windows build machine has no Swift/Xcode toolchain.
 
-Latest verified CI run: [49065533340](https://github.com/DominicL-Main/mandarinloop/actions/runs/49065533340) —
+Last code CI run for `v0.9.3`: [49065533340](https://github.com/DominicL-Main/mandarinloop/actions/runs/49065533340) —
 strict content validation passed, core tests passed, and the iOS simulator app
 build plus app tests passed. The [unsigned IPA run](https://github.com/DominicL-Main/mandarinloop/actions/runs/49066275744)
 also passed; the verified 2.09 MB `MandarinLoop-unsigned.ipa` is attached to the
 [v0.9.3 release](https://github.com/DominicL-Main/mandarinloop/releases/tag/v0.9.3).
+See [docs/RELEASE.md](docs/RELEASE.md) for the exact size and SHA-256 checksum.
 Runtime behaviour on a physical iPhone still needs a human pass; see the handoff.
 
 ## Requirements

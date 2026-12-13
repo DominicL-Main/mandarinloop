@@ -91,9 +91,10 @@ base64 -i profile.mobileprovision | gh secret set PROFILE_BASE64 --repo OWNER/RE
 Download artifacts from Actions → run → Artifacts. They expire (7/14/30 days).
 The current verified unsigned build is on the
 [v0.9.3 release](https://github.com/DominicL-Main/mandarinloop/releases/tag/v0.9.3):
-`MandarinLoop-unsigned.ipa` (2.09 MB). It is not installable as-is; sideloading
-tools re-sign it with a personal Apple ID. Free IDs typically expire apps after
-7 days. That is a test stop-gap, not distribution.
+`MandarinLoop-unsigned.ipa` (2.09 MB / 2,187,772 bytes). Check its SHA-256
+against [RELEASE.md](RELEASE.md) before installing. It is not installable as-is;
+sideloading tools re-sign it with a personal Apple ID. Free IDs typically expire
+apps after 7 days. That is a test stop-gap, not distribution.
 
 **Before the first signed upload**, confirm:
 

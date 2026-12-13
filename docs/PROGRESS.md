@@ -17,7 +17,8 @@ One entry per milestone. Newest first.
   succeeded. The asset is `MandarinLoop-unsigned.ipa` (2.09 MB) on the
   [v0.9.3 release](https://github.com/DominicL-Main/mandarinloop/releases/tag/v0.9.3).
   Verification covered `Info.plist`, the app binary, `Assets.car`,
-  `PrivacyInfo.xcprivacy`, all six seed JSON files and the AI defaults.
+  `PrivacyInfo.xcprivacy`, all six seed JSON files and the AI defaults. The
+  exact byte count and SHA-256 are in [RELEASE.md](RELEASE.md).
 - No device run has happened. CI success is compile-and-simulator evidence, not
   proof of microphone, ASR or voice behaviour on hardware.
 
