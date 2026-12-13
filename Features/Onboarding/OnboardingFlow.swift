@@ -4,6 +4,7 @@ import MandarinCore
 enum OnboardingStep: String, CaseIterable, Hashable {
     case welcome
     case goal
+    case mode
     case level
     case placement
     case display
@@ -21,6 +22,7 @@ struct OnboardingFlow: View {
 
     @State private var step: OnboardingStep = .welcome
     @State private var goal: LearningGoal = .general
+    @State private var learningMode: LearningMode = .full
     @State private var levelChoice: LevelChoice = .brandNew
     @State private var level: Int = 1
     @State private var charset: ChineseCharset = .simplified
@@ -81,6 +83,7 @@ struct OnboardingFlow: View {
         switch step {
         case .welcome: welcome
         case .goal: goalStep
+        case .mode: modeStep
         case .level: levelStep
         case .placement: placementStep
         case .display: displayStep
@@ -173,12 +176,69 @@ struct OnboardingFlow: View {
         }
     }
 
+    private var modeStep: some View {
+        VStack(alignment: .leading, spacing: Tokens.space4) {
+            Text("How do you want to learn?")
+                .font(.title.weight(.bold))
+                .foregroundStyle(Tokens.textPrimary)
+            Text("You can change this later in Settings.")
+                .font(.subheadline)
+                .foregroundStyle(Tokens.textSecondary)
+
+            modeButton(
+                .listenAndSpeak,
+                title: "Listen and speak",
+                detail: "No Chinese characters. Pinyin, tone marks and English stay."
+            )
+            modeButton(
+                .full,
+                title: "Read along too",
+                detail: "See Chinese characters with pinyin and English."
+            )
+        }
+    }
+
+    private func modeButton(_ option: LearningMode, title: String, detail: String) -> some View {
+        Button {
+            learningMode = option
+            if option == .listenAndSpeak {
+                showPinyin = true
+            }
+        } label: {
+            HStack(alignment: .top, spacing: Tokens.space3) {
+                Image(systemName: option == .listenAndSpeak ? "ear" : "book")
+                    .frame(width: 28)
+                    .foregroundStyle(learningMode == option ? Tokens.accent : Tokens.textSecondary)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title).font(.body.weight(.semibold)).foregroundStyle(Tokens.textPrimary)
+                    Text(detail).font(.footnote).foregroundStyle(Tokens.textSecondary)
+                }
+                Spacer()
+                Image(systemName: learningMode == option ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(learningMode == option ? Tokens.accent : Tokens.textSecondary)
+            }
+            .padding(Tokens.space3)
+            .background(
+                RoundedRectangle(cornerRadius: Tokens.radiusSmall)
+                    .fill(learningMode == option ? Tokens.accent.opacity(0.10) : Tokens.surface)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: Tokens.radiusSmall)
+                    .stroke(learningMode == option ? Tokens.accent.opacity(0.5) : Color.clear, lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+    }
+
     private var levelStep: some View {
         VStack(alignment: .leading, spacing: Tokens.space4) {
             Text("Where are you starting?")
                 .font(.title.weight(.bold))
                 .foregroundStyle(Tokens.textPrimary)
-            Text("There is no wrong answer. A placement test only adjusts the first clips.")
+            Text(learningMode == .listenAndSpeak
+                 ? "Listen and speak starts at HSK 1. Placement comes later."
+                 : "There is no wrong answer. A placement test only adjusts the first clips.")
                 .font(.subheadline)
                 .foregroundStyle(Tokens.textSecondary)
 
@@ -187,11 +247,17 @@ struct OnboardingFlow: View {
                 detail: "Start with greetings and the first tones.",
                 choice: .brandNew
             )
-            levelButton(
-                title: "I know some Chinese",
-                detail: "Answer up to 10 short questions to pick a level.",
-                choice: .placement
-            )
+            if learningMode == .full {
+                levelButton(
+                    title: "I know some Chinese",
+                    detail: "Answer up to 10 short questions to pick a level.",
+                    choice: .placement
+                )
+            } else {
+                Text("Placement comes later. You start at HSK 1.")
+                    .font(.caption)
+                    .foregroundStyle(Tokens.textSecondary)
+            }
         }
     }
 
@@ -258,26 +324,38 @@ struct OnboardingFlow: View {
 
     private var displayStep: some View {
         VStack(alignment: .leading, spacing: Tokens.space4) {
-            Text("How should characters look?")
+            Text(learningMode == .listenAndSpeak ? "Sounds and text" : "How should characters look?")
                 .font(.title.weight(.bold))
                 .foregroundStyle(Tokens.textPrimary)
-            Text("Pinyin and English can be hidden independently while you watch.")
+            Text(learningMode == .listenAndSpeak
+                 ? "No Chinese characters in this mode. Pinyin, tone marks and English stay."
+                 : "Pinyin and English can be hidden independently while you watch.")
                 .font(.subheadline)
                 .foregroundStyle(Tokens.textSecondary)
 
-            Picker("Character set", selection: $charset) {
-                ForEach(ChineseCharset.allCases) { option in
-                    Text("\(option.title) (\(option.example))").tag(option)
+            if learningMode == .full {
+                Picker("Character set", selection: $charset) {
+                    ForEach(ChineseCharset.allCases) { option in
+                        Text("\(option.title) (\(option.example))").tag(option)
+                    }
                 }
+                .pickerStyle(.segmented)
             }
-            .pickerStyle(.segmented)
 
             SectionCard {
-                Toggle("Show pinyin by default", isOn: $showPinyin)
-                    .tint(Tokens.accent)
+                if learningMode == .listenAndSpeak {
+                    Toggle("Show pinyin", isOn: $showPinyin)
+                        .tint(Tokens.accent)
+                        .disabled(true)
+                } else {
+                    Toggle("Show pinyin by default", isOn: $showPinyin)
+                        .tint(Tokens.accent)
+                }
                 Toggle("Tone colours", isOn: $showToneColors)
                     .tint(Tokens.accent)
-                Text("Tone colours are a hint; the tone marks always stay visible.")
+                Text(learningMode == .listenAndSpeak
+                     ? "Pinyin and tone marks stay on. Colours are an extra hint."
+                     : "Tone colours are a hint; the tone marks always stay visible.")
                     .font(.caption)
                     .foregroundStyle(Tokens.textSecondary)
             }
@@ -333,12 +411,19 @@ struct OnboardingFlow: View {
                 .foregroundStyle(Tokens.textSecondary)
 
             SectionCard {
-                Text("你好")
-                    .font(.system(size: 56, weight: .medium))
-                    .foregroundStyle(Tokens.textPrimary)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                TonePinyinText(pinyin: "nǐ hǎo", font: .title2, showColors: showToneColors, alignment: .center)
-                    .frame(maxWidth: .infinity, alignment: .center)
+                if learningMode == .full {
+                    Text("你好")
+                        .font(.system(size: 56, weight: .medium))
+                        .foregroundStyle(Tokens.textPrimary)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                }
+                TonePinyinText(
+                    pinyin: "nǐ hǎo",
+                    font: learningMode == .listenAndSpeak ? .system(size: 44, weight: .medium) : .title2,
+                    showColors: showToneColors,
+                    alignment: .center
+                )
+                .frame(maxWidth: .infinity, alignment: .center)
                 Text("hello")
                     .font(.body)
                     .foregroundStyle(Tokens.textSecondary)
@@ -394,9 +479,14 @@ struct OnboardingFlow: View {
         case .welcome:
             step = .goal
         case .goal:
+            step = .mode
+        case .mode:
             step = .level
         case .level:
-            if levelChoice == .brandNew {
+            if learningMode == .listenAndSpeak {
+                level = 1
+                step = .display
+            } else if levelChoice == .brandNew {
                 level = 1
                 step = .display
             } else {
@@ -416,10 +506,10 @@ struct OnboardingFlow: View {
         switch step {
         case .welcome: break
         case .goal: step = .welcome
-        case .level: step = .goal
+        case .mode: step = .goal
+        case .level: step = .mode
         case .placement: step = .level
-        case .display:
-            step = levelChoice == .brandNew ? .level : .level
+        case .display: step = .level
         case .time: step = .display
         case .firstLesson: step = .time
         }
@@ -430,8 +520,9 @@ struct OnboardingFlow: View {
         didRestore = true
         let preferences = environment.preferences.value
         goal = preferences.goal
+        learningMode = preferences.learningMode
         charset = preferences.charset
-        showPinyin = preferences.showPinyin
+        showPinyin = learningMode == .listenAndSpeak ? true : preferences.showPinyin
         showToneColors = preferences.toneColors
         dailyMinutes = preferences.dailyMinutes
         let raw = OnboardingStep(rawValue: preferences.onboardingStepRaw) ?? .welcome
@@ -473,7 +564,8 @@ struct OnboardingFlow: View {
             placementKnownIDs: placementKnown
         )
         environment.updatePreferences {
-            $0.showPinyin = showPinyin
+            $0.showPinyin = learningMode == .listenAndSpeak ? true : showPinyin
+            $0.learningMode = learningMode
             $0.toneColors = showToneColors
         }
         Task {
