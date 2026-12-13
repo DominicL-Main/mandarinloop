@@ -102,6 +102,7 @@ struct StatsView: View {
 struct DeckBrowserView: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.studyScript) private var script
 
     @State private var cards: [ReviewCard] = []
     @State private var search = ""
@@ -109,7 +110,22 @@ struct DeckBrowserView: View {
     private var shownCards: [ReviewCard] {
         let query = search.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !query.isEmpty else { return cards }
-        return cards.filter { $0.front.lowercased().contains(query) || $0.back.lowercased().contains(query) }
+        return cards.filter { card in
+            let row = deckRow(for: card)
+            return row.front.lowercased().contains(query) || row.back.lowercased().contains(query)
+        }
+    }
+
+    private func deckRow(for card: ReviewCard) -> ReviewDeckRow {
+        ReviewText.deckRow(
+            kind: card.kind,
+            lemma: environment.content.lemma(id: card.lemmaID),
+            lemmaID: card.lemmaID,
+            line: ReviewText.line(for: card, content: environment.content),
+            storedFront: card.front,
+            storedBack: card.back,
+            script: script
+        )
     }
 
     var body: some View {
@@ -125,6 +141,7 @@ struct DeckBrowserView: View {
                 } else {
                     List {
                         ForEach(shownCards, id: \.id) { card in
+                            let row = deckRow(for: card)
                             VStack(alignment: .leading, spacing: 3) {
                                 HStack {
                                     Text(card.kind.title)
@@ -140,10 +157,10 @@ struct DeckBrowserView: View {
                                         .font(.caption2)
                                         .foregroundStyle(Tokens.textSecondary)
                                 }
-                                Text(card.front)
+                                Text(row.front)
                                     .font(.body.weight(.medium))
                                     .foregroundStyle(Tokens.textPrimary)
-                                Text(card.back.replacingOccurrences(of: "\n", with: " · "))
+                                Text(row.back.replacingOccurrences(of: "\n", with: " · "))
                                     .font(.caption)
                                     .foregroundStyle(Tokens.textSecondary)
                                     .lineLimit(1)
@@ -191,8 +208,9 @@ struct DeckBrowserView: View {
     private var csv: String {
         var rows = ["front,back,type,due"]
         for card in cards {
-            let front = card.front.replacingOccurrences(of: "\"", with: "\"\"")
-            let back = card.back.replacingOccurrences(of: "\"", with: "\"\"")
+            let row = deckRow(for: card)
+            let front = row.front.replacingOccurrences(of: "\"", with: "\"\"")
+            let back = row.back.replacingOccurrences(of: "\"", with: "\"\"")
             rows.append("\"\(front)\",\"\(back)\",\(card.kind.rawValue),\(ISO8601DateFormatter().string(from: card.due))")
         }
         return rows.joined(separator: "\n")

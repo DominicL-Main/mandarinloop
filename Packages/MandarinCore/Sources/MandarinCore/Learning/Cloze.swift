@@ -24,13 +24,23 @@ public struct ClozeQuestion: Equatable, Sendable {
     public var answer: Lemma
     public var options: [Lemma]
     public var blankTokenIndex: Int
+    /// The same question in pinyin. Empty when the line has no usable pinyin.
+    public var pinyinPrompt: String
 
-    public init(lineID: String, prompt: String, answer: Lemma, options: [Lemma], blankTokenIndex: Int) {
+    public init(
+        lineID: String,
+        prompt: String,
+        answer: Lemma,
+        options: [Lemma],
+        blankTokenIndex: Int,
+        pinyinPrompt: String = ""
+    ) {
         self.lineID = lineID
         self.prompt = prompt
         self.answer = answer
         self.options = options
         self.blankTokenIndex = blankTokenIndex
+        self.pinyinPrompt = pinyinPrompt
     }
 
     public var answerIndex: Int {
@@ -100,7 +110,8 @@ public enum ClozeBuilder {
             prompt: prompt,
             answer: answer,
             options: options,
-            blankTokenIndex: chosen.offset
+            blankTokenIndex: chosen.offset,
+            pinyinPrompt: PinyinCloze.prompt(line: line, blankTokenIndex: chosen.offset)
         )
     }
 

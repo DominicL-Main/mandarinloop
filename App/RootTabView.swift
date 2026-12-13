@@ -1,4 +1,5 @@
 import SwiftUI
+import MandarinCore
 
 struct RootTabView: View {
     @Environment(AppEnvironment.self) private var environment
@@ -60,6 +61,7 @@ struct RootTabView: View {
             }
         }
         .background(Tokens.background)
+        .environment(\.studyScript, environment.preferences.value.learningMode.script)
     }
 }
 

@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 import SwiftData
 import MandarinCore
 @testable import MandarinLoop
@@ -27,6 +28,103 @@ final class AppShellTests: XCTestCase {
         XCTAssertTrue(preferences.showPinyin)
         XCTAssertFalse(preferences.hasCompletedOnboarding)
         XCTAssertEqual(preferences.learningMode, .full)
+    }
+
+    func testStudyScriptDefaultsToHanzi() {
+        XCTAssertEqual(EnvironmentValues().studyScript, .hanzi)
+    }
+
+    func testReviewTextPinyinHasNoHanzi() {
+        let lemma = Lemma(id: 1, hanzi: "水", pinyin: "shuǐ", defs: ["water"])
+        let line = reviewLine()
+
+        for kind in ReviewCardKind.allCases {
+            let face = ReviewText.face(
+                kind: kind,
+                lemma: lemma,
+                lemmaID: lemma.id,
+                line: line,
+                storedFront: "我要水。",
+                storedBack: "水 · shuǐ\nI want water.",
+                script: .pinyin
+            )
+            XCTAssertFalse(TextClassifier.containsHanzi(face.prompt), "\(kind) prompt: \(face.prompt)")
+            XCTAssertFalse(TextClassifier.containsHanzi(face.answerPinyin), "\(kind) pinyin: \(face.answerPinyin)")
+            XCTAssertFalse(TextClassifier.containsHanzi(face.answerGloss), "\(kind) gloss: \(face.answerGloss)")
+
+            let row = ReviewText.deckRow(
+                kind: kind,
+                lemma: lemma,
+                lemmaID: lemma.id,
+                line: line,
+                storedFront: "我要水。",
+                storedBack: "水 · shuǐ\nI want water.",
+                script: .pinyin
+            )
+            XCTAssertFalse(TextClassifier.containsHanzi(row.front), "\(kind) row front: \(row.front)")
+            XCTAssertFalse(TextClassifier.containsHanzi(row.back), "\(kind) row back: \(row.back)")
+        }
+    }
+
+    func testReviewTextClozeUsesPinyinPrompt() {
+        let lemma = Lemma(id: 1, hanzi: "水", pinyin: "shuǐ", defs: ["water"])
+        let face = ReviewText.face(
+            kind: .cloze,
+            lemma: lemma,
+            lemmaID: 1,
+            line: reviewLine(),
+            storedFront: "我要___。",
+            storedBack: "水 · shuǐ\nI want water.",
+            script: .pinyin
+        )
+        XCTAssertEqual(face.prompt, "wǒ yào ___。")
+        XCTAssertEqual(face.answerPinyin, "shuǐ")
+        XCTAssertEqual(face.answerGloss, "water")
+    }
+
+    func testReviewTextFullModeKeepsStoredText() {
+        let lemma = Lemma(id: 1, hanzi: "水", pinyin: "shuǐ", defs: ["water"])
+        let face = ReviewText.face(
+            kind: .recognize,
+            lemma: lemma,
+            lemmaID: 1,
+            line: reviewLine(),
+            storedFront: "水",
+            storedBack: "水 · shuǐ\nwater",
+            script: .hanzi
+        )
+        XCTAssertEqual(face.prompt, "水")
+        XCTAssertEqual(face.answerGloss, "水 · shuǐ\nwater")
+
+        let row = ReviewText.deckRow(
+            kind: .recognize,
+            lemma: lemma,
+            lemmaID: 1,
+            line: reviewLine(),
+            storedFront: "水",
+            storedBack: "水 · shuǐ\nwater",
+            script: .hanzi
+        )
+        XCTAssertEqual(row.front, "水")
+        XCTAssertEqual(row.back, "水 · shuǐ\nwater")
+    }
+
+    private func reviewLine() -> ClipLine {
+        ClipLine(
+            id: "line-review",
+            idx: 0,
+            startMs: 0,
+            endMs: 1500,
+            hanzi: "我要水。",
+            pinyin: "wǒ yào shuǐ.",
+            en: "I want water.",
+            tokens: [
+                Token(surface: "我", pinyin: "wǒ", lemmaID: 2),
+                Token(surface: "要", pinyin: "yào", lemmaID: 3),
+                Token(surface: "水", pinyin: "shuǐ", lemmaID: 1),
+                Token(surface: "。", lemmaID: nil),
+            ]
+        )
     }
 
     @MainActor

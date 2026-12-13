@@ -1,9 +1,11 @@
 # Plan — listen-and-speak mode (no characters)
 
-**Status:** phase 1 code complete. The mode type, the pinyin display helper,
-the preference migration test, the Settings picker and the onboarding choice
-are in. The learning screens are unchanged. CI is the gate; this machine has no
-Swift toolchain.
+**Status:** phase 2 in progress. Watch and Review now use the pinyin display
+helper: pinyin token chips, the word sheet, the Watch quick check, review faces,
+the source line, deck rows, the deck CSV and the dictionary sheet. The
+`studyScript` environment key is set once at the app root. Full mode keeps the
+stored text. Saved clip rows and Learn remain. CI is the gate; this machine has
+no Swift toolchain.
 
 **Date:** 2026-12-13
 
@@ -515,6 +517,12 @@ Phase 1 code status on 2026-12-13: `LearningMode`, `StudyScript`, `StudyText`,
 the preference migration test, the Settings picker and the onboarding choice
 are in. The learning screens are unchanged. CI is the gate.
 
+Phase 2 status on 2026-12-13: the `studyScript` environment key, pinyin token
+chips, the word sheet, the Watch quick check, `PinyinCloze`, review faces, the
+source line, deck rows, the deck CSV and the dictionary sheet are in. Saved clip
+rows, Learn, placement, Tone Lab, the pinyin chart and Speak are not.
+The pinyin and full-mode checks are written; CI has not run them yet.
+
 Do not ship a user-facing or TestFlight build before the phase 4 gate. Phases
 1–3 would expose the choice while Speak still shows hanzi.
 
@@ -569,7 +577,7 @@ A mode with no pinyin or no English is a different project. Do not mix the rules
 
 - [ ] The rule in §1 is unchanged and enforced by one display helper.
 - [x] Onboarding and Settings both set and show the mode.
-- [ ] An old preferences file decodes with no reset (test).
+- [x] An old preferences file decodes with no reset (test).
 - [ ] Pinyin with tone marks is visible wherever a word or line appears.
 - [ ] No hanzi on any screen or in any export in this mode, including
       onboarding, placement, Review source lines, Tone Lab, the pinyin chart,
