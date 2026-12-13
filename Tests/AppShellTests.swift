@@ -46,6 +46,23 @@ final class AppShellTests: XCTestCase {
     }
 
     @MainActor
+    func testSeedContentLoadsAndSearchFindsNihao() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("MandarinLoopTests-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let store = ContentStore(bundle: .main, importDatabase: true, storageDirectory: directory)
+        XCTAssertGreaterThan(store.lemmas.count, 250)
+        XCTAssertGreaterThan(store.clips.count, 10)
+        XCTAssertGreaterThan(store.lessons.count, 0)
+        XCTAssertGreaterThan(store.rolePlays.count, 0)
+        let results = store.search("nihao")
+        XCTAssertTrue(results.contains { $0.hanzi == "你好" })
+        XCTAssertTrue(store.search("").isEmpty)
+        XCTAssertGreaterThan(store.search("谢谢").count, 0)
+    }
+
+    @MainActor
     func testInMemoryUserStoreStartsWithNoData() throws {
         let container = try AppEnvironment.makeContainer(inMemory: true)
         let store = UserDataStore(container: container)

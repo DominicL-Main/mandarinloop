@@ -1,39 +1,64 @@
 # Handoff — what only you (the human) can do
 
-Everything in this repo builds and runs without these steps. They are needed for a signed
-release, an App Store listing, and hosting content later.
+Everything in this repo builds and runs without the steps below **except**
+signed distribution and the optional AI feature. The app is fully usable
+offline with seed content and no key.
 
-## 0. Do this first: rotate the token you pasted in chat
+## 0. Do this first: rotate any token pasted in chat
 
-A GitHub personal access token was pasted into the build conversation. Treat it as compromised:
+GitHub tokens have appeared in this build conversation. Treat them as
+compromised:
 
-- Revoke it: GitHub → Settings → Developer settings → Personal access tokens → Revoke.
-- Create a new **fine-grained** token for this one repository only, expiry 30–90 days, with:
-  *Contents: read/write*, *Workflows: read/write* (needed to push `.github/workflows`),
-  *Actions: read*, *Metadata: read*. Add *Secrets*/*Variables* only if you want the agent to set them —
-  recommended: you set them yourself.
-- Give the token to the agent through your environment (`GH_TOKEN`), never in chat or in a file.
+- Revoke them: GitHub → Settings → Developer settings → Personal access tokens → Revoke.
+- Create a new **fine-grained** token for this one repository only, expiry 30–90 days,
+  with *Contents: read/write*, *Workflows: read/write*, *Actions: read*, *Metadata: read*.
+- Give the agent the token through `GH_TOKEN`, never in chat, a file, or a commit.
 
-A second token was pasted in chat on 2026-12-13 as well; revoke that one too.
+## 1. Repository and CI
 
-## 1. Repository
+- [x] Public repository: <https://github.com/DominicL-Main/mandarinloop>.
+- [x] `ci.yml` runs on push: strict seed validation, core tests on Linux, app
+      build and app tests on `macos-26`.
+- [ ] Keep the repository public for free macOS runner minutes. On a private repo,
+      macOS minutes are billed at 10× and the allowance is small.
+- [ ] Read the latest CI run before a release. Do not trust an old green badge.
 
-- [x] Create an empty repository: <https://github.com/DominicL-Main/mandarinloop> (public).
-- [x] Push `main`. `scripts/push-to-github.sh` creates the repo with the API and pushes.
-- [ ] `Settings → Actions → General`: allow Actions (the default already lets `ci.yml` run).
+## 2. Run the app yourself
 
-## 2. Apple Developer Program ($99/year)
+There is no Xcode on the build machine. On a Mac:
 
-- [ ] Enroll: <https://developer.apple.com/programs/enroll/>
-- [ ] Register an **explicit** Bundle ID, no capabilities (v1 needs no entitlements).
+```bash
+brew install xcodegen
+xcodegen generate
+open MandarinLoop.xcodeproj
+```
+
+Choose an iPhone simulator or a signed personal device, then:
+
+1. Finish onboarding and check the first lesson.
+2. Watch a text-card clip, tap a token, add it to the deck.
+3. Review it with all four ratings and undo one.
+4. Complete Unit 1 and check the app resumes after a kill.
+5. Record shadowing on a real device, including the microphone-denied path.
+6. Try a scripted role-play with typed and spoken input.
+7. Open Settings → AI and confirm no request is possible without a key and
+   consent. Use your own low-limit key for a test.
+8. Confirm no analytics or unexpected network requests appear in a proxy.
+
+Record what worked and what did not in `docs/PROGRESS.md`.
+
+## 3. Apple Developer Program ($99/year)
+
+- [ ] Enroll: <https://developer.apple.com/programs/enroll/>.
+- [ ] Register an **explicit** Bundle ID with no capabilities (v1 needs no entitlements).
 - [ ] Create the app record in App Store Connect with that Bundle ID.
-- [ ] Users and Access → Integrations → App Store Connect API → create a team key with the
-      **App Manager** role. Record Key ID and Issuer ID, and download the `.p8` (only once).
+- [ ] Users and Access → Integrations → App Store Connect API → create a team key with
+      **App Manager**. Record Key ID and Issuer ID; download the `.p8` once.
 - [ ] Team ID is under Membership details.
-- [ ] *(manual signing mode only)* Apple Distribution certificate exported as `.p12`, and an
-      App Store provisioning profile for the Bundle ID.
+- [ ] *(manual signing only)* Apple Distribution certificate `.p12` and an App Store
+      provisioning profile for the Bundle ID.
 
-## 3. GitHub variables and secrets (you run these; never commit values)
+## 4. GitHub variables and secrets (you run these; never commit values)
 
 ```bash
 gh variable set BUNDLE_ID     --repo OWNER/REPO --body "com.yourname.mandarinloop"
@@ -52,52 +77,88 @@ gh secret set KEYCHAIN_PASSWORD --repo OWNER/REPO --body "$(openssl rand -base64
 base64 -i profile.mobileprovision | gh secret set PROFILE_BASE64 --repo OWNER/REPO
 ```
 
-- [ ] Create an Environment named `production` with required reviewers, so signed releases need approval.
+- [ ] Create a GitHub **Environment** named `production` with required reviewers,
+      so signed releases need manual approval.
 
-## 4. Workflows
+## 5. Workflows
 
 | Workflow | How to run | Output |
 |---|---|---|
-| `ci.yml` | automatic on push/PR to `main` | core tests + simulator build/test |
-| `build-ipa-unsigned.yml` | `gh workflow run build-ipa-unsigned.yml` (or a `v*` tag) | unsigned `.ipa` artifact |
+| `ci.yml` | automatic on push/PR | strict content validation, core tests, simulator app build/tests |
+| `build-ipa-unsigned.yml` | `gh workflow run build-ipa-unsigned.yml` or a `v*` tag | unsigned `.ipa` artifact |
 | `release-testflight.yml` | `gh workflow run release-testflight.yml -f marketing_version=1.0.0 -f signing_mode=api -f upload=true` | signed `.ipa` + TestFlight upload |
 
-Download artifacts: Actions → pick the run → Artifacts. Artifacts expire (7/14/30 days).
+Download artifacts from Actions → run → Artifacts. They expire (7/14/30 days).
+The unsigned IPA is not installable as-is; sideloading tools re-sign it with a
+personal Apple ID. Free IDs typically expire apps after 7 days. That is a test
+stop-gap, not distribution.
 
-An unsigned IPA cannot be installed as-is. Sideloading tools re-sign it with a personal Apple ID;
-free IDs typically expire the app after 7 days. That is a test stop-gap, not distribution.
+**Before the first signed upload**, confirm:
 
-## 5. App Store answers that are yours to make
+- The bundle ID and App Store Connect record match.
+- Build numbers strictly increase. `github.run_number` does; if a higher number
+  was ever uploaded, add a `BUILD_OFFSET` variable.
+- The app icon, privacy manifest, all seed JSON and usage strings are present.
+  `scripts/verify-ipa.sh` checks the archive.
+- Apple's current minimum Xcode/SDK for uploads and the current
+  `altool`/Transporter path (the workflow notes both).
 
-- **App Privacy labels.** Suggested, accurate starting point: *Data not collected* for the base app,
-  because nothing reaches a developer server and there are no analytics. If you ship BYOK AI, the
-  app sends the user's text to a provider the user chooses with the user's own key: disclose this
-  in the privacy policy and answer the questionnaire consistently (Apple's own guidance on
-  third-party AI processing may require an entry — decide and document it).
-- **Age rating.** The generative-AI conversation feature can affect the rating. Answer honestly.
-- **Review notes.** Say the app is fully usable with no key and no account. If reviewers should try
-  AI chat, supply a low-limit test key in the review notes — never in the repo.
-- **Privacy policy URL and support URL** are required.
+## 6. App Store answers that are yours to make
 
-## 6. Content hosting (optional, later)
+- **App Privacy labels.** Base app: no data collected, no tracking. The app has
+  no developer server, analytics, ads or accounts. If BYOK AI is enabled by the
+  user, the app sends typed/transcribed text to a provider the user chose with
+  the user's own key. Disclose this in the privacy policy and answer the
+  questionnaire consistently; Apple's guidance on third-party AI processing may
+  require an entry. This is your decision and your legal review.
+- **Age rating.** Generative-AI conversation can affect the rating. Answer honestly.
+- **Review notes.** The app is fully usable without a key or account. If review
+  needs to try AI, put a low-limit test key in the review notes only — never in
+  the repo.
+- **Privacy policy and support URLs** are required. Host a static page describing
+  local data, optional content downloads (IP visible to the static host), local
+  microphone processing and optional BYOK AI. Appendix C of the build guide has
+  a starting outline.
+- **Consent text** is versioned in `Resources/Seed/ai_defaults.json` and enforced
+  by `AIConsentPolicy`. Bump `consentTextVersion` whenever the wording changes.
 
-- [ ] Host `manifest.json`, packs and media on any static host (Cloudflare R2/Pages, GitHub Pages).
-- [ ] Put the base URL in `Platform/Net/AppConfig.swift` (`contentBaseURLString`).
-      Empty means: bundled seed only, zero network calls.
-- [ ] Packs must carry a licence and attribution. CC-CEDICT is CC BY-SA 4.0: the derived dictionary
-      pack inherits that licence and must be listed in Acknowledgements.
+## 7. Content hosting (optional)
 
-## 7. Open `[VERIFY]` items
+- [ ] Host `manifest.json`, packs and media on a static host (Cloudflare R2/Pages,
+      GitHub Pages, or Apple-hosted Background Assets if you accept its constraints).
+- [ ] Put the HTTPS base URL in `Platform/Net/AppConfig.swift`
+      (`contentBaseURLString`). Empty means seed-only and zero content requests.
+- [ ] Build packs with `tools/build_pack.py`; upload the gzip, media and manifest.
+- [ ] Packs must carry a licence and attribution. CC-CEDICT is CC BY-SA 4.0; the
+      derived dictionary inherits it and must stay in Acknowledgements.
+- [ ] A host outage must leave the app on bundled seed. Test it by pointing at a
+      dead host and confirming the feed still works.
 
-- [ ] Apple's current minimum SDK/Xcode for App Store uploads (checked at release time).
-- [ ] Current text of App Review Guidelines §5.1.2(i) on third-party AI data sharing.
-- [ ] Privacy-manifest required-reason codes (`CA92.1`, `C617.1`, `E174.1`) against Apple's list.
-- [ ] `xcrun altool --upload-app` still works in the chosen Xcode; else switch to Transporter.
-- [ ] On-device `SFSpeechRecognizer` supports zh-CN on your minimum iOS version.
-- [ ] swift-fsrs package name, latest tag and licence (only needed to swap the scheduler).
+## 8. Open `[VERIFY]` items
 
-## 8. Known limitations right now
+- [ ] Apple's current minimum SDK/Xcode for App Store uploads.
+- [ ] Current App Review Guidelines §5.1.2 wording on third-party AI data sharing.
+- [ ] Privacy-manifest required-reason codes (`CA92.1`, `C617.1`, `E174.1`) against
+      Apple's current list.
+- [ ] `xcrun altool --upload-app` in the chosen Xcode; else use Transporter or fastlane.
+- [ ] On-device `SFSpeechRecognizer` supports zh-CN on the minimum iOS/devices.
+      If it does not, the app disables ASR-dependent checks; pitch scoring still works.
+- [ ] Provider docs: current Anthropic `anthropic-version`, OpenAI parameter names
+      (`max_tokens` vs `max_completion_tokens`), Gemini endpoints and header, free-tier
+      terms, and recommended model IDs in `Resources/Seed/ai_defaults.json`.
+- [ ] swift-fsrs package name, tag and licence if you choose to swap `SimpleScheduler`.
+- [ ] Every dataset licence used by a real pack (CC-CEDICT, Tatoeba, Common Voice).
 
-- Five tabs are placeholders; only the shell, design system, seed data and pinyin logic exist.
-- The app has never been compiled on this machine (no Swift toolchain). CI is the compiler.
-- No video content yet: seed clips are text cards, played with TTS.
+## 9. Known limitations right now
+
+- The app has never been run on a physical iPhone from this build environment.
+  CI compiles it and runs app unit tests in the simulator, but scroll performance,
+  voice quality, microphone permission dialogs and on-device zh-CN ASR need a human.
+- Seed media is text cards only. Video download and playback paths compile but
+  have no bundled video to exercise.
+- The AI path has no live provider test here: no key, no consent, and no network
+  from the build environment. Codec fixtures and the consent gate are unit-tested.
+- Signed TestFlight upload is blocked on the secrets above.
+- Content packs are not hosted; `CONTENT_BASE_URL` is empty by design.
+- `SimpleScheduler` is used, not FSRS. FSRS is optional later and must not be
+  hand-rolled.

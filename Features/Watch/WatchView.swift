@@ -135,7 +135,6 @@ struct WatchView: View {
         .onChange(of: savedOnly) { _, _ in loadFeed() }
         .onChange(of: levelFilter) { _, _ in loadFeed() }
         .onChange(of: topicFilter) { _, _ in loadFeed() }
-        .onChange(of: environment.userData.revision) { _, _ in loadFeed() }
         .onChange(of: visibleClipID) { _, _ in
             environment.refreshKnownWords()
         }
@@ -229,13 +228,12 @@ private struct WatchClipPage: View {
     @State private var isPlaying = false
     @State private var showInfo = false
     @State private var isDownloading = false
+    @State private var savedLocal = false
 
     private var activeLine: ClipLine? {
         guard clip.lines.indices.contains(activeLineIndex) else { return clip.lines.first }
         return clip.lines[activeLineIndex]
     }
-
-    private var isSaved: Bool { saved }
 
     var body: some View {
         ZStack {
@@ -258,9 +256,13 @@ private struct WatchClipPage: View {
         }
         .onAppear {
             onActive(clip)
+            savedLocal = saved
             if clip.media.kind == .textCard {
                 player.pause()
             }
+        }
+        .onChange(of: saved) { _, newValue in
+            savedLocal = newValue
         }
         .onDisappear {
             environment.tts.stop()
@@ -419,14 +421,15 @@ private struct WatchClipPage: View {
 
             Button {
                 onSave()
+                savedLocal.toggle()
                 Haptics.light()
             } label: {
-                Image(systemName: isSaved ? "heart.fill" : "heart")
+                Image(systemName: savedLocal ? "heart.fill" : "heart")
                     .font(.title3)
                     .frame(width: Tokens.minTouch, height: Tokens.minTouch)
-                    .foregroundStyle(isSaved ? Tokens.danger : Tokens.textPrimary)
+                    .foregroundStyle(savedLocal ? Tokens.danger : Tokens.textPrimary)
             }
-            .accessibilityLabel(isSaved ? "Saved. Remove from saved clips" : "Save clip")
+            .accessibilityLabel(savedLocal ? "Saved. Remove from saved clips" : "Save clip")
 
             Button {
                 onAddWords()

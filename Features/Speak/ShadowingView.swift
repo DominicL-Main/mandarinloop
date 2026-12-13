@@ -235,6 +235,7 @@ struct ShadowingView: View {
     private func record() async {
         guard let line = selected?.line else { return }
         errorMessage = nil
+        environment.tts.stop()
         isRecording = true
         guard await environment.recorder.start() else {
             isRecording = false

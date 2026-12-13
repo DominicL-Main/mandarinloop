@@ -11,7 +11,6 @@ struct ReviewView: View {
     @State private var remembered = 0
     @State private var showStats = false
     @State private var showDeck = false
-    @State private var didLoad = false
 
     private var current: ReviewCard? { queue.first }
 
@@ -46,8 +45,7 @@ struct ReviewView: View {
             DeckBrowserView()
         }
         .onAppear {
-            if !didLoad {
-                didLoad = true
+            if queue.isEmpty && reviewed == 0 {
                 loadQueue()
             }
         }

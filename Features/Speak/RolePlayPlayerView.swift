@@ -211,6 +211,7 @@ struct RolePlayPlayerView: View {
 
     private func record() async {
         errorMessage = nil
+        environment.tts.stop()
         isRecording = true
         guard await environment.recorder.start() else {
             isRecording = false

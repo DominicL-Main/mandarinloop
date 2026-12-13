@@ -141,7 +141,8 @@ struct LessonPlayerView: View {
             lessonID: lesson.id,
             stepIndex: current.stepIndex,
             skippedTypes: current.skippedTypes,
-            bestScore: bestScore
+            bestScore: bestScore,
+            completed: false
         )
         let next = LessonRunner.advance(lesson, state: &current)
         bestScore = max(bestScore, LessonRunner.completionRatio(lesson, state: current) * 100)
@@ -153,7 +154,8 @@ struct LessonPlayerView: View {
                 lessonID: lesson.id,
                 stepIndex: current.stepIndex,
                 skippedTypes: current.skippedTypes,
-                bestScore: bestScore
+                bestScore: bestScore,
+                completed: false
             )
         }
         Haptics.light()
@@ -519,6 +521,7 @@ private struct SpeakRepeatStep: View {
     private func record() async {
         status = nil
         transcript = nil
+        environment.tts.stop()
         isRecording = true
         let started = await environment.recorder.start()
         guard started else {

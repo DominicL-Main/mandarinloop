@@ -22,6 +22,8 @@ final class AppEnvironment {
     let reminders: ReminderScheduler
     let scheduler: SimpleScheduler
     let contentBaseURL: URL?
+    let manifestClient: ManifestClient?
+    let packDownloader: PackDownloader
     var selectedTab: AppTab = .watch
 
     init(
@@ -45,6 +47,8 @@ final class AppEnvironment {
         self.providerClient = ProviderClient()
         self.reminders = ReminderScheduler()
         self.scheduler = SimpleScheduler()
+        self.manifestClient = ManifestClient(baseURLString: AppConfig.contentBaseURLString)
+        self.packDownloader = PackDownloader()
         self.aiSettings.apply(defaults: contentStore.aiDefaults)
         self.knownWords.refresh(userData: userData, content: contentStore, force: true)
     }
