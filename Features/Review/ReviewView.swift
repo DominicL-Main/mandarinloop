@@ -251,7 +251,14 @@ struct ReviewView: View {
 
     private func loadQueue() {
         environment.refreshKnownWords()
-        queue = environment.userData.dueCards()
+        let due = environment.userData.dueCards()
+        var newBudget = max(0, environment.preferences.value.newCardsPerDay)
+        queue = due.filter { card in
+            guard card.reps == 0 else { return true }
+            guard newBudget > 0 else { return false }
+            newBudget -= 1
+            return true
+        }
         showAnswer = false
     }
 

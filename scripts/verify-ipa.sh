@@ -29,6 +29,6 @@ check "Payload/MandarinLoop.app/lessons_unit1.json" "seed lessons"
 check "Payload/MandarinLoop.app/roleplays.json" "scripted role-plays"
 check "Payload/MandarinLoop.app/tone_pairs.json" "tone pairs"
 check "Payload/MandarinLoop.app/ai_defaults.json" "AI defaults"
-check "Payload/MandarinLoop.app/Localizable.xcstrings" "localisation catalog"
+check "Payload/MandarinLoop.app/Localizable.loctable" "compiled localisation catalog"
 
 exit "$STATUS"

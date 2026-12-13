@@ -140,7 +140,7 @@ struct WatchView: View {
         }
         .onDisappear {
             environment.tts.stop()
-            player.pause()
+            player.tearDown()
         }
     }
 

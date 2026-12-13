@@ -191,7 +191,7 @@ struct ShadowingView: View {
 
             HStack {
                 Button("Try again") {
-                    result = nil
+                    self.result = nil
                     attempt = []
                     errorMessage = nil
                 }

@@ -31,10 +31,14 @@ final class VideoPlayerController {
         }
     }
 
-    deinit {
+    /// Call when the feed goes away. The observer is removed here so the
+    /// player cannot outlive the view that owns it.
+    func tearDown() {
         if let observer = timeObserver {
             player.removeTimeObserver(observer)
+            timeObserver = nil
         }
+        clear()
     }
 
     func load(clip: Clip, localURL: URL?) {
