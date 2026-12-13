@@ -1,0 +1,7 @@
+Here is the reply:
+
+```json
+{"reply_hanzi":"我想要一碗面条。","translation_en":"I would like a bowl of noodles.","corrections":[{"original":"我要面条","better":"我想要一碗面条","why":"More polite."}],"new_words":["碗"],"pinyin":"wo xiang yao yi wan miantiao"}
+```
+
+Enjoy your meal.

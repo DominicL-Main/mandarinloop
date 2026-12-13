@@ -82,8 +82,13 @@ public enum PinyinFormatter {
         for character in source {
             let isBoundary = character == " " || character == "'" || character == "-"
             let isDigit = character.isNumber
-            if isBoundary || isDigit {
+            if isBoundary {
                 output += numberedSyllable(String(buffer))
+                buffer.removeAll()
+                output.append(character)
+            } else if isDigit {
+                // Already numbered: keep the written syllable and its digit.
+                output += String(buffer)
                 buffer.removeAll()
                 output.append(character)
             } else {
