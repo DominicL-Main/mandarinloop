@@ -176,7 +176,7 @@ final class UserDataStore {
         let existingKinds = Set(existing.map { $0.kind })
         var created = 0
 
-        for kind in [ReviewCardKind.recognize, .listen] where !existingKinds.contains(kind) {
+        for kind in [ReviewCardKind.recognize, .listen, .produce] where !existingKinds.contains(kind) {
             let front: String
             let back: String
             switch kind {
@@ -186,6 +186,9 @@ final class UserDataStore {
             case .listen:
                 front = "Listen"
                 back = "\(lemma.hanzi) · \(lemma.pinyin)\n\(lemma.gloss)"
+            case .produce:
+                front = lemma.gloss
+                back = "\(lemma.hanzi) · \(lemma.pinyin)"
             default:
                 front = lemma.hanzi
                 back = lemma.gloss

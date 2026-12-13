@@ -76,10 +76,47 @@ struct LearnView: View {
 
             ForEach(environment.content.units.sorted { $0.idx < $1.idx }) { unit in
                 let lessons = allLessons.filter { $0.unitID == unit.id }
+                let completed = environment.userData.completedLessonIDs()
+                let allDone = !lessons.isEmpty && lessons.allSatisfy { completed.contains($0.id) }
+                let checkpointDone = completed.contains("\(unit.id)_checkpoint")
                 SectionCard("\(unit.title) · HSK \(unit.level)") {
                     VStack(spacing: Tokens.space2) {
                         ForEach(Array(lessons.enumerated()), id: \.element.id) { index, lesson in
                             lessonRow(lesson, index: index, lessons: lessons)
+                        }
+                        if allDone {
+                            if checkpointDone {
+                                Label("Unit checkpoint complete", systemImage: "checkmark.seal.fill")
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(Tokens.success)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(Tokens.space2)
+                            } else {
+                                NavigationLink {
+                                    UnitCheckpointView(unitID: unit.id)
+                                } label: {
+                                    HStack(spacing: Tokens.space3) {
+                                        Image(systemName: "flag.checkered")
+                                            .foregroundStyle(Tokens.accent)
+                                            .frame(width: 28)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text("Unit checkpoint")
+                                                .font(.body.weight(.medium))
+                                                .foregroundStyle(Tokens.textPrimary)
+                                            Text("Five quick questions from this unit")
+                                                .font(.caption2)
+                                                .foregroundStyle(Tokens.textSecondary)
+                                        }
+                                        Spacer()
+                                        Image(systemName: "chevron.right")
+                                            .font(.caption)
+                                            .foregroundStyle(Tokens.textSecondary)
+                                    }
+                                    .padding(Tokens.space2)
+                                    .background(Tokens.accent.opacity(0.10), in: RoundedRectangle(cornerRadius: Tokens.radiusSmall))
+                                }
+                                .buttonStyle(.plain)
+                            }
                         }
                     }
                 }

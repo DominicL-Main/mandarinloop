@@ -161,7 +161,7 @@ struct ReviewView: View {
 
     private func cardFace(_ card: ReviewCard) -> some View {
         VStack(alignment: .leading, spacing: Tokens.space3) {
-            Text(card.kind == .listen ? "What do you hear?" : "What does this mean?")
+            Text(cardPrompt(card.kind))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Tokens.textSecondary)
 
@@ -218,6 +218,15 @@ struct ReviewView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Tokens.space4)
         .background(Tokens.surface, in: RoundedRectangle(cornerRadius: Tokens.radiusMedium))
+    }
+
+    private func cardPrompt(_ kind: ReviewCardKind) -> String {
+        switch kind {
+        case .listen: return "What do you hear?"
+        case .produce: return "Say it in Mandarin"
+        case .cloze: return "Fill the blank"
+        default: return "What does this mean?"
+        }
     }
 
     private var summary: some View {
