@@ -13,5 +13,13 @@ enum AppConfig {
     }
 
     /// Identifies the bundled seed content. Bump when `Resources/Seed` changes.
-    static let seedContentVersion = 0
+    static let seedContentVersion = 1
+
+    static var marketingVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
+    }
+
+    static var buildNumber: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
+    }
 }

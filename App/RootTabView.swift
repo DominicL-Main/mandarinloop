@@ -1,44 +1,62 @@
 import SwiftUI
 
 struct RootTabView: View {
-    @State private var selection: AppTab = .watch
+    @Environment(AppEnvironment.self) private var environment
+
+    private var dueBadge: Int {
+        _ = environment.userData.revision
+        return environment.userData.dueCount()
+    }
 
     var body: some View {
-        TabView(selection: $selection) {
-            NavigationStack {
-                WatchView()
-            }
-            .tabItem { Label("Watch", systemImage: "play.rectangle") }
-            .tag(AppTab.watch)
+        @Bindable var environment = environment
 
-            NavigationStack {
-                LearnView()
-            }
-            .tabItem { Label("Learn", systemImage: "book") }
-            .tag(AppTab.learn)
+        Group {
+            if environment.preferences.value.hasCompletedOnboarding {
+                TabView(selection: $environment.selectedTab) {
+                    NavigationStack {
+                        WatchView()
+                    }
+                    .tabItem { Label(AppTab.watch.title, systemImage: AppTab.watch.symbol) }
+                    .tag(AppTab.watch)
 
-            NavigationStack {
-                ReviewView()
-            }
-            .tabItem { Label("Review", systemImage: "rectangle.on.rectangle.angled") }
-            .tag(AppTab.review)
+                    NavigationStack {
+                        LearnView()
+                    }
+                    .tabItem { Label(AppTab.learn.title, systemImage: AppTab.learn.symbol) }
+                    .tag(AppTab.learn)
 
-            NavigationStack {
-                SpeakView()
-            }
-            .tabItem { Label("Speak", systemImage: "mic") }
-            .tag(AppTab.speak)
+                    NavigationStack {
+                        ReviewView()
+                    }
+                    .tabItem { Label(AppTab.review.title, systemImage: AppTab.review.symbol) }
+                    .tag(AppTab.review)
+                    .badge(dueBadge)
 
-            NavigationStack {
-                MeView()
+                    NavigationStack {
+                        SpeakView()
+                    }
+                    .tabItem { Label(AppTab.speak.title, systemImage: AppTab.speak.symbol) }
+                    .tag(AppTab.speak)
+
+                    NavigationStack {
+                        MeView()
+                    }
+                    .tabItem { Label(AppTab.me.title, systemImage: AppTab.me.symbol) }
+                    .tag(AppTab.me)
+                }
+            } else {
+                OnboardingFlow()
             }
-            .tabItem { Label("Me", systemImage: "person.crop.circle") }
-            .tag(AppTab.me)
         }
+        .background(Tokens.background)
     }
 }
 
 #Preview {
-    RootTabView()
-        .environment(AppEnvironment())
+    if let environment = AppEnvironment.preview() {
+        RootTabView()
+            .environment(environment)
+            .tint(Tokens.accent)
+    }
 }

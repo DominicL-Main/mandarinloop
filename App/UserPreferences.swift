@@ -1,0 +1,129 @@
+import Foundation
+import Observation
+
+/// The five top-level areas. Order matches the tab bar.
+enum AppTab: String, Hashable, CaseIterable, Identifiable {
+    case watch
+    case learn
+    case review
+    case speak
+    case me
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .watch: return "Watch"
+        case .learn: return "Learn"
+        case .review: return "Review"
+        case .speak: return "Speak"
+        case .me: return "Me"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .watch: return "play.rectangle"
+        case .learn: return "book"
+        case .review: return "rectangle.on.rectangle.angled"
+        case .speak: return "mic"
+        case .me: return "person.crop.circle"
+        }
+    }
+}
+
+enum LearningGoal: String, Codable, CaseIterable, Hashable, Identifiable, Sendable {
+    case travel
+    case work
+    case family
+    case culture
+    case general
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .travel: return "Travel"
+        case .work: return "Work"
+        case .family: return "Family"
+        case .culture: return "Culture"
+        case .general: return "Just curious"
+        }
+    }
+
+    var explanation: String {
+        switch self {
+        case .travel: return "Directions, food, hotels and getting around."
+        case .work: return "Meetings, email and everyday office talk."
+        case .family: return "Family, feelings and home life."
+        case .culture: return "Films, food, history and saying things well."
+        case .general: return "A balanced mix of everything."
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .travel: return "airplane"
+        case .work: return "briefcase"
+        case .family: return "house"
+        case .culture: return "theatermasks"
+        case .general: return "sparkles"
+        }
+    }
+}
+
+enum ChineseCharset: String, Codable, CaseIterable, Hashable, Identifiable, Sendable {
+    case simplified
+    case traditional
+
+    var id: String { rawValue }
+    var title: String { self == .simplified ? "Simplified" : "Traditional" }
+    var example: String { self == .simplified ? "汉语" : "漢語" }
+}
+
+/// Non-secret preferences, persisted in UserDefaults. API keys never live here.
+struct UserPreferences: Codable, Equatable, Sendable {
+    var goal: LearningGoal = .general
+    var level: Int = 1
+    var charset: ChineseCharset = .simplified
+    var showHanzi: Bool = true
+    var showPinyin: Bool = true
+    var showEnglish: Bool = true
+    var toneColors: Bool = true
+    var dailyMinutes: Int = 10
+    var playbackSpeed: Double = 1.0
+    var reminderEnabled: Bool = false
+    var reminderHour: Int = 19
+    var newCardsPerDay: Int = 10
+    var hasCompletedOnboarding: Bool = false
+    var onboardingStepRaw: String = "welcome"
+}
+
+@MainActor
+@Observable
+final class PreferencesStore {
+    private static let key = "mandarinloop.preferences.v1"
+    private let defaults: UserDefaults
+    var value: UserPreferences {
+        didSet { persist() }
+    }
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        if let data = defaults.data(forKey: Self.key),
+           let decoded = try? JSONDecoder().decode(UserPreferences.self, from: data) {
+            self.value = decoded
+        } else {
+            self.value = UserPreferences()
+        }
+    }
+
+    func reset() {
+        value = UserPreferences()
+    }
+
+    private func persist() {
+        guard let data = try? JSONEncoder().encode(value) else { return }
+        defaults.set(data, forKey: Self.key)
+    }
+}
