@@ -60,7 +60,7 @@ struct WatchView: View {
                                         toast = environment.savedClipIDs.contains(clip.id) ? "Saved for later" : "Removed from saved"
                                     },
                                     onAddWords: {
-                                        let newIDs = clip.lemmaIDs.filter { !environment.isKnown($0) }.prefix(6)
+                                        let newIDs = clip.lemmaIDs.filter { !environment.isKnown(lemmaID: $0) }.prefix(6)
                                         var cards = 0
                                         for id in newIDs {
                                             if let lemma = environment.content.lemma(id: id) {
@@ -453,13 +453,13 @@ private struct WatchClipPage: View {
 
             Menu {
                 ForEach([0.5, 0.75, 1.0], id: \.self) { speed in
-                    Button(speed == 1.0 ? "Normal speed" : "\(speed, specifier: "%.2g")×") {
+                    Button(speed == 1.0 ? "Normal speed" : String(format: "%.2g×", speed)) {
                         player.setRate(speed)
                         environment.updatePreferences { $0.playbackSpeed = speed }
                     }
                 }
             } label: {
-                Text("\(preferences.playbackSpeed, specifier: "%.2g")×")
+                Text(String(format: "%.2g×", preferences.playbackSpeed))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Tokens.textSecondary)
                     .padding(.horizontal, Tokens.space2)

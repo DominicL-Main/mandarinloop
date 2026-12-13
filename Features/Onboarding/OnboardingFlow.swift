@@ -11,7 +11,7 @@ enum OnboardingStep: String, CaseIterable, Hashable {
     case firstLesson
 }
 
-private enum LevelChoice {
+private enum LevelChoice: Equatable {
     case brandNew
     case placement
 }

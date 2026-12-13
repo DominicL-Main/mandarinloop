@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mandarinloop.example/schemas/manifest.schema.json",
+  "title": "ContentManifest",
+  "type": "object",
+  "required": ["schema", "contentVersion", "packs"],
+  "properties": {
+    "schema": { "type": "integer", "minimum": 1 },
+    "contentVersion": { "type": "integer", "minimum": 1 },
+    "updated": { "type": "string" },
+    "aiDefaults": { "type": "string" },
+    "packs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "version", "url", "sha256", "bytes"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "version": { "type": "integer", "minimum": 1 },
+          "url": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "requires": { "type": "integer", "minimum": 0 },
+          "media": { "type": "array" }
+        }
+      }
+    }
+  }
+}

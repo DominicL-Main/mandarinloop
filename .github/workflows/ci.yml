@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Validate bundled content
+        run: python3 tools/validate_content.py --strict
       - name: swift test in the official Swift image
         run: |
           set -o pipefail

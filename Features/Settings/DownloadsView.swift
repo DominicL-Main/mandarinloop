@@ -11,6 +11,7 @@ struct DownloadsView: View {
     }
 
     var body: some View {
+        @Bindable var cache = environment.clipCache
         Form {
             Section {
                 HStack {
@@ -19,7 +20,7 @@ struct DownloadsView: View {
                     Text(ByteCountFormatter.string(fromByteCount: environment.clipCache.totalBytes(), countStyle: .file))
                         .foregroundStyle(Tokens.textSecondary)
                 }
-                Picker("Cache limit", selection: $environment.clipCache.cacheLimitBytes) {
+                Picker("Cache limit", selection: $cache.cacheLimitBytes) {
                     Text("250 MB").tag(Int64(262_144_000))
                     Text("500 MB").tag(Int64(524_288_000))
                     Text("1 GB").tag(Int64(1_073_741_824))

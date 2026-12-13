@@ -1,0 +1,36 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Watch" : {
+      "comment" : "Tab title",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Watch" } }
+      }
+    },
+    "Learn" : {
+      "comment" : "Tab title",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Learn" } }
+      }
+    },
+    "Review" : {
+      "comment" : "Tab title",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Review" } }
+      }
+    },
+    "Speak" : {
+      "comment" : "Tab title",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Speak" } }
+      }
+    },
+    "Me" : {
+      "comment" : "Tab title",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Me" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

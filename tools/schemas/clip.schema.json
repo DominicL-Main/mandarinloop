@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mandarinloop.example/schemas/clip.schema.json",
+  "title": "Clip",
+  "type": "object",
+  "required": ["id", "title", "level", "topic", "media", "license", "lines"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^clip_[0-9A-Za-z_-]+$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "level": { "type": "integer", "minimum": 1, "maximum": 6 },
+    "topic": { "type": "string", "minLength": 1 },
+    "durationMs": { "type": "integer", "minimum": 1 },
+    "needsReview": { "type": "boolean" },
+    "media": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["video", "textCard"] },
+        "url": { "type": ["string", "null"] },
+        "sha256": { "type": ["string", "null"] },
+        "bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "creator": { "type": "string" },
+    "license": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "attribution": { "type": "string" }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "startMs", "endMs", "hanzi", "pinyin", "en", "tokens"],
+        "properties": {
+          "id": { "type": "string" },
+          "idx": { "type": "integer", "minimum": 0 },
+          "startMs": { "type": "integer", "minimum": 0 },
+          "endMs": { "type": "integer", "minimum": 1 },
+          "hanzi": { "type": "string", "minLength": 1 },
+          "hanziTrad": { "type": "string" },
+          "pinyin": { "type": "string", "minLength": 1 },
+          "en": { "type": "string", "minLength": 1 },
+          "needsReview": { "type": "boolean" },
+          "tokens": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["s"],
+              "properties": {
+                "s": { "type": "string" },
+                "st": { "type": "string" },
+                "p": { "type": "string" },
+                "lemma": { "type": ["integer", "null"] },
+                "t": { "type": "integer" },
+                "e": { "type": "integer" }
+              }
+            }
+          },
+          "refF0": { "type": ["array", "null"], "items": { "type": "number" } }
+        }
+      }
+    },
+    "quiz": { "type": "array" }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mandarinloop.example/schemas/roleplay.schema.json",
+  "title": "RolePlay",
+  "type": "object",
+  "required": ["id", "title", "start", "nodes"],
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "level": { "type": "integer", "minimum": 1, "maximum": 6 },
+    "start": { "type": "string" },
+    "nodes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["npc", "fallbackNext"],
+        "properties": {
+          "npc": {
+            "type": "object",
+            "required": ["hanzi"],
+            "properties": {
+              "hanzi": { "type": "string" },
+              "pinyin": { "type": "string" },
+              "en": { "type": "string" }
+            }
+          },
+          "expect": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "accept", "next"],
+              "properties": {
+                "id": { "type": "string" },
+                "accept": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+                "next": { "type": "string" }
+              }
+            }
+          },
+          "hints": { "type": "array", "items": { "type": "string" } },
+          "fallbackNext": { "type": "string" }
+        }
+      }
+    }
+  }
+}

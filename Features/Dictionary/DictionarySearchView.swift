@@ -43,7 +43,7 @@ struct DictionarySearchView: View {
                                         .lineLimit(2)
                                 }
                                 Spacer()
-                                if environment.isKnown(lemma.id) {
+                                if environment.isKnown(lemmaID: lemma.id) {
                                     Image(systemName: "checkmark.seal.fill")
                                         .foregroundStyle(Tokens.success)
                                 }

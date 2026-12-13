@@ -1,35 +1,38 @@
 # Mandarin Loop
 
-A free, offline-first iPhone app that teaches Mandarin through short real-speech video clips,
-tap-to-define subtitles, spaced repetition, and speaking practice with tone feedback.
+A free, offline-first iPhone app that teaches Mandarin through short real-life clips,
+tap-to-define subtitles, spaced repetition, and speaking practice with pitch feedback.
 
 **Core loop:** Watch → Save → Review → Speak.
 
 - No accounts, no servers, no analytics, no paid services.
-- Works offline from first launch with bundled seed content.
-- Optional AI conversation partner is bring-your-own-key (BYOK) and consent-gated.
+- Works offline from first launch with bundled seed content (293 lemmas, 14 text-card clips, Unit 1, 4 role-plays).
+- Optional AI conversation partner is bring-your-own-key (BYOK), consent-gated, and off by default.
 
 ## Status
 
 | Milestone | State |
 |---|---|
-| M0 Scaffold & CI | in progress |
-| M1 Content & dictionary | not started |
-| M2 Watch + onboarding | not started |
-| M3 Review | not started |
-| M4 Learn | not started |
-| M5 Speak (no AI) | not started |
-| M6 BYOK AI | not started |
-| M7 Me, Settings, polish | not started |
-| M8 Signed release | blocked on Apple credentials |
-| M9 Content hosting | not started |
+| M0 Scaffold & CI | done — CI and unsigned IPA green |
+| M1 Content & dictionary | implemented: seed content, GRDB import, FTS-style search |
+| M2 Watch + onboarding | implemented: paging feed, token sheet, save, known %, filters, resumable onboarding |
+| M3 Review | implemented: scheduler, card types, undo, stats, CSV export, due badge |
+| M4 Learn | implemented: lesson runner, all step types, Tone Lab, pinyin chart, placement |
+| M5 Speak (no AI) | implemented: recorder, YIN pitch, DTW, shadowing, scripted role-plays |
+| M6 BYOK AI | implemented: Keychain, three codecs, streaming client, consent gate, setup wizard |
+| M7 Me, Settings, polish | implemented: goals, stats, downloads, export/reset, acknowledgements |
+| M8 Signed release | blocked on Apple Developer credentials and App Store Connect setup |
+| M9 Content pipeline | implemented: ingest, dictionary, packs, manifest, strict validation |
 
-See `docs/PROGRESS.md` for the log and `docs/HANDOFF.md` for what only a human can do.
+See `docs/PROGRESS.md` for the evidence and `docs/HANDOFF.md` for the human-only
+steps (Apple account, signing secrets, hosting, store answers). The app layer is
+compiled by CI; this Windows build machine has no Swift/Xcode toolchain.
 
 ## Requirements
 
 - macOS with Xcode 16 or newer (the CI runner supplies it), plus [XcodeGen](https://github.com/yonaskolb/XcodeGen).
-- No other tooling: dependencies are GRDB plus first-party Apple frameworks.
+- Dependencies are GRDB plus first-party Apple frameworks. No other runtime package.
+- iOS 17.0+, iPhone only, portrait.
 
 ## Build
 
@@ -47,22 +50,56 @@ Run the pure-logic tests (any OS with Swift):
 swift test --package-path Packages/MandarinCore
 ```
 
+Run the content gate (Python 3.11+, no extra packages needed):
+
+```bash
+python3 tools/validate_content.py --strict
+```
+
+## What works without a network
+
+- All seed clips, lessons, tone pairs, role-plays and dictionary search.
+- TTS, recording, pitch extraction and on-device speech recognition (when the device supports zh-CN).
+- Review scheduling, streaks, daily goals, stats, export and reset.
+
+Network is used only for an optional content host (`CONTENT_BASE_URL`) and optional
+BYOK AI calls after explicit consent. With no host and no key, the app makes no
+network requests.
+
+## AI conversation
+
+Settings → AI lets the user choose Anthropic, an OpenAI-compatible endpoint, or Google
+Gemini, paste their own key, test it by listing models, and grant a versioned
+data-sharing consent. The key lives in the device-only Keychain; requests go directly
+from the phone to the provider. The developer never receives messages or keys. Scripted
+role-plays remain the zero-setup path and work offline. Current model IDs live in
+`Resources/Seed/ai_defaults.json`, not in view code.
+
 ## Layout
 
 ```
 Packages/MandarinCore   pure Swift logic, no UIKit/SwiftUI, unit-tested
-App/                    app entry point, app shell, config
-Platform/               iOS implementations (persistence, media, audio, AI, net)
-Features/               one folder per screen area
-DesignSystem/           design tokens, colors, reusable views
-Resources/Seed/         bundled seed content (JSON)
+App/                    app entry point, dependency container, app shell, preferences
+Platform/               persistence, media, audio, AI, notifications, network config
+Features/               Onboarding, Watch, Learn, Review, Speak, Me, Settings, Dictionary
+DesignSystem/           tokens, tone colours, reusable views, custom FlowLayout
+Resources/Seed/          bundled seed content (JSON)
 Tests/                  app-level tests
 tools/                  offline content pipeline (Python, dev laptop only)
 scripts/                build and CI helpers
 .github/workflows/      CI, unsigned IPA, signed TestFlight release
 ```
 
+## Privacy
+
+No account, no developer server, no analytics, no ads, no CloudKit. Progress and saved
+words stay in SwiftData on the device. Audio is processed on device. The privacy
+manifest declares no tracking and no collected data. See the in-app Acknowledgements
+and privacy notes, and `docs/HANDOFF.md` for the App Store answers that the human must
+make for the optional AI feature.
+
 ## License
 
-App code: MIT. Bundled data carries its own licenses; see the in-app Acknowledgements
-screen and `Resources/Seed/README.md`.
+App code: MIT. Bundled data carries its own licences; see the in-app Acknowledgements
+screen and `Resources/Seed/README.md`. CC-CEDICT-derived packs are CC BY-SA 4.0 and
+must keep attribution.

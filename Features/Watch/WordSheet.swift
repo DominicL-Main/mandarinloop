@@ -25,7 +25,7 @@ struct WordSheet: View {
     private var charset: ChineseCharset { environment.preferences.value.charset }
     private var shownHanzi: String { charset == .traditional ? lemma.hanziTrad : lemma.hanzi }
     private var examples: [DictionaryExample] { environment.examples(for: lemma.id) }
-    private var isKnown: Bool { environment.isKnown(lemma.id) }
+    private var isKnown: Bool { environment.isKnown(lemmaID: lemma.id) }
 
     var body: some View {
         NavigationStack {
