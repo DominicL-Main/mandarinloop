@@ -73,6 +73,7 @@ struct WatchView: View {
                                         environment.userData.markWatched(clipID: clip.id)
                                         Haptics.light()
                                     },
+                                    offersQuickCheck: (clips.firstIndex(where: { $0.id == clip.id }) ?? 0) % 4 == 3,
                                     onToast: { message in toast = message }
                                 )
                                 .frame(width: proxy.size.width, height: proxy.size.height)
@@ -221,6 +222,7 @@ private struct WatchClipPage: View {
     let onSave: () -> Void
     let onAddWords: () -> Void
     let onWatched: () -> Void
+    let offersQuickCheck: Bool
     let onToast: (String) -> Void
 
     @Environment(AppEnvironment.self) private var environment
@@ -229,6 +231,9 @@ private struct WatchClipPage: View {
     @State private var showInfo = false
     @State private var isDownloading = false
     @State private var savedLocal = false
+    @State private var quickCheck: ClozeQuestion?
+    @State private var showQuickCheck = false
+    @State private var quickCheckChoice: Int?
 
     private var activeLine: ClipLine? {
         guard clip.lines.indices.contains(activeLineIndex) else { return clip.lines.first }
@@ -271,6 +276,9 @@ private struct WatchClipPage: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text("\(clip.title)\nCreator: \(clip.creator.isEmpty ? "Self-produced" : clip.creator)\nLicense: \(clip.license.id)\(clip.license.attribution.isEmpty ? "" : "\n\(clip.license.attribution)")")
+        }
+        .sheet(isPresented: $showQuickCheck) {
+            quickCheckSheet
         }
     }
 
@@ -316,6 +324,9 @@ private struct WatchClipPage: View {
                         Button("Download for offline") { download() }
                     }
                     Divider()
+                }
+                if offersQuickCheck {
+                    Button("Quick check") { openQuickCheck() }
                 }
                 Button("Clip info") { showInfo = true }
             } label: {
@@ -515,6 +526,88 @@ private struct WatchClipPage: View {
         guard let line = activeLine else { return }
         onWatched()
         environment.tts.speak(line.hanzi, rate: 0.44)
+    }
+
+    @ViewBuilder
+    private var quickCheckSheet: some View {
+        if let question = quickCheck {
+            NavigationStack {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Tokens.space4) {
+                        Text("Fill the blank")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Tokens.textSecondary)
+                        Text(question.prompt)
+                            .font(.system(size: 30, weight: .medium))
+                            .foregroundStyle(Tokens.textPrimary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        ForEach(question.options, id: \.id) { option in
+                            Button {
+                                quickCheckChoice = option.id
+                                Haptics.light()
+                            } label: {
+                                HStack {
+                                    Text(option.hanzi)
+                                        .font(.title3.weight(.medium))
+                                        .foregroundStyle(Tokens.textPrimary)
+                                    Text(option.pinyin)
+                                        .font(.caption)
+                                        .foregroundStyle(Tokens.textSecondary)
+                                    Spacer()
+                                    if let choice = quickCheckChoice {
+                                        if choice == question.answer.id && option.id == question.answer.id {
+                                            Image(systemName: "checkmark.circle.fill")
+                                                .foregroundStyle(Tokens.success)
+                                        }
+                                    }
+                                }
+                                .padding(Tokens.space3)
+                                .background(Tokens.surface, in: RoundedRectangle(cornerRadius: Tokens.radiusMedium))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        if quickCheckChoice != nil {
+                            Text(quickCheckChoice == question.answer.id ? "Correct" : "The answer is \(question.answer.hanzi).")
+                                .font(.headline)
+                                .foregroundStyle(quickCheckChoice == question.answer.id ? Tokens.success : Tokens.warning)
+                            Button("Done") { showQuickCheck = false }
+                                .buttonStyle(.borderedProminent)
+                                .tint(Tokens.accent)
+                        } else {
+                            Button("Skip") { showQuickCheck = false }
+                                .foregroundStyle(Tokens.textSecondary)
+                        }
+                    }
+                    .padding(Tokens.space5)
+                }
+                .background(Tokens.background)
+                .navigationTitle("Quick check")
+                .navigationBarTitleDisplayMode(.inline)
+            }
+            .presentationDetents([.medium])
+        } else {
+            Text("No quick check for this clip.")
+                .padding(Tokens.space5)
+        }
+    }
+
+    private func openQuickCheck() {
+        if quickCheck == nil {
+            guard let line = clip.lines.first(where: { $0.tokens.count >= 4 }) ?? clip.lines.first else { return }
+            var map: [Int: Lemma] = [:]
+            for lemma in environment.content.lemmas {
+                map[lemma.id] = lemma
+            }
+            var rng = SeededRandom(seed: UInt64(clip.id.unicodeScalars.reduce(0) { $0 + UInt64($1.value) }))
+            quickCheck = ClozeBuilder.build(
+                line: line,
+                lemmas: map,
+                known: environment.knownWords.knownIDs,
+                rng: &rng
+            )
+        }
+        quickCheckChoice = nil
+        showQuickCheck = true
     }
 
     private func download() {

@@ -1,4 +1,5 @@
 import Foundation
+import NaturalLanguage
 import SwiftUI
 import MandarinCore
 
@@ -299,7 +300,47 @@ struct AIChatView: View {
                 guard !raw.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                     throw ProviderError.malformed
                 }
-                let parsed = ReplyValidator.parse(raw)
+                var parsed = ReplyValidator.parse(raw)
+                // If the tutor drifted above the learner's vocabulary, ask once
+                // for a simpler reply. Keep the first reply if that retry fails.
+                if let first = parsed, unknownFraction(for: first.replyHanzi) > ReplyValidator.maximumUnknownFraction {
+                    let stricter = ChatRequest(
+                        system: prompt + "\nThe last reply used words above the learner's level. Reply again in 1 short sentence using only the allowed vocabulary. Output JSON only.",
+                        messages: PromptBuilder.contextMessages(context),
+                        maxTokens: 400,
+                        temperature: 0.4,
+                        wantsJSON: true
+                    )
+                    do {
+                        var retryRaw = ""
+                        let retryStream = environment.providerClient.stream(
+                            chat: stricter,
+                            provider: provider,
+                            model: model,
+                            baseURL: baseURL,
+                            apiKey: key,
+                            consent: consent,
+                            consentTextVersion: version
+                        )
+                        for try await event in retryStream {
+                            switch event {
+                            case .text(let chunk):
+                                retryRaw += chunk
+                                streamingText = retryRaw
+                            case .usage(let usage):
+                                environment.aiSettings.recordUsage(usage)
+                            case .done:
+                                break
+                            }
+                        }
+                        if let simpler = ReplyValidator.parse(retryRaw) {
+                            parsed = simpler
+                            raw = retryRaw
+                        }
+                    } catch {
+                        // The first reply is still usable; do not replace it with an error.
+                    }
+                }
                 bubbles.append(Bubble(isUser: false, text: raw, parsed: parsed))
                 let replyText = parsed?.replyHanzi ?? raw
                 context.append(ChatMessage(role: .assistant, text: replyText))
@@ -316,6 +357,29 @@ struct AIChatView: View {
             streamingText = ""
             isStreaming = false
         }
+    }
+
+    private func unknownFraction(for text: String) -> Double {
+        let tokenizer = NLTokenizer(unit: .word)
+        tokenizer.string = text
+        var tokens: [String] = []
+        tokenizer.enumerateTokens(in: text.startIndex..<text.endIndex) { range, _ in
+            tokens.append(String(text[range]))
+            return true
+        }
+        var byHanzi: [String: Lemma] = [:]
+        var hskByID: [Int: Int] = [:]
+        for lemma in environment.content.lemmas {
+            byHanzi[lemma.hanzi] = lemma
+            hskByID[lemma.id] = lemma.hsk
+        }
+        return ReplyValidator.unknownFraction(
+            tokens: tokens,
+            resolve: { byHanzi[$0]?.id },
+            known: environment.knownWords.knownIDs,
+            level: environment.preferences.value.level,
+            lemmaHSK: { hskByID[$0] }
+        )
     }
 
     private func allowedVocabulary() -> [String] {

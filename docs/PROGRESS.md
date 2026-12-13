@@ -74,9 +74,10 @@ device.
   Key values are never logged or written to SwiftData/UserDefaults.
 - Setup wizard: provider, key, test-by-listing-models, model choice, versioned
   consent, daily token cap, delete key.
-- AI chat uses `PromptBuilder`, `ReplyValidator`, local pinyin generation, a
-  20-turn cap and recoverable error messages. Scripted role-plays remain the
-  default offline path.
+- AI chat uses `PromptBuilder`, local pinyin generation, a 20-turn cap and
+  recoverable error messages. `ReplyValidator` checks the unknown-word fraction;
+  an over-hard reply is retried once with a stricter prompt. Scripted role-plays
+  remain the default offline path.
 
 ## M5 — Speak without AI
 
@@ -125,13 +126,15 @@ compilation so far.
 - Tap-token `WordSheet`, tone colours plus diacritics, add-to-deck, I-know-this,
   save clip, known %, source attribution, speed and replay.
 - `FeedRanker` filtering by level/topic/saved; dictionary search from Watch.
+- Every fourth clip offers a skippable cloze quick check built from its first
+  line; it never blocks the feed.
 - Resumable six-step onboarding (welcome, goal, level/placement, display, daily
   time, first lesson); notification permission is requested only after the
   first lesson. Microphone is requested only when a speaking action is tapped.
 
 ## M1 — Content and dictionary
 
-**Status:** core verified in CI; app import test pending the next simulator run.
+**Status:** core and app import test verified in CI.
 
 - `MandarinCore` models, `PinyinFormatter` and a large pinyin test suite
   (including `lüè`, `nǚ`, `liú`, `guì`, neutral tones, apostrophes).
