@@ -521,7 +521,9 @@ Phase 2 status on 2026-12-13: the `studyScript` environment key, pinyin token
 chips, the word sheet, the Watch quick check, `PinyinCloze`, review faces, the
 source line, deck rows, the deck CSV and the dictionary sheet are in. Saved clip
 rows, Learn, placement, Tone Lab, the pinyin chart and Speak are not.
-The pinyin and full-mode checks are written; CI has not run them yet.
+The pinyin and full-mode checks run in CI on the phase 2 pull request.
+Pinyin mode hides any gloss, title or English line that still holds a
+character, and a stale cloze card shows only the blank.
 
 Do not ship a user-facing or TestFlight build before the phase 4 gate. Phases
 1–3 would expose the choice while Speak still shows hanzi.

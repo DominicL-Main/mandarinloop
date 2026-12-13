@@ -46,7 +46,7 @@ enum ReviewText {
         }
 
         let pinyin = lemma.map { StudyText.word($0, script: .pinyin) } ?? ""
-        let gloss = lemma?.gloss ?? ""
+        let gloss = StudyText.note(lemma?.gloss ?? "", script: .pinyin)
 
         switch kind {
         case .recognize, .toneID:
@@ -62,8 +62,11 @@ enum ReviewText {
             } else {
                 prompt = ""
             }
+            // A stale line may no longer hold the card's lemma. Show only the
+            // blank then, so the sentence cannot give the answer away.
+            let shown = prompt.contains("___") ? prompt : "___"
             return ReviewFace(
-                prompt: prompt.isEmpty ? "___" : prompt,
+                prompt: shown,
                 promptIsPinyin: true,
                 answerPinyin: pinyin,
                 answerGloss: gloss

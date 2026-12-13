@@ -82,6 +82,36 @@ final class AppShellTests: XCTestCase {
         XCTAssertEqual(face.answerGloss, "water")
     }
 
+    func testReviewTextClozeFallsBackToBlankForAStaleLine() {
+        let lemma = Lemma(id: 9, hanzi: "茶", pinyin: "chá", defs: ["tea"])
+        let face = ReviewText.face(
+            kind: .cloze,
+            lemma: lemma,
+            lemmaID: 9,
+            line: reviewLine(),
+            storedFront: "我要___。",
+            storedBack: "茶 · chá\ntea",
+            script: .pinyin
+        )
+        XCTAssertEqual(face.prompt, "___")
+        XCTAssertEqual(face.answerPinyin, "chá")
+    }
+
+    func testReviewTextMissingPinyinAndHanziGlossStayBlank() {
+        let lemma = Lemma(id: 1, hanzi: "水", defs: ["water (水)"])
+        let face = ReviewText.face(
+            kind: .recognize,
+            lemma: lemma,
+            lemmaID: 1,
+            line: reviewLine(),
+            storedFront: "水",
+            storedBack: "水 · water",
+            script: .pinyin
+        )
+        XCTAssertEqual(face.prompt, "")
+        XCTAssertEqual(face.answerGloss, "")
+    }
+
     func testReviewTextFullModeKeepsStoredText() {
         let lemma = Lemma(id: 1, hanzi: "水", pinyin: "shuǐ", defs: ["water"])
         let face = ReviewText.face(

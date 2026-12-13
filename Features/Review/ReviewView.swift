@@ -132,7 +132,7 @@ struct ReviewView: View {
            let line = ReviewText.line(for: card, content: environment.content) {
             let pinyin = StudyText.line(line, script: .pinyin)
             VStack(alignment: .leading, spacing: 3) {
-                Text(clip.title)
+                Text(StudyText.note(clip.title, script: script))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Tokens.textSecondary)
                 if script == .pinyin {
@@ -152,7 +152,7 @@ struct ReviewView: View {
                         .foregroundStyle(Tokens.textSecondary)
                 }
                 HStack {
-                    Text(line.en)
+                    Text(StudyText.note(line.en, script: script))
                         .font(.caption)
                         .foregroundStyle(Tokens.textSecondary)
                         .lineLimit(2)

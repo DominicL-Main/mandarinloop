@@ -267,7 +267,7 @@ private struct WatchClipPage: View {
                     VideoPlayer(player: player.player)
                         .frame(maxHeight: 230)
                         .clipShape(RoundedRectangle(cornerRadius: Tokens.radiusMedium))
-                        .accessibilityLabel("Video for \(clip.title)")
+                        .accessibilityLabel("Video for \(StudyText.note(clip.title, script: script))")
                 }
                 Spacer(minLength: Tokens.space2)
                 lineCard
@@ -293,7 +293,7 @@ private struct WatchClipPage: View {
         .alert("Clip info", isPresented: $showInfo) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("\(clip.title)\nCreator: \(clip.creator.isEmpty ? "Self-produced" : clip.creator)\nLicense: \(clip.license.id)\(clip.license.attribution.isEmpty ? "" : "\n\(clip.license.attribution)")")
+            Text("\(StudyText.note(clip.title, script: script))\nCreator: \(clip.creator.isEmpty ? "Self-produced" : clip.creator)\nLicense: \(clip.license.id)\(clip.license.attribution.isEmpty ? "" : "\n\(clip.license.attribution)")")
         }
         .sheet(isPresented: $showQuickCheck) {
             quickCheckSheet
@@ -323,7 +323,7 @@ private struct WatchClipPage: View {
                 }
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Tokens.textSecondary)
-                Text(clip.title)
+                Text(StudyText.note(clip.title, script: script))
                     .font(.headline)
                     .foregroundStyle(Tokens.textPrimary)
             }
@@ -418,7 +418,7 @@ private struct WatchClipPage: View {
                     )
                 }
                 if preferences.showEnglish {
-                    Text(line.en)
+                    Text(StudyText.note(line.en, script: script))
                         .font(.body)
                         .foregroundStyle(Tokens.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)

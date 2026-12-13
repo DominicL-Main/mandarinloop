@@ -27,6 +27,7 @@ struct WordSheet: View {
     private var toneColors: Bool { environment.preferences.value.toneColors }
     private var shownHanzi: String { charset == .traditional ? lemma.hanziTrad : lemma.hanzi }
     private var shownWord: String { StudyText.word(lemma, script: script, traditional: charset == .traditional) }
+    private var shownGloss: String { StudyText.note(lemma.gloss, script: script) }
     private var isKnown: Bool { environment.isKnown(lemmaID: lemma.id) }
     private var examples: [DictionaryExample] {
         let all = environment.examples(for: lemma.id)
@@ -95,7 +96,7 @@ struct WordSheet: View {
                     showColors: toneColors
                 )
             }
-            Text(lemma.gloss.isEmpty ? "No definition yet." : lemma.gloss)
+            Text(shownGloss.isEmpty ? "No definition yet." : shownGloss)
                 .font(.body)
                 .foregroundStyle(Tokens.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -149,7 +150,7 @@ struct WordSheet: View {
                     .font(.subheadline)
                     .foregroundStyle(Tokens.textSecondary)
             }
-            Text(line.en)
+            Text(StudyText.note(line.en, script: script))
                 .font(.subheadline)
                 .foregroundStyle(Tokens.textSecondary)
             HStack {
@@ -226,7 +227,7 @@ struct WordSheet: View {
                                     .font(.body.weight(.medium))
                                     .foregroundStyle(Tokens.textPrimary)
                             }
-                            Text(example.line.en)
+                            Text(StudyText.note(example.line.en, script: script))
                                 .font(.caption)
                                 .foregroundStyle(Tokens.textSecondary)
                                 .multilineTextAlignment(.leading)

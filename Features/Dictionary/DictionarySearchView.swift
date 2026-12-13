@@ -64,7 +64,7 @@ struct DictionarySearchView: View {
                                                 .font(.subheadline)
                                                 .foregroundStyle(ToneColors.color(forPinyin: lemma.pinyin))
                                         }
-                                        Text(lemma.gloss)
+                                        Text(StudyText.note(lemma.gloss, script: script))
                                             .font(.footnote)
                                             .foregroundStyle(Tokens.textSecondary)
                                             .lineLimit(2)
@@ -75,8 +75,6 @@ struct DictionarySearchView: View {
                                             .foregroundStyle(Tokens.success)
                                     }
                                 }
-                                .padding(.vertical, 2)
-                                .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
 
