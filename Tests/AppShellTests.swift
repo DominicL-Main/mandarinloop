@@ -139,6 +139,68 @@ final class AppShellTests: XCTestCase {
         XCTAssertEqual(row.back, "水 · shuǐ\nwater")
     }
 
+    func testSavedClipTextPinyinHasNoHanzi() {
+        let clip = savedClip()
+        let text = SavedClipDisplay.text(for: clip, script: .pinyin)
+        XCTAssertEqual(text.title, "Saying hello")
+        XCTAssertEqual(text.meta, "HSK 1 · greetings · 1 lines")
+        XCTAssertEqual(text.line, "wǒ yào shuǐ.")
+        XCTAssertEqual(text.english, "I want water.")
+        XCTAssertFalse(TextClassifier.containsHanzi(text.title))
+        XCTAssertFalse(TextClassifier.containsHanzi(text.meta))
+        XCTAssertFalse(TextClassifier.containsHanzi(text.line))
+        XCTAssertFalse(TextClassifier.containsHanzi(text.english))
+    }
+
+    func testSavedClipTextFullModeKeepsStoredText() {
+        let text = SavedClipDisplay.text(for: savedClip(), script: .hanzi)
+        XCTAssertEqual(text.title, "Saying hello")
+        XCTAssertEqual(text.meta, "HSK 1 · greetings · 1 lines")
+        XCTAssertEqual(text.line, "我要水。")
+        XCTAssertEqual(text.english, "I want water.")
+    }
+
+    func testSavedClipTextWithoutPinyinShowsNoFallback() {
+        let clip = Clip(
+            id: "clip-saved-bad",
+            title: "你好",
+            topic: "问候",
+            lines: [ClipLine(id: "line-saved-bad", idx: 0, startMs: 0, endMs: 1000, hanzi: "你好", en: "Hello")]
+        )
+        let text = SavedClipDisplay.text(for: clip, script: .pinyin)
+        XCTAssertEqual(text.title, "")
+        XCTAssertEqual(text.meta, "HSK 1 · 1 lines")
+        XCTAssertEqual(text.line, "")
+        XCTAssertEqual(text.english, "Hello")
+        XCTAssertFalse(TextClassifier.containsHanzi(text.meta))
+    }
+
+    private func savedClip() -> Clip {
+        Clip(
+            id: "clip-saved",
+            title: "Saying hello",
+            level: 1,
+            topic: "greetings",
+            lines: [
+                ClipLine(
+                    id: "line-saved",
+                    idx: 0,
+                    startMs: 0,
+                    endMs: 1500,
+                    hanzi: "我要水。",
+                    pinyin: "wǒ yào shuǐ.",
+                    en: "I want water.",
+                    tokens: [
+                        Token(surface: "我", pinyin: "wǒ", lemmaID: 2),
+                        Token(surface: "要", pinyin: "yào", lemmaID: 3),
+                        Token(surface: "水", pinyin: "shuǐ", lemmaID: 1),
+                        Token(surface: "。", lemmaID: nil),
+                    ]
+                ),
+            ]
+        )
+    }
+
     private func reviewLine() -> ClipLine {
         ClipLine(
             id: "line-review",
@@ -261,6 +323,52 @@ final class AppShellTests: XCTestCase {
         XCTAssertTrue(results.contains { $0.hanzi == "你好" })
         XCTAssertTrue(store.search("").isEmpty)
         XCTAssertGreaterThan(store.search("谢谢").count, 0)
+    }
+
+    @MainActor
+    func testJSONExportPinyinHasNoHanzi() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("MandarinLoopTests-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let content = ContentStore(bundle: .main, importDatabase: true, storageDirectory: directory)
+
+        let lemma = try XCTUnwrap(content.search("nihao").first { $0.hanzi == "你好" })
+        let clip = try XCTUnwrap(content.clips.first { clip in
+            clip.lines.contains { line in line.tokens.contains { $0.lemmaID == lemma.id } }
+        })
+        let line = try XCTUnwrap(clip.lines.first { line in
+            line.tokens.contains { $0.lemmaID == lemma.id }
+        })
+
+        let container = try AppEnvironment.makeContainer(inMemory: true)
+        let store = UserDataStore(container: container)
+        XCTAssertGreaterThan(store.addCards(for: lemma, line: line, clip: clip), 0)
+
+        let pinyinData = try XCTUnwrap(store.exportJSON(script: .pinyin, content: content))
+        let pinyinObject = try XCTUnwrap(JSONSerialization.jsonObject(with: pinyinData) as? [String: Any])
+        let pinyinCards = try XCTUnwrap(pinyinObject["cards"] as? [[String: Any]])
+        XCTAssertGreaterThan(pinyinCards.count, 0)
+        var hasPinyin = false
+        for card in pinyinCards {
+            let front = try XCTUnwrap(card["front"] as? String)
+            let back = try XCTUnwrap(card["back"] as? String)
+            XCTAssertFalse(TextClassifier.containsHanzi(front), front)
+            XCTAssertFalse(TextClassifier.containsHanzi(back), back)
+            if front.contains("nǐ") || back.contains("nǐ") { hasPinyin = true }
+        }
+        XCTAssertTrue(hasPinyin, "The pinyin export has no pinyin text.")
+
+        let fullData = try XCTUnwrap(store.exportJSON(content: content))
+        let fullObject = try XCTUnwrap(JSONSerialization.jsonObject(with: fullData) as? [String: Any])
+        let fullCards = try XCTUnwrap(fullObject["cards"] as? [[String: Any]])
+        let storedByID = Dictionary(uniqueKeysWithValues: store.deckCards().map { ($0.id.uuidString, $0) })
+        XCTAssertEqual(fullCards.count, storedByID.count)
+        for card in fullCards {
+            let id = try XCTUnwrap(card["id"] as? String)
+            let stored = try XCTUnwrap(storedByID[id])
+            XCTAssertEqual(card["front"] as? String, stored.front)
+            XCTAssertEqual(card["back"] as? String, stored.back)
+        }
     }
 
     @MainActor

@@ -319,7 +319,7 @@ private struct WatchClipPage: View {
                 HStack(spacing: 5) {
                     Text("HSK \(clip.level)")
                     Text("·")
-                    Text(clip.topic.capitalized)
+                    Text(StudyText.note(clip.topic.capitalized, script: script))
                 }
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Tokens.textSecondary)

@@ -1,11 +1,11 @@
 # Plan — listen-and-speak mode (no characters)
 
-**Status:** phase 2 in progress. Watch and Review now use the pinyin display
-helper: pinyin token chips, the word sheet, the Watch quick check, review faces,
-the source line, deck rows, the deck CSV and the dictionary sheet. The
-`studyScript` environment key is set once at the app root. Full mode keeps the
-stored text. Saved clip rows and Learn remain. CI is the gate; this machine has
-no Swift toolchain.
+**Status:** phase 2 code complete; CI is pending. Watch and Review use the pinyin display helper:
+pinyin token chips, the word sheet, the Watch quick check, review faces, the
+source line, deck rows, the deck CSV, the dictionary sheet, saved clip rows in
+Me and the JSON export. The `studyScript` environment key is set once at the
+app root. Full mode keeps the stored text. Learn remains. CI is the gate; this
+machine has no Swift toolchain.
 
 **Date:** 2026-12-13
 
@@ -519,11 +519,14 @@ are in. The learning screens are unchanged. CI is the gate.
 
 Phase 2 status on 2026-12-13: the `studyScript` environment key, pinyin token
 chips, the word sheet, the Watch quick check, `PinyinCloze`, review faces, the
-source line, deck rows, the deck CSV and the dictionary sheet are in. Saved clip
-rows, Learn, placement, Tone Lab, the pinyin chart and Speak are not.
+source line, deck rows, the deck CSV, the dictionary sheet, saved clip rows in
+Me and the JSON export are in. Learn, placement, Tone Lab, the pinyin chart and
+Speak are not.
 The pinyin and full-mode checks run in CI on the phase 2 pull request.
 Pinyin mode hides any gloss, title or English line that still holds a
-character, and a stale cloze card shows only the blank.
+character, and a stale cloze card shows only the blank. The JSON export writes
+the pinyin and English card text in pinyin mode and keeps the stored text in
+full mode.
 
 Do not ship a user-facing or TestFlight build before the phase 4 gate. Phases
 1–3 would expose the choice while Speak still shows hanzi.
