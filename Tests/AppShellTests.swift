@@ -1,5 +1,6 @@
 import XCTest
 import SwiftData
+import MandarinCore
 @testable import MandarinLoop
 
 final class AppShellTests: XCTestCase {
@@ -25,6 +26,7 @@ final class AppShellTests: XCTestCase {
         XCTAssertTrue(preferences.toneColors)
         XCTAssertTrue(preferences.showPinyin)
         XCTAssertFalse(preferences.hasCompletedOnboarding)
+        XCTAssertEqual(preferences.learningMode, .full)
     }
 
     @MainActor
@@ -43,6 +45,77 @@ final class AppShellTests: XCTestCase {
         let second = PreferencesStore(defaults: defaults)
         XCTAssertEqual(second.value.goal, .travel)
         XCTAssertEqual(second.value.dailyMinutes, 20)
+    }
+
+    @MainActor
+    func testOldPreferencesWithoutLearningModeKeepTheirValues() throws {
+        let suite = "MandarinLoopTests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer {
+            defaults.removePersistentDomain(forName: suite)
+        }
+
+        let old: [String: Any] = [
+            "goal": "travel",
+            "level": 3,
+            "charset": "traditional",
+            "showHanzi": false,
+            "showPinyin": false,
+            "showEnglish": false,
+            "toneColors": false,
+            "dailyMinutes": 20,
+            "playbackSpeed": 0.75,
+            "reminderEnabled": true,
+            "reminderHour": 8,
+            "newCardsPerDay": 5,
+            "newCardsDay": "2026-12-01",
+            "newCardsSeen": 4,
+            "hasCompletedOnboarding": true,
+            "onboardingStepRaw": "display",
+        ]
+        let data = try JSONSerialization.data(withJSONObject: old)
+        defaults.set(data, forKey: "mandarinloop.preferences.v1")
+
+        var expected = UserPreferences()
+        expected.goal = .travel
+        expected.level = 3
+        expected.charset = .traditional
+        expected.showHanzi = false
+        expected.showPinyin = false
+        expected.showEnglish = false
+        expected.toneColors = false
+        expected.dailyMinutes = 20
+        expected.playbackSpeed = 0.75
+        expected.reminderEnabled = true
+        expected.reminderHour = 8
+        expected.newCardsPerDay = 5
+        expected.newCardsDay = "2026-12-01"
+        expected.newCardsSeen = 4
+        expected.hasCompletedOnboarding = true
+        expected.onboardingStepRaw = "display"
+        expected.learningMode = .full
+
+        let store = PreferencesStore(defaults: defaults)
+        XCTAssertEqual(store.value, expected)
+
+        var unknownMode = old
+        unknownMode["learningMode"] = "futureMode"
+        let unknownData = try JSONSerialization.data(withJSONObject: unknownMode)
+        defaults.set(unknownData, forKey: "mandarinloop.preferences.v1")
+        XCTAssertEqual(PreferencesStore(defaults: defaults).value, expected)
+
+        var wrongTypeMode = old
+        wrongTypeMode["learningMode"] = 42
+        let wrongTypeData = try JSONSerialization.data(withJSONObject: wrongTypeMode)
+        defaults.set(wrongTypeData, forKey: "mandarinloop.preferences.v1")
+        XCTAssertEqual(PreferencesStore(defaults: defaults).value, expected)
+
+        var updated = expected
+        updated.learningMode = .listenAndSpeak
+        let listeningStore = PreferencesStore(defaults: defaults)
+        listeningStore.value = updated
+
+        XCTAssertEqual(PreferencesStore(defaults: defaults).value, updated)
     }
 
     @MainActor

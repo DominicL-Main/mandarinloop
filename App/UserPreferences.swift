@@ -100,6 +100,60 @@ struct UserPreferences: Codable, Equatable, Sendable {
     var newCardsSeen: Int? = nil
     var hasCompletedOnboarding: Bool = false
     var onboardingStepRaw: String = "welcome"
+    /// Character-free learning. The default keeps the current experience.
+    var learningMode: LearningMode = .full
+
+    private enum CodingKeys: String, CodingKey {
+        case goal
+        case level
+        case charset
+        case showHanzi
+        case showPinyin
+        case showEnglish
+        case toneColors
+        case dailyMinutes
+        case playbackSpeed
+        case reminderEnabled
+        case reminderHour
+        case newCardsPerDay
+        case newCardsDay
+        case newCardsSeen
+        case hasCompletedOnboarding
+        case onboardingStepRaw
+        case learningMode
+    }
+}
+
+// Old preference files have no `learningMode` key. Decode each field with a
+// default so an upgrade never resets the learner's settings or onboarding step.
+extension UserPreferences {
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        goal = try container.decodeIfPresent(LearningGoal.self, forKey: .goal) ?? goal
+        level = try container.decodeIfPresent(Int.self, forKey: .level) ?? level
+        charset = try container.decodeIfPresent(ChineseCharset.self, forKey: .charset) ?? charset
+        showHanzi = try container.decodeIfPresent(Bool.self, forKey: .showHanzi) ?? showHanzi
+        showPinyin = try container.decodeIfPresent(Bool.self, forKey: .showPinyin) ?? showPinyin
+        showEnglish = try container.decodeIfPresent(Bool.self, forKey: .showEnglish) ?? showEnglish
+        toneColors = try container.decodeIfPresent(Bool.self, forKey: .toneColors) ?? toneColors
+        dailyMinutes = try container.decodeIfPresent(Int.self, forKey: .dailyMinutes) ?? dailyMinutes
+        playbackSpeed = try container.decodeIfPresent(Double.self, forKey: .playbackSpeed) ?? playbackSpeed
+        reminderEnabled = try container.decodeIfPresent(Bool.self, forKey: .reminderEnabled) ?? reminderEnabled
+        reminderHour = try container.decodeIfPresent(Int.self, forKey: .reminderHour) ?? reminderHour
+        newCardsPerDay = try container.decodeIfPresent(Int.self, forKey: .newCardsPerDay) ?? newCardsPerDay
+        newCardsDay = try container.decodeIfPresent(String.self, forKey: .newCardsDay)
+        newCardsSeen = try container.decodeIfPresent(Int.self, forKey: .newCardsSeen)
+        hasCompletedOnboarding = try container.decodeIfPresent(Bool.self, forKey: .hasCompletedOnboarding) ?? hasCompletedOnboarding
+        onboardingStepRaw = try container.decodeIfPresent(String.self, forKey: .onboardingStepRaw) ?? onboardingStepRaw
+        // Decode the raw value so a mode written by a newer build, or a value
+        // of the wrong type, does not fail the whole decode and reset every
+        // preference.
+        if let rawMode = try? container.decodeIfPresent(String.self, forKey: .learningMode),
+           let mode = LearningMode(rawValue: rawMode) {
+            learningMode = mode
+        }
+    }
 }
 
 @MainActor

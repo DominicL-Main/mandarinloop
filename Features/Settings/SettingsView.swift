@@ -14,9 +14,18 @@ struct SettingsView: View {
         @Bindable var preferences = environment.preferences
         Form {
             Section("Learning") {
-                Picker("Characters", selection: $preferences.value.charset) {
-                    Text("Simplified (汉语)").tag(ChineseCharset.simplified)
-                    Text("Traditional (漢語)").tag(ChineseCharset.traditional)
+                Picker("Learning mode", selection: $preferences.value.learningMode) {
+                    Text("Listen and speak").tag(LearningMode.listenAndSpeak)
+                    Text("Read along too").tag(LearningMode.full)
+                }
+                Text("Listen and speak hides Chinese characters. Pinyin, tone marks and English stay. You can change this at any time.")
+                    .font(.caption2)
+                    .foregroundStyle(Tokens.textSecondary)
+                if preferences.value.learningMode == .full {
+                    Picker("Characters", selection: $preferences.value.charset) {
+                        Text("Simplified (汉语)").tag(ChineseCharset.simplified)
+                        Text("Traditional (漢語)").tag(ChineseCharset.traditional)
+                    }
                 }
                 Picker("Level", selection: $preferences.value.level) {
                     ForEach(1...4, id: \.self) { level in
@@ -31,10 +40,20 @@ struct SettingsView: View {
             }
 
             Section("Subtitles") {
-                Toggle("Show Chinese characters", isOn: $preferences.value.showHanzi)
-                Toggle("Show pinyin", isOn: $preferences.value.showPinyin)
-                Toggle("Show English", isOn: $preferences.value.showEnglish)
-                Toggle("Tone colours", isOn: $preferences.value.toneColors)
+                if preferences.value.learningMode == .listenAndSpeak {
+                    Toggle("Show pinyin", isOn: .constant(true))
+                        .disabled(true)
+                    Text("Pinyin stays on in this mode. Chinese characters are hidden.")
+                        .font(.caption2)
+                        .foregroundStyle(Tokens.textSecondary)
+                    Toggle("Show English", isOn: $preferences.value.showEnglish)
+                    Toggle("Tone colours", isOn: $preferences.value.toneColors)
+                } else {
+                    Toggle("Show Chinese characters", isOn: $preferences.value.showHanzi)
+                    Toggle("Show pinyin", isOn: $preferences.value.showPinyin)
+                    Toggle("Show English", isOn: $preferences.value.showEnglish)
+                    Toggle("Tone colours", isOn: $preferences.value.toneColors)
+                }
                 Text("Tone marks always stay visible. Colours are an extra hint, never the only signal.")
                     .font(.caption2)
                     .foregroundStyle(Tokens.textSecondary)
