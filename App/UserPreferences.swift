@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import MandarinCore
 
 /// The five top-level areas. Order matches the tab bar.
 enum AppTab: String, Hashable, CaseIterable, Identifiable {
@@ -95,6 +96,8 @@ struct UserPreferences: Codable, Equatable, Sendable {
     var reminderEnabled: Bool = false
     var reminderHour: Int = 19
     var newCardsPerDay: Int = 10
+    var newCardsDay: String? = nil
+    var newCardsSeen: Int? = nil
     var hasCompletedOnboarding: Bool = false
     var onboardingStepRaw: String = "welcome"
 }
@@ -120,6 +123,21 @@ final class PreferencesStore {
 
     func reset() {
         value = UserPreferences()
+    }
+
+    var newCardsSeenToday: Int {
+        let today = Streak.dayKey(for: Date())
+        return value.newCardsDay == today ? (value.newCardsSeen ?? 0) : 0
+    }
+
+    func recordNewCardSeen() {
+        let today = Streak.dayKey(for: Date())
+        if value.newCardsDay == today {
+            value.newCardsSeen = (value.newCardsSeen ?? 0) + 1
+        } else {
+            value.newCardsDay = today
+            value.newCardsSeen = 1
+        }
     }
 
     private func persist() {

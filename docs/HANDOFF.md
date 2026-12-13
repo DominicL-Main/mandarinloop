@@ -147,7 +147,9 @@ tools re-sign it with a personal Apple ID. Free IDs typically expire apps after
       If it does not, the app disables ASR-dependent checks; pitch scoring still works.
 - [ ] Provider docs: current Anthropic `anthropic-version`, OpenAI parameter names
       (`max_tokens` vs `max_completion_tokens`), Gemini endpoints and header, free-tier
-      terms, and recommended model IDs in `Resources/Seed/ai_defaults.json`.
+      terms. The app ships no model IDs; users pick from the provider's live list
+      after a key test. Put verified recommended IDs in `Resources/Seed/ai_defaults.json`
+      only after checking them against the provider.
 - [ ] swift-fsrs package name, tag and licence if you choose to swap `SimpleScheduler`.
 - [ ] Every dataset licence used by a real pack (CC-CEDICT, Tatoeba, Common Voice).
 

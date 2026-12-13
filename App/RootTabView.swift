@@ -5,7 +5,17 @@ struct RootTabView: View {
 
     private var dueBadge: Int {
         _ = environment.userData.revision
-        return environment.userData.dueCount()
+        let prefs = environment.preferences.value
+        var newBudget = max(0, prefs.newCardsPerDay - environment.preferences.newCardsSeenToday)
+        var count = 0
+        for card in environment.userData.dueCards() where !card.suspended {
+            if card.reps == 0 {
+                guard newBudget > 0 else { continue }
+                newBudget -= 1
+            }
+            count += 1
+        }
+        return count
     }
 
     var body: some View {

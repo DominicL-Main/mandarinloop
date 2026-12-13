@@ -81,6 +81,9 @@ struct AISettingsView: View {
 
             Section("Model") {
                 if models.isEmpty {
+                    Text("No model is preselected. Save a key, tap Test, then choose one of the returned models.")
+                        .font(.caption)
+                        .foregroundStyle(Tokens.textSecondary)
                     TextField("Model ID", text: $ai.modelID)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -204,7 +207,7 @@ struct AISettingsView: View {
             if !found.isEmpty {
                 testMessage = "Key works. \(found.count) models available. Choose one below."
             } else {
-                testMessage = "The provider answered, but returned no models. Keep your current model ID."
+                testMessage = "The provider answered, but returned no models. Enter a model ID manually."
             }
         } catch {
             testMessage = environment.aiErrorText(error)

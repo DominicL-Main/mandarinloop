@@ -79,8 +79,9 @@ Settings → AI lets the user choose Anthropic, an OpenAI-compatible endpoint, o
 Gemini, paste their own key, test it by listing models, and grant a versioned
 data-sharing consent. The key lives in the device-only Keychain; requests go directly
 from the phone to the provider. The developer never receives messages or keys. Scripted
-role-plays remain the zero-setup path and work offline. Current model IDs live in
-`Resources/Seed/ai_defaults.json`, not in view code.
+role-plays remain the zero-setup path and work offline. The app ships no guessed
+model IDs: save a key, test it, and choose a model from the provider's live list.
+Provider help URLs live in `Resources/Seed/ai_defaults.json`.
 
 ## Layout
 

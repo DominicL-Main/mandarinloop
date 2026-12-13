@@ -66,6 +66,12 @@ struct ReviewView: View {
                         .font(.footnote)
                         .foregroundStyle(Tokens.textSecondary)
                 }
+                if environment.userData.newCardCount() > 0 && environment.preferences.newCardsSeenToday >= environment.preferences.value.newCardsPerDay {
+                    Text("You reached today's \(environment.preferences.value.newCardsPerDay)-card new-word limit. Change it in Settings if you want more.")
+                        .font(.footnote)
+                        .foregroundStyle(Tokens.textSecondary)
+                        .multilineTextAlignment(.center)
+                }
             }
             .padding(Tokens.space5)
         }
@@ -260,7 +266,8 @@ struct ReviewView: View {
     private func loadQueue() {
         environment.refreshKnownWords()
         let due = environment.userData.dueCards()
-        var newBudget = max(0, environment.preferences.value.newCardsPerDay)
+        let newBudgetLimit = environment.preferences.value.newCardsPerDay
+        var newBudget = max(0, newBudgetLimit - environment.preferences.newCardsSeenToday)
         queue = due.filter { card in
             guard card.reps == 0 else { return true }
             guard newBudget > 0 else { return false }
@@ -272,7 +279,11 @@ struct ReviewView: View {
 
     private func rate(_ rating: Rating) {
         guard let card = current else { return }
+        let wasNew = card.reps == 0
         environment.rate(card: card, rating: rating)
+        if wasNew {
+            environment.preferences.recordNewCardSeen()
+        }
         queue.removeFirst()
         reviewed += 1
         if rating != .again { remembered += 1 }

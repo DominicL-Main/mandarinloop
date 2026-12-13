@@ -2,23 +2,23 @@
   "consentTextVersion": 1,
   "providers": {
     "anthropic": {
-      "recommendedFast": "claude-haiku-5-5",
-      "recommendedStrong": "claude-sonnet-5-5",
+      "recommendedFast": "",
+      "recommendedStrong": "",
       "helpURL": "https://platform.claude.com/docs/en/api/getting-started",
       "consoleURL": "https://console.anthropic.com/settings/keys",
       "notes": "The API usage is billed by Anthropic. Resolve the model list at setup time."
     },
     "openAICompatible": {
-      "recommendedFast": "gpt-6.1-terra",
-      "recommendedStrong": "gpt-6.2-sol",
+      "recommendedFast": "",
+      "recommendedStrong": "",
       "helpURL": "https://platform.openai.com/docs/api-reference",
       "consoleURL": "https://platform.openai.com/api-keys",
       "notes": "Works with OpenAI and compatible providers. Enter the provider's base URL.",
       "defaultBaseURL": "https://api.openai.com"
     },
     "gemini": {
-      "recommendedFast": "gemini-3.8-flash",
-      "recommendedStrong": "gemini-3.1-pro-preview",
+      "recommendedFast": "",
+      "recommendedStrong": "",
       "helpURL": "https://ai.google.dev/gemini-api/docs",
       "consoleURL": "https://aistudio.google.com/apikey",
       "notes": "Google may offer a free tier with rate limits. Check the current data-use terms."

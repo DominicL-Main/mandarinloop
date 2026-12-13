@@ -310,6 +310,16 @@ private struct WatchClipPage: View {
                     .foregroundStyle(Tokens.textPrimary)
             }
             Spacer()
+            if offersQuickCheck {
+                Button {
+                    openQuickCheck()
+                } label: {
+                    Image(systemName: "questionmark.circle")
+                        .font(.title3)
+                        .foregroundStyle(Tokens.accent)
+                }
+                .accessibilityLabel("Quick check")
+            }
             if isDownloading {
                 ProgressView()
             }

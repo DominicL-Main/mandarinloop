@@ -11,6 +11,7 @@ struct AIChatView: View {
         var isUser: Bool
         var text: String
         var parsed: ParsedReply?
+        var warning: String? = nil
     }
 
     @State private var bubbles: [Bubble] = []
@@ -147,6 +148,11 @@ struct AIChatView: View {
                         Text(parsed.translationEN)
                             .font(.footnote)
                             .foregroundStyle(Tokens.textSecondary)
+                    }
+                    if let warning = bubble.warning {
+                        Text(warning)
+                            .font(.caption2)
+                            .foregroundStyle(Tokens.warning)
                     }
                     ForEach(Array(parsed.corrections.enumerated()), id: \.offset) { _, correction in
                         VStack(alignment: .leading, spacing: 1) {
@@ -304,9 +310,12 @@ struct AIChatView: View {
                 // If the tutor drifted above the learner's vocabulary, ask once
                 // for a simpler reply. Keep the first reply if that retry fails.
                 if let first = parsed, unknownFraction(for: first.replyHanzi) > ReplyValidator.maximumUnknownFraction {
+                    let retryMessages = PromptBuilder.contextMessages(
+                        context + [ChatMessage(role: .assistant, text: first.replyHanzi)]
+                    )
                     let stricter = ChatRequest(
                         system: prompt + "\nThe last reply used words above the learner's level. Reply again in 1 short sentence using only the allowed vocabulary. Output JSON only.",
-                        messages: PromptBuilder.contextMessages(context),
+                        messages: retryMessages,
                         maxTokens: 400,
                         temperature: 0.4,
                         wantsJSON: true
@@ -341,7 +350,15 @@ struct AIChatView: View {
                         // The first reply is still usable; do not replace it with an error.
                     }
                 }
-                bubbles.append(Bubble(isUser: false, text: raw, parsed: parsed))
+                let tooHard = parsed.map { unknownFraction(for: $0.replyHanzi) > ReplyValidator.maximumUnknownFraction } ?? false
+                bubbles.append(
+                    Bubble(
+                        isUser: false,
+                        text: raw,
+                        parsed: parsed,
+                        warning: tooHard ? "Some words are above your level. Tap a word to look it up." : nil
+                    )
+                )
                 let replyText = parsed?.replyHanzi ?? raw
                 context.append(ChatMessage(role: .assistant, text: replyText))
                 context = PromptBuilder.contextMessages(context)

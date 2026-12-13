@@ -76,7 +76,8 @@ device.
   consent, daily token cap, delete key.
 - AI chat uses `PromptBuilder`, local pinyin generation, a 20-turn cap and
   recoverable error messages. `ReplyValidator` checks the unknown-word fraction;
-  an over-hard reply is retried once with a stricter prompt. Scripted role-plays
+  an over-hard reply is retried once with the first reply in context. A reply that
+  still exceeds the limit gets an above-your-level warning. Scripted role-plays
   remain the default offline path.
 
 ## M5 — Speak without AI
@@ -111,7 +112,8 @@ compilation so far.
 **Status:** implemented.
 
 - `SimpleScheduler` (SM-2 style) behind the `Scheduler` protocol; four ratings
-  with next-interval previews, undo, session summary.
+  with next-interval previews, undo, session summary. The daily new-card budget
+  persists per calendar day and the due badge respects it.
 - Card source lines, TTS for listening cards, due badge, browse/suspend/delete,
   Anki-compatible CSV via `ShareLink`.
 - Stats: retention, deck size, streak, 14-day Swift Charts forecast.
@@ -126,8 +128,8 @@ compilation so far.
 - Tap-token `WordSheet`, tone colours plus diacritics, add-to-deck, I-know-this,
   save clip, known %, source attribution, speed and replay.
 - `FeedRanker` filtering by level/topic/saved; dictionary search from Watch.
-- Every fourth clip offers a skippable cloze quick check built from its first
-  line; it never blocks the feed.
+- Every fourth clip shows a quick-check button; it opens a skippable cloze built
+  from the clip's first line and never blocks the feed.
 - Resumable six-step onboarding (welcome, goal, level/placement, display, daily
   time, first lesson); notification permission is requested only after the
   first lesson. Microphone is requested only when a speaking action is tapped.
