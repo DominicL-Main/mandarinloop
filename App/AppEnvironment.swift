@@ -60,6 +60,7 @@ final class AppEnvironment {
             UserProfile.self,
             LemmaState.self,
             ReviewCard.self,
+            PhraseMasteryRecord.self,
             ReviewLogEntry.self,
             SavedClip.self,
             ClipHistory.self,
@@ -256,6 +257,46 @@ final class AppEnvironment {
             return providerError.userMessage
         }
         return Redactor.redact(error.localizedDescription)
+    }
+
+    /// Optional second opinion for a close spoken answer. Only the recognized
+    /// text and the target phrase are sent. Returns nil on any failure so the
+    /// offline result stays in charge.
+    func gradePhraseSpeech(phrase: StudyPhrase, transcript: String) async -> PhraseAIGrade? {
+        guard aiConfigured else { return nil }
+        let decision = aiSettings.canSend()
+        guard decision.allowed else { return nil }
+        guard let key = aiSettings.apiKey, !key.isEmpty else { return nil }
+        let model = aiSettings.modelID
+        guard !model.isEmpty else { return nil }
+        if let remaining = aiSettings.remainingDailyTokens(), remaining <= 0 { return nil }
+
+        let chat = PhraseAIGrader.request(phrase: phrase, transcript: transcript)
+        var raw = ""
+        do {
+            let stream = providerClient.stream(
+                chat: chat,
+                provider: aiSettings.provider,
+                model: model,
+                baseURL: aiSettings.effectiveBaseURL,
+                apiKey: key,
+                consent: aiSettings.consentRecord,
+                consentTextVersion: aiSettings.consentTextVersion
+            )
+            for try await event in stream {
+                switch event {
+                case .text(let chunk):
+                    raw += chunk
+                case .usage(let usage):
+                    aiSettings.recordUsage(usage)
+                case .done:
+                    break
+                }
+            }
+        } catch {
+            return nil
+        }
+        return PhraseAIGrader.parse(raw)
     }
 
     // MARK: - Settings

@@ -123,7 +123,7 @@ struct UnitCheckpointView: View {
                 .font(.body)
                 .foregroundStyle(Tokens.textSecondary)
             if !missed.isEmpty {
-                Text("Missed words were added to your review deck.")
+                Text("Missed words were added to your word deck.")
                     .font(.footnote)
                     .foregroundStyle(Tokens.textSecondary)
                     .multilineTextAlignment(.center)

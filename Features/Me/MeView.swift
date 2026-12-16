@@ -6,6 +6,14 @@ struct MeView: View {
 
     private var preferences: UserPreferences { environment.preferences.value }
     private var knownCount: Int { environment.knownWords.knownIDs.count }
+    private var phraseSummary: PhraseProgressSummary {
+        _ = environment.userData.revision
+        return environment.userData.phraseProgressSummary()
+    }
+    private var overallAccuracyPercent: Int {
+        _ = environment.userData.revision
+        return Int((environment.userData.overallRetention() * 100).rounded())
+    }
     private var estimatedHSK: Int {
         HSKEstimator.estimatedLevel(knownIDs: environment.knownWords.knownIDs, lemmas: environment.content.lemmas)
     }
@@ -103,7 +111,7 @@ struct MeView: View {
                 summaryItem("\(summary.wordsSaved)", "words")
                 summaryItem("\(summary.spokenLines)", "spoken")
             }
-            Text("Retention \(Int((environment.userData.retention() * 100).rounded()))% · \(environment.userData.totalDeckCount) cards in the deck")
+            Text("Accuracy \(overallAccuracyPercent)% · \(phraseSummary.mastered) of \(phraseSummary.introduced) phrases mastered · \(environment.userData.totalDeckCount) word cards")
                 .font(.caption)
                 .foregroundStyle(Tokens.textSecondary)
         }

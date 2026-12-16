@@ -102,6 +102,10 @@ struct UserPreferences: Codable, Equatable, Sendable {
     var onboardingStepRaw: String = "welcome"
     /// Character-free learning. The default keeps the current experience.
     var learningMode: LearningMode = .full
+    /// Phrase sources selected in the Review tab.
+    var phraseSources: [PhraseSourceKind] = [.watchAll, .lessons, .rolePlays]
+    /// Direction focus for phrase study sessions.
+    var phrasePracticeMode: PhrasePracticeMode = .mixed
 
     private enum CodingKeys: String, CodingKey {
         case goal
@@ -121,6 +125,8 @@ struct UserPreferences: Codable, Equatable, Sendable {
         case hasCompletedOnboarding
         case onboardingStepRaw
         case learningMode
+        case phraseSources
+        case phrasePracticeMode
     }
 }
 
@@ -152,6 +158,16 @@ extension UserPreferences {
         if let rawMode = try? container.decodeIfPresent(String.self, forKey: .learningMode),
            let mode = LearningMode(rawValue: rawMode) {
             learningMode = mode
+        }
+        if let rawSources = try? container.decodeIfPresent([String].self, forKey: .phraseSources) {
+            let parsed = rawSources.compactMap(PhraseSourceKind.init(rawValue:))
+            if !parsed.isEmpty {
+                phraseSources = PhraseSourceKind.allCases.filter { parsed.contains($0) }
+            }
+        }
+        if let rawPractice = try? container.decodeIfPresent(String.self, forKey: .phrasePracticeMode),
+           let practiceMode = PhrasePracticeMode(rawValue: rawPractice) {
+            phrasePracticeMode = practiceMode
         }
     }
 }
