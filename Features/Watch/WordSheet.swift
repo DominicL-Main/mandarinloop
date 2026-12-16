@@ -38,8 +38,8 @@ struct WordSheet: View {
                     actions
                     if let addedCount = addedCount {
                         ErrorBanner(message: addedCount > 0
-                            ? "Added \(addedCount) review cards. They are due now."
-                            : "These cards are already in your deck.")
+                            ? "Added \(addedCount) word cards to your deck. Find them under Review → Word deck."
+                            : "These words are already in your word deck.")
                     }
                     examplesSection
                 }

@@ -27,6 +27,8 @@ final class AppShellTests: XCTestCase {
         XCTAssertTrue(preferences.showPinyin)
         XCTAssertFalse(preferences.hasCompletedOnboarding)
         XCTAssertEqual(preferences.learningMode, .full)
+        XCTAssertEqual(preferences.phraseSources, [.watchAll, .lessons, .rolePlays])
+        XCTAssertEqual(preferences.phrasePracticeMode, .mixed)
     }
 
     @MainActor
@@ -39,12 +41,16 @@ final class AppShellTests: XCTestCase {
         var preferences = UserPreferences()
         preferences.goal = .travel
         preferences.dailyMinutes = 20
+        preferences.phraseSources = [.watchSaved, .lessons]
+        preferences.phrasePracticeMode = .speak
         let store = PreferencesStore(defaults: defaults)
         store.value = preferences
 
         let second = PreferencesStore(defaults: defaults)
         XCTAssertEqual(second.value.goal, .travel)
         XCTAssertEqual(second.value.dailyMinutes, 20)
+        XCTAssertEqual(second.value.phraseSources, [.watchSaved, .lessons])
+        XCTAssertEqual(second.value.phrasePracticeMode, .speak)
     }
 
     @MainActor
@@ -142,6 +148,38 @@ final class AppShellTests: XCTestCase {
         XCTAssertTrue(store.knownLemmaIDs().isEmpty)
         XCTAssertTrue(store.dueCards().isEmpty)
         XCTAssertEqual(store.currentStreak(), 0)
+        XCTAssertEqual(store.phraseProgressSummary().introduced, 0)
         XCTAssertFalse(store.profile().onboardingDone)
+    }
+
+    @MainActor
+    func testPhraseProgressUpdatesOneRecordPerPhrase() throws {
+        let container = try AppEnvironment.makeContainer(inMemory: true)
+        let store = UserDataStore(container: container)
+        let phrase = StudyPhrase(
+            id: "p_我要面条",
+            hanzi: "我要面条。",
+            pinyin: "wǒ yào miàntiáo",
+            english: "I want noodles.",
+            sourceTitle: "Watch · Ordering noodles"
+        )
+        var state = PhraseMasteryState(phraseID: phrase.id)
+        state.apply(kind: .listenChoice, correct: true, now: Date())
+        store.recordPhraseAnswer(phrase: phrase, state: state, spoken: false)
+
+        XCTAssertEqual(store.phraseRecords().count, 1)
+        XCTAssertEqual(store.phraseStates()[phrase.id]?.meaningMastery, 1)
+        XCTAssertEqual(store.phraseProgressSummary().introduced, 1)
+        XCTAssertEqual(store.phraseProgressSummary().listeningReady, 0)
+
+        state.apply(kind: .produceSpeak, correct: true, now: Date())
+        store.recordPhraseAnswer(phrase: phrase, state: state, spoken: true)
+
+        XCTAssertEqual(store.phraseRecords().count, 1)
+        XCTAssertEqual(store.phraseStates()[phrase.id]?.productionMastery, 1)
+        XCTAssertEqual(store.phraseProgressSummary().introduced, 1)
+        XCTAssertGreaterThanOrEqual(store.todaySpokenLines(), 1)
+        XCTAssertEqual(store.overallRetention(), 1.0, accuracy: 0.001)
+        XCTAssertGreaterThanOrEqual(store.phraseForecast().reduce(0) { $0 + $1.count }, 1)
     }
 }

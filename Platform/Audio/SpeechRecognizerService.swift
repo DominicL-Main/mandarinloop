@@ -51,11 +51,18 @@ final class SpeechRecognizerService {
         }
     }
 
-    /// Returns recognized Chinese text, or nil if recognition is unavailable or
-    /// fails. Callers must treat nil as "no transcript", never as "wrong".
-    func transcribe(url: URL) async -> String? {
+    /// Returns recognized text, or nil if recognition is unavailable or fails.
+    /// Callers must treat nil as "no transcript", never as "wrong".
+    /// `contextualPhrases` hints the expected phrases so similar-sounding
+    /// conclusions are more likely to be recognized correctly.
+    func transcribe(
+        url: URL,
+        localeIdentifier: String = "zh-CN",
+        contextualPhrases: [String] = []
+    ) async -> String? {
         guard await requestAuthorization() else { return nil }
-        guard let recognizer = SFSpeechRecognizer(locale: locale),
+        let targetLocale = Locale(identifier: localeIdentifier)
+        guard let recognizer = SFSpeechRecognizer(locale: targetLocale),
               recognizer.isAvailable,
               recognizer.supportsOnDeviceRecognition else {
             return nil
@@ -64,6 +71,12 @@ final class SpeechRecognizerService {
         request.requiresOnDeviceRecognition = true
         request.shouldReportPartialResults = false
         request.addsPunctuation = true
+        let hints = contextualPhrases
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        if !hints.isEmpty {
+            request.contextualStrings = Array(hints.prefix(20))
+        }
 
         let gate = ResumeGate()
         return await withCheckedContinuation { continuation in

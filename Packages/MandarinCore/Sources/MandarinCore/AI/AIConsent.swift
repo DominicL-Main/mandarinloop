@@ -52,7 +52,7 @@ public enum AIConsentPolicy {
         """
         Send your messages to \(provider.displayName)?
 
-        To power AI conversation, Mandarin Loop will send the messages you type or speak (as text), the chosen scenario, and your learner level to \(provider.displayName), using your own API key. Your voice recordings never leave your device. \(provider.displayName)'s terms and privacy policy apply to this data, and it may be processed on their servers. Mandarin Loop's developer does not receive this data.
+        To power AI conversation and optional second checks of close spoken review answers, Mandarin Loop will send the messages you type or speak (as text), the target phrase being practised, the chosen scenario, and your learner level to \(provider.displayName), using your own API key. Your voice recordings never leave your device. \(provider.displayName)'s terms and privacy policy apply to this data, and it may be processed on their servers. Mandarin Loop's developer does not receive this data.
 
         You can turn this off or delete your key anytime in Settings → AI.
         """
