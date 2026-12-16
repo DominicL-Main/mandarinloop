@@ -188,6 +188,80 @@ final class ReviewCard {
 }
 
 @Model
+final class PhraseMasteryRecord {
+    @Attribute(.unique) var phraseID: String
+    var hanzi: String
+    var pinyin: String
+    var english: String
+    var sourceTitle: String
+    var clipID: String?
+    var lineID: String?
+    var meaningMastery: Int
+    var productionMastery: Int
+    var correctCount: Int
+    var wrongCount: Int
+    var maintenanceReviews: Int
+    var introducedAt: Date
+    var lastReviewedAt: Date?
+    var nextDueAt: Date?
+    var lastQuestionKindRaw: String?
+
+    init(phrase: StudyPhrase, state: PhraseMasteryState) {
+        self.phraseID = phrase.id
+        self.hanzi = phrase.hanzi
+        self.pinyin = phrase.pinyin
+        self.english = phrase.english
+        self.sourceTitle = phrase.sourceTitle
+        self.clipID = phrase.clipID
+        self.lineID = phrase.lineID
+        self.meaningMastery = state.meaningMastery
+        self.productionMastery = state.productionMastery
+        self.correctCount = state.correctCount
+        self.wrongCount = state.wrongCount
+        self.maintenanceReviews = state.maintenanceReviews
+        self.introducedAt = state.introducedAt
+        self.lastReviewedAt = state.lastReviewedAt
+        self.nextDueAt = state.nextDueAt
+        self.lastQuestionKindRaw = state.lastQuestionKind?.rawValue
+    }
+
+    var state: PhraseMasteryState {
+        PhraseMasteryState(
+            phraseID: phraseID,
+            meaningMastery: meaningMastery,
+            productionMastery: productionMastery,
+            correctCount: correctCount,
+            wrongCount: wrongCount,
+            maintenanceReviews: maintenanceReviews,
+            introducedAt: introducedAt,
+            lastReviewedAt: lastReviewedAt,
+            nextDueAt: nextDueAt,
+            lastQuestionKind: lastQuestionKindRaw.flatMap { PhraseQuestionKind(rawValue: $0) }
+        )
+    }
+
+    func apply(_ state: PhraseMasteryState, phrase: StudyPhrase? = nil) {
+        if let phrase = phrase {
+            hanzi = phrase.hanzi
+            pinyin = phrase.pinyin
+            english = phrase.english
+            sourceTitle = phrase.sourceTitle
+            clipID = phrase.clipID
+            lineID = phrase.lineID
+        }
+        meaningMastery = state.meaningMastery
+        productionMastery = state.productionMastery
+        correctCount = state.correctCount
+        wrongCount = state.wrongCount
+        maintenanceReviews = state.maintenanceReviews
+        introducedAt = state.introducedAt
+        lastReviewedAt = state.lastReviewedAt
+        nextDueAt = state.nextDueAt
+        lastQuestionKindRaw = state.lastQuestionKind?.rawValue
+    }
+}
+
+@Model
 final class ReviewLogEntry {
     @Attribute(.unique) var id: UUID
     var cardID: UUID

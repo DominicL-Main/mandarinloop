@@ -6,25 +6,48 @@ struct StatsView: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.dismiss) private var dismiss
 
-    private var forecast: [ForecastPoint] { environment.userData.forecast() }
+    private var forecast: [ForecastPoint] {
+        _ = environment.userData.revision
+        return environment.userData.phraseForecast()
+    }
     private var summary: WeekSummary { environment.userData.weeklySummary() }
+    private var showsHanzi: Bool { environment.preferences.value.learningMode == .full }
+    private var overallRetention: Double {
+        _ = environment.userData.revision
+        return environment.userData.overallRetention()
+    }
+    private var phraseSummary: PhraseProgressSummary {
+        _ = environment.userData.revision
+        return environment.userData.phraseProgressSummary()
+    }
+    private var phraseRecords: [PhraseMasteryRecord] {
+        _ = environment.userData.revision
+        return environment.userData.phraseRecords().sorted { lhs, rhs in
+            let left = lhs.lastReviewedAt ?? .distantPast
+            let right = rhs.lastReviewedAt ?? .distantPast
+            if left != right { return left > right }
+            return lhs.phraseID < rhs.phraseID
+        }
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Tokens.space4) {
                     HStack(spacing: Tokens.space3) {
-                        metric("Retention", "\(Int((environment.userData.retention() * 100).rounded()))%", "checkmark.circle")
-                        metric("Cards", "\(environment.userData.totalDeckCount)", "rectangle.on.rectangle.angled")
+                        metric("Retention", "\(Int((overallRetention * 100).rounded()))%", "checkmark.circle")
+                        metric("Phrases", "\(phraseSummary.mastered)/\(phraseSummary.introduced)", "ear")
                         metric("Streak", "\(environment.userData.currentStreak())", "flame.fill")
                     }
+
+                    phraseMasterySection
 
                     SectionCard("Next 14 days") {
                         if forecast.contains(where: { $0.count > 0 }) {
                             Chart(forecast) { point in
                                 BarMark(
                                     x: .value("Day", point.day, unit: .day),
-                                    y: .value("Cards", point.count)
+                                    y: .value("Phrases", point.count)
                                 )
                                 .foregroundStyle(Tokens.accent)
                                 .cornerRadius(3)
@@ -33,9 +56,9 @@ struct StatsView: View {
                                 AxisMarks(position: .leading)
                             }
                             .frame(height: 170)
-                            .accessibilityLabel("Due cards for the next 14 days")
+                            .accessibilityLabel("Phrases due for review in the next 14 days")
                         } else {
-                            Text("Nothing scheduled yet. Save a word to start.")
+                            Text("Nothing scheduled yet. Study phrases in Review to fill this chart.")
                                 .font(.footnote)
                                 .foregroundStyle(Tokens.textSecondary)
                         }
@@ -43,7 +66,7 @@ struct StatsView: View {
 
                     SectionCard("This week") {
                         statRow("Minutes", "\(summary.minutes)")
-                        statRow("Cards reviewed", "\(summary.cardsReviewed)")
+                        statRow("Reviews and questions", "\(summary.cardsReviewed)")
                         statRow("Words saved", "\(summary.wordsSaved)")
                         statRow("Lines spoken", "\(summary.spokenLines)")
                     }
@@ -51,7 +74,7 @@ struct StatsView: View {
                     NavigationLink {
                         DeckBrowserView()
                     } label: {
-                        Label("Browse the whole deck", systemImage: "list.bullet.rectangle")
+                        Label("Browse word deck", systemImage: "list.bullet.rectangle")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .buttonStyle(.bordered)
@@ -65,6 +88,59 @@ struct StatsView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private var phraseMasterySection: some View {
+        let summary = phraseSummary
+        let records = phraseRecords
+        return SectionCard("Phrase mastery") {
+            statRow("Mastered", "\(summary.mastered) of \(summary.introduced)")
+            statRow("In progress", "\(summary.inProgress)")
+            statRow("Listening ready", "\(summary.listeningReady)")
+            statRow("Speaking ready", "\(summary.speakingReady)")
+            statRow("Due for keep-up", "\(summary.due)")
+            if records.isEmpty {
+                Text("Start a phrase session in Review. A phrase is mastered after 3 correct listening answers and 3 correct speaking answers.")
+                    .font(.footnote)
+                    .foregroundStyle(Tokens.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Divider()
+                Text("Recent phrases")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Tokens.textSecondary)
+                ForEach(records.prefix(8), id: \.phraseID) { record in
+                    let state = record.state
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(alignment: .top, spacing: Tokens.space2) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(record.english)
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(Tokens.textPrimary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Text((showsHanzi ? [record.hanzi, record.pinyin] : [record.pinyin]).filter { !$0.isEmpty }.joined(separator: " · "))
+                                    .font(.caption2)
+                                    .foregroundStyle(Tokens.textSecondary)
+                            }
+                            Spacer(minLength: Tokens.space2)
+                            Text(state.isMastered ? "Mastered" : state.levelTitle)
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(state.isMastered ? Tokens.success : Tokens.accent)
+                        }
+                        HStack(spacing: Tokens.space2) {
+                            ProgressView(value: Double(state.meaningMastery) / Double(PhraseMasteryState.masteryTarget))
+                                .tint(Tokens.accent)
+                            ProgressView(value: Double(state.productionMastery) / Double(PhraseMasteryState.masteryTarget))
+                                .tint(Tokens.success)
+                        }
+                        Text("Listen \(state.meaningMastery)/\(PhraseMasteryState.masteryTarget) · Speak \(state.productionMastery)/\(PhraseMasteryState.masteryTarget)")
+                            .font(.caption2)
+                            .foregroundStyle(Tokens.textSecondary)
+                    }
+                    .padding(.vertical, 2)
                 }
             }
         }
@@ -117,7 +193,7 @@ struct DeckBrowserView: View {
             Group {
                 if cards.isEmpty {
                     EmptyStateView(
-                        title: "Your deck is empty",
+                        title: "Your word deck is empty",
                         message: "Open a clip, tap a word and choose Add to deck.",
                         systemImage: "rectangle.on.rectangle.angled"
                     )
@@ -133,7 +209,7 @@ struct DeckBrowserView: View {
                                     Spacer()
                                     if card.suspended {
                                         Text("Suspended")
-                                            .font(.caption2)
+                                            .font(.caption2.weight(.semibold))
                                             .foregroundStyle(Tokens.warning)
                                     }
                                     Text(card.due, format: .dateTime.month().day())
@@ -171,7 +247,7 @@ struct DeckBrowserView: View {
                     .searchable(text: $search, prompt: "Search your deck")
                 }
             }
-            .navigationTitle("Deck")
+            .navigationTitle("Word deck")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

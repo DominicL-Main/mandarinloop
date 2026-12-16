@@ -206,6 +206,7 @@ final class AIConsentAndValidatorTests: XCTestCase {
         XCTAssertTrue(text.contains("Google Gemini"))
         XCTAssertTrue(text.contains("own API key"))
         XCTAssertTrue(text.contains("never leave your device"))
+        XCTAssertTrue(text.contains("review"))
     }
 
     func testParseFencedReply() throws {
