@@ -1,27 +1,65 @@
 import SwiftUI
-import Charts
 import MandarinCore
 
+/// The Review tab: a Quizlet-style phrase workout. The learner picks sources
+/// and a direction, then hears Mandarin for meaning and speaks Mandarin from
+/// English. Missed phrases return, new phrases arrive slowly, and mastered
+/// phrases come back for keep-up.
 struct ReviewView: View {
     @Environment(AppEnvironment.self) private var environment
 
-    @State private var queue: [ReviewCard] = []
-    @State private var showAnswer = false
-    @State private var reviewed = 0
-    @State private var remembered = 0
+    private enum Phase {
+        case setup
+        case studying
+        case summary
+    }
+
+    @State private var phase: Phase = .setup
+    @State private var session: PhraseQuizSession?
     @State private var showStats = false
     @State private var showDeck = false
+    @State private var startedSeed: UInt64 = 1
 
-    private var current: ReviewCard? { queue.first }
+    private var preferences: UserPreferences { environment.preferences.value }
+
+    private var progressSummary: PhraseProgressSummary {
+        _ = environment.userData.revision
+        return environment.userData.phraseProgressSummary()
+    }
+
+    private var sourceCounts: [PhraseSourceKind: Int] {
+        _ = environment.userData.revision
+        return PhraseCatalog.counts(environment: environment)
+    }
+
+    private var showsHanzi: Bool {
+        preferences.learningMode == .full
+    }
 
     var body: some View {
         Group {
-            if let card = current {
-                cardScreen(card)
-            } else if reviewed > 0 {
-                summary
-            } else {
-                emptyState
+            switch phase {
+            case .setup:
+                setupScreen
+            case .studying:
+                if let activeSession = Binding($session) {
+                    PhraseStudySessionView(
+                        session: activeSession,
+                        onRecord: { phrase, outcome, spoken in
+                            environment.userData.recordPhraseAnswer(
+                                phrase: phrase,
+                                state: outcome.state,
+                                spoken: spoken
+                            )
+                        },
+                        onFinish: { finishSession() },
+                        onEndEarly: { endEarly() }
+                    )
+                } else {
+                    setupScreen
+                }
+            case .summary:
+                summaryScreen
             }
         }
         .screenBackground()
@@ -30,8 +68,8 @@ struct ReviewView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button("Session stats") { showStats = true }
-                    Button("Browse deck") { showDeck = true }
+                    Button("Progress") { showStats = true }
+                    Button("Word deck") { showDeck = true }
                 } label: {
                     Image(systemName: "chart.bar")
                 }
@@ -44,322 +82,492 @@ struct ReviewView: View {
         .sheet(isPresented: $showDeck) {
             DeckBrowserView()
         }
-        .onAppear {
-            if queue.isEmpty && reviewed == 0 {
-                loadQueue()
-            }
+        .onDisappear {
+            environment.tts.stop()
         }
     }
 
-    private var emptyState: some View {
-        ScrollView {
-            VStack(spacing: Tokens.space4) {
-                EmptyStateView(
-                    title: "No cards due",
-                    message: "Save a word while watching a clip, and it appears here at the right time. Text cards and saved clips work offline.",
-                    systemImage: "checkmark.circle",
-                    actionTitle: "Find a clip",
-                    action: { environment.selectedTab = .watch }
-                )
-                if environment.userData.totalDeckCount > 0 {
-                    Text("\(environment.userData.totalDeckCount) cards in your deck · \(environment.userData.forecast().first?.count ?? 0) due today")
-                        .font(.footnote)
-                        .foregroundStyle(Tokens.textSecondary)
+    // MARK: - Setup
+
+    private var setupScreen: some View {
+        let counts = sourceCounts
+        let progress = progressSummary
+        let phraseCount = PhraseCatalog.merged(preferences.phraseSources, environment: environment).count
+        return ScrollView {
+            VStack(alignment: .leading, spacing: Tokens.space4) {
+                heroCard
+                if progress.introduced > 0 {
+                    progressCard(progress)
                 }
-                if environment.userData.newCardCount() > 0 && environment.preferences.newCardsSeenToday >= environment.preferences.value.newCardsPerDay {
-                    Text("You reached today's \(environment.preferences.value.newCardsPerDay)-card new-word limit. Change it in Settings if you want more.")
-                        .font(.footnote)
-                        .foregroundStyle(Tokens.textSecondary)
-                        .multilineTextAlignment(.center)
+                sourceSection(counts: counts, selectedCount: phraseCount)
+                modeSection
+                startSection(count: phraseCount)
+                if let error = environment.userData.lastError {
+                    ErrorBanner(message: error)
                 }
             }
-            .padding(Tokens.space5)
+            .padding(Tokens.space4)
         }
     }
 
-    private func cardScreen(_ card: ReviewCard) -> some View {
-        VStack(alignment: .leading, spacing: Tokens.space3) {
-            HStack {
-                Label(card.kind.title, systemImage: card.kind.symbol)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Tokens.textSecondary)
-                Spacer()
-                Text("\(queue.count) left")
+    private var heroCard: some View {
+        VStack(alignment: .leading, spacing: Tokens.space2) {
+            Label("PHRASE REVIEW", systemImage: "ear")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(Tokens.accent)
+            Text("Listen. Understand. Speak.")
+                .font(.title2.weight(.bold))
+                .foregroundStyle(Tokens.textPrimary)
+            Text("Hear a phrase and choose or type its English meaning. Then see English and say the phrase in Mandarin. Phrases come back in new ways until they stick, and old ones return to keep your mastery.")
+                .font(.subheadline)
+                .foregroundStyle(Tokens.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(Tokens.space4)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            LinearGradient(
+                colors: [Tokens.accent.opacity(0.16), Tokens.surface],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            ),
+            in: RoundedRectangle(cornerRadius: Tokens.radiusMedium)
+        )
+    }
+
+    private func progressCard(_ summary: PhraseProgressSummary) -> some View {
+        SectionCard("Your phrase mastery") {
+            HStack(spacing: Tokens.space2) {
+                progressMetric("Mastered", "\(summary.mastered)/\(summary.introduced)", "checkmark.seal")
+                progressMetric("Listening", "\(summary.listeningReady)", "ear")
+                progressMetric("Speaking", "\(summary.speakingReady)", "mic")
+            }
+            if summary.due > 0 {
+                Text(summary.due == 1 ? "1 phrase is due for a keep-up review." : "\(summary.due) phrases are due for a keep-up review.")
                     .font(.caption)
                     .foregroundStyle(Tokens.textSecondary)
             }
-
-            ScrollView {
-                VStack(alignment: .leading, spacing: Tokens.space4) {
-                    sourceSnippet(card)
-                    cardFace(card)
-                }
-                .padding(.vertical, Tokens.space2)
-            }
-
-            if showAnswer {
-                RatingBar(preview: environment.scheduler.preview(card: card.cardState, now: Date())) { rating in
-                    rate(rating)
-                }
-                Button {
-                    undo()
-                } label: {
-                    Label("Undo last rating", systemImage: "arrow.uturn.backward")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .disabled(!environment.userData.canUndoLastReview)
-            } else {
-                Button {
-                    withAnimation { showAnswer = true }
-                    Haptics.light()
-                } label: {
-                    Text("Show answer")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .tint(Tokens.accent)
-            }
-        }
-        .padding(Tokens.space4)
-    }
-
-    @ViewBuilder
-    private func sourceSnippet(_ card: ReviewCard) -> some View {
-        if let clipID = card.clipID, let clip = environment.content.clip(id: clipID),
-           let lineID = card.lineID, let line = clip.lines.first(where: { $0.id == lineID }) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(clip.title)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Tokens.textSecondary)
-                Text(environment.preferences.value.charset == .traditional ? line.hanziTrad : line.hanzi)
-                    .font(.title3)
-                    .foregroundStyle(Tokens.textPrimary)
-                Text(line.pinyin)
-                    .font(.subheadline)
-                    .foregroundStyle(Tokens.textSecondary)
-                HStack {
-                    Text(line.en)
-                        .font(.caption)
-                        .foregroundStyle(Tokens.textSecondary)
-                        .lineLimit(2)
-                    Spacer()
-                    Button {
-                        environment.tts.speak(line.hanzi, rate: 0.44)
-                    } label: {
-                        Image(systemName: "speaker.wave.2")
-                    }
-                    .accessibilityLabel("Hear the source line")
-                }
-            }
-            .padding(Tokens.space3)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Tokens.surface, in: RoundedRectangle(cornerRadius: Tokens.radiusSmall))
-        }
-    }
-
-    private func cardFace(_ card: ReviewCard) -> some View {
-        VStack(alignment: .leading, spacing: Tokens.space3) {
-            Text(cardPrompt(card.kind))
-                .font(.caption.weight(.semibold))
+            Text("A phrase is mastered after 3 correct listening answers and 3 correct speaking answers.")
+                .font(.caption2)
                 .foregroundStyle(Tokens.textSecondary)
+        }
+    }
 
-            switch card.kind {
-            case .listen:
-                Button {
-                    speakCard(card)
-                } label: {
-                    Image(systemName: "speaker.wave.3.fill")
-                        .font(.system(size: 48))
-                        .foregroundStyle(Tokens.accent)
-                        .frame(width: 90, height: 90)
-                        .background(Tokens.surface, in: Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Play the word")
-                .onAppear { speakCard(card) }
-            case .cloze:
-                Text(card.front)
-                    .font(.system(size: 30, weight: .medium))
-                    .foregroundStyle(Tokens.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-            default:
-                Text(card.front)
-                    .font(.system(size: card.front.count <= 4 ? 64 : 34, weight: .medium))
-                    .foregroundStyle(Tokens.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            if showAnswer {
-                Divider()
-                Text(card.back)
-                    .font(.title3)
-                    .foregroundStyle(Tokens.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let lemmaID = card.lemmaID, let lemma = environment.content.lemma(id: lemmaID) {
-                    TonePinyinText(
-                        pinyin: lemma.pinyin,
-                        font: .title3,
-                        showColors: environment.preferences.value.toneColors
-                    )
-                    Button {
-                        environment.tts.speak(lemma.hanzi, rate: 0.44)
-                    } label: {
-                        Label("Hear it", systemImage: "speaker.wave.2")
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(Tokens.accent)
-                }
-            }
-
-            Spacer(minLength: Tokens.space3)
+    private func progressMetric(_ title: String, _ value: String, _ symbol: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Image(systemName: symbol)
+                .foregroundStyle(Tokens.accent)
+            Text(value)
+                .font(.headline.monospacedDigit())
+                .foregroundStyle(Tokens.textPrimary)
+            Text(title)
+                .font(.caption2)
+                .foregroundStyle(Tokens.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Tokens.space4)
-        .background(Tokens.surface, in: RoundedRectangle(cornerRadius: Tokens.radiusMedium))
+        .padding(Tokens.space2)
+        .background(Tokens.accent.opacity(0.08), in: RoundedRectangle(cornerRadius: Tokens.radiusSmall))
     }
 
-    private func cardPrompt(_ kind: ReviewCardKind) -> String {
-        switch kind {
-        case .listen: return "What do you hear?"
-        case .produce: return "Say it in Mandarin"
-        case .cloze: return "Fill the blank"
-        default: return "What does this mean?"
+    private func sourceSection(counts: [PhraseSourceKind: Int], selectedCount: Int) -> some View {
+        VStack(alignment: .leading, spacing: Tokens.space3) {
+            Text("1. Choose what to study")
+                .font(.headline)
+                .foregroundStyle(Tokens.textPrimary)
+            Text("Pick one or more places in the app. Each source adds full phrases, not single words.")
+                .font(.caption)
+                .foregroundStyle(Tokens.textSecondary)
+
+            LazyVGrid(
+                columns: [
+                    GridItem(.flexible(), spacing: Tokens.space2),
+                    GridItem(.flexible(), spacing: Tokens.space2),
+                ],
+                spacing: Tokens.space2
+            ) {
+                ForEach(PhraseSourceKind.allCases) { source in
+                    sourceTile(source, count: counts[source] ?? 0)
+                }
+            }
+
+            Text(selectedCount == 1 ? "1 phrase selected" : "\(selectedCount) phrases selected")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(selectedCount == 0 ? Tokens.warning : Tokens.accent)
         }
     }
 
-    private var summary: some View {
-        ScrollView {
-            VStack(spacing: Tokens.space4) {
-                Image(systemName: "checkmark.seal.fill")
-                    .font(.system(size: 54))
-                    .foregroundStyle(Tokens.success)
-                Text("Session complete")
-                    .font(.title2.weight(.bold))
+    private func sourceTile(_ source: PhraseSourceKind, count: Int) -> some View {
+        let selected = preferences.phraseSources.contains(source)
+        let available = count > 0 || selected
+
+        return Button {
+            toggleSource(source)
+        } label: {
+            VStack(alignment: .leading, spacing: Tokens.space1) {
+                HStack {
+                    Image(systemName: source.symbol)
+                        .foregroundStyle(selected ? Tokens.accent : Tokens.textSecondary)
+                    Spacer()
+                    Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(selected ? Tokens.accent : Tokens.textSecondary)
+                }
+                Text(source.title)
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Tokens.textPrimary)
-                Text("\(reviewed) cards reviewed · \(remembered) remembered")
-                    .font(.body)
+                Text(count == 1 ? "1 phrase" : "\(count) phrases")
+                    .font(.caption2.weight(.medium))
                     .foregroundStyle(Tokens.textSecondary)
-                HStack(spacing: Tokens.space3) {
-                    Button("Review more") {
-                        reviewed = 0
-                        remembered = 0
-                        loadQueue()
+                Text(source.subtitle)
+                    .font(.caption2)
+                    .foregroundStyle(Tokens.textSecondary)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 108, alignment: .topLeading)
+            .padding(Tokens.space3)
+            .background(
+                selected ? Tokens.accent.opacity(0.12) : Tokens.surface,
+                in: RoundedRectangle(cornerRadius: Tokens.radiusSmall)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: Tokens.radiusSmall)
+                    .stroke(selected ? Tokens.accent : Color.clear, lineWidth: 1.5)
+            )
+        }
+        .buttonStyle(.plain)
+        .disabled(!available)
+        .opacity(available ? 1 : 0.45)
+        .accessibilityLabel("\(source.title), \(count) phrases, \(selected ? "selected" : "not selected")")
+    }
+
+    private var modeSection: some View {
+        VStack(alignment: .leading, spacing: Tokens.space3) {
+            Text("2. Choose how to practice")
+                .font(.headline)
+                .foregroundStyle(Tokens.textPrimary)
+
+            ForEach(PhrasePracticeMode.allCases) { mode in
+                modeRow(mode)
+            }
+
+            Text("Mixed is the full workout: audio to meaning, then English to spoken Mandarin. Focus modes drill one direction.")
+                .font(.caption)
+                .foregroundStyle(Tokens.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(alignment: .top, spacing: Tokens.space2) {
+                Image(systemName: environment.aiConfigured ? "sparkles" : "lock.shield")
+                    .foregroundStyle(Tokens.accent)
+                Text(environment.aiConfigured
+                     ? "Speech recognition runs on this device. Your AI key is on, so close spoken answers also get a quick AI check. Audio never leaves the device."
+                     : "Speech recognition runs on this device. Add your own AI key in Settings → AI if you want extra checks on close spoken answers.")
+                    .font(.caption2)
+                    .foregroundStyle(Tokens.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func modeRow(_ mode: PhrasePracticeMode) -> some View {
+        let selected = preferences.phrasePracticeMode == mode
+        return Button {
+            environment.updatePreferences { $0.phrasePracticeMode = mode }
+            Haptics.light()
+        } label: {
+            HStack(alignment: .top, spacing: Tokens.space3) {
+                Image(systemName: selected ? "largecircle.fill.circle" : "circle")
+                    .foregroundStyle(selected ? Tokens.accent : Tokens.textSecondary)
+                    .padding(.top, 1)
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: Tokens.space2) {
+                        Text(mode.title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Tokens.textPrimary)
+                        if mode == .mixed {
+                            Text("Recommended")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(Tokens.accent)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Tokens.accent.opacity(0.12), in: Capsule())
+                        }
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Tokens.accent)
-                    Button("View stats") { showStats = true }
+                    Text(mode.subtitle)
+                        .font(.caption)
+                        .foregroundStyle(Tokens.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+            }
+            .padding(Tokens.space3)
+            .background(
+                selected ? Tokens.accent.opacity(0.10) : Tokens.surface,
+                in: RoundedRectangle(cornerRadius: Tokens.radiusSmall)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: Tokens.radiusSmall)
+                    .stroke(selected ? Tokens.accent : Color.clear, lineWidth: 1.5)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(mode.title). \(mode.subtitle)")
+        .accessibilityValue(selected ? "Selected" : "Not selected")
+    }
+
+    private func startSection(count: Int) -> some View {
+        VStack(alignment: .leading, spacing: Tokens.space2) {
+            Button {
+                startSession()
+            } label: {
+                Label("Start session", systemImage: "play.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .tint(Tokens.accent)
+            .disabled(count == 0)
+
+            if count == 0 {
+                Text("No phrases in these sources yet. Save a clip in Watch, finish a lesson, or pick another source above.")
+                    .font(.caption)
+                    .foregroundStyle(Tokens.warning)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("A session has 20 questions. It starts with a couple of phrases, repeats missed ones, adds new phrases slowly as you master them, and brings mastered phrases back for keep-up.")
+                    .font(.caption2)
+                    .foregroundStyle(Tokens.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    // MARK: - Summary
+
+    @ViewBuilder
+    private var summaryScreen: some View {
+        if let session = session {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Tokens.space4) {
+                    VStack(spacing: Tokens.space2) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.system(size: 54))
+                            .foregroundStyle(Tokens.success)
+                        Text("Session complete")
+                            .font(.title2.weight(.bold))
+                            .foregroundStyle(Tokens.textPrimary)
+                        Text(summaryLine(session))
+                            .font(.body)
+                            .foregroundStyle(Tokens.textSecondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, Tokens.space3)
+
+                    HStack(spacing: Tokens.space2) {
+                        progressMetric("Answered", "\(session.answeredCount)", "checkmark.circle")
+                        progressMetric("At mastery", "\(session.masteredPhraseIDs.count)", "star")
+                        progressMetric("New studied", "\(session.newPhrasesStudiedCount)", "sparkles")
+                    }
+
+                    if session.newPhrasesStudiedCount > 0 {
+                        Text("New phrases join one or two at a time, then another joins each time you master one. Mastered phrases still come back.")
+                            .font(.caption)
+                            .foregroundStyle(Tokens.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    phraseBreakdown(session)
+                    overallProgressCard
+
+                    VStack(spacing: Tokens.space2) {
+                        Button {
+                            startSession()
+                        } label: {
+                            Label("Keep going", systemImage: "arrow.clockwise")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .tint(Tokens.accent)
+
+                        Button {
+                            environment.tts.stop()
+                            session = nil
+                            withAnimation { phase = .setup }
+                        } label: {
+                            Text("Change what I study")
+                                .frame(maxWidth: .infinity)
+                        }
                         .buttonStyle(.bordered)
-                }
-                if environment.userData.canUndoLastReview {
-                    Button {
-                        undo()
-                    } label: {
-                        Label("Undo last rating", systemImage: "arrow.uturn.backward")
+
+                        Button {
+                            showStats = true
+                        } label: {
+                            Text("View progress")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
                     }
-                    .buttonStyle(.bordered)
                 }
-                EmptyStateView(
-                    title: "Keep the loop going",
-                    message: "Watch another clip or try a short role-play. Everything here runs on this device.",
-                    systemImage: "arrow.triangle.2.circlepath",
-                    actionTitle: "Watch a clip",
-                    action: { environment.selectedTab = .watch }
-                )
+                .padding(Tokens.space4)
             }
-            .padding(Tokens.space5)
+        } else {
+            setupScreen
         }
     }
 
-    private func loadQueue() {
-        environment.refreshKnownWords()
-        let due = environment.userData.dueCards()
-        let newBudgetLimit = environment.preferences.value.newCardsPerDay
-        var newBudget = max(0, newBudgetLimit - environment.preferences.newCardsSeenToday)
-        queue = due.filter { card in
-            guard card.reps == 0 else { return true }
-            guard newBudget > 0 else { return false }
-            newBudget -= 1
-            return true
-        }
-        showAnswer = false
+    private func summaryLine(_ session: PhraseQuizSession) -> String {
+        let accuracy = session.answeredCount > 0
+            ? Int((Double(session.correctCount) / Double(session.answeredCount) * 100).rounded())
+            : 0
+        return "\(session.answeredCount) questions · \(accuracy)% correct · \(session.wrongCount) to repeat"
     }
 
-    private func rate(_ rating: Rating) {
-        guard let card = current else { return }
-        let wasNew = card.reps == 0
-        environment.rate(card: card, rating: rating)
-        if wasNew {
-            environment.preferences.recordNewCardSeen()
-        }
-        queue.removeFirst()
-        reviewed += 1
-        if rating != .again { remembered += 1 }
-        showAnswer = false
-        Haptics.light()
-        if queue.isEmpty {
-            environment.userData.addMinutes(1)
-        }
-    }
-
-    private func undo() {
-        guard environment.userData.undoLastReview() else { return }
-        reviewed = max(0, reviewed - 1)
-        loadQueue()
-        Haptics.light()
-    }
-
-    private func speakCard(_ card: ReviewCard) {
-        if let lemmaID = card.lemmaID, let lemma = environment.content.lemma(id: lemmaID) {
-            environment.tts.speak(lemma.hanzi, rate: 0.44)
-        } else if let clipID = card.clipID, let clip = environment.content.clip(id: clipID),
-                  let lineID = card.lineID, let line = clip.lines.first(where: { $0.id == lineID }) {
-            environment.tts.speak(line.hanzi, rate: 0.44)
-        }
-    }
-}
-
-private struct RatingBar: View {
-    let preview: [Rating: Date]
-    let onRate: (Rating) -> Void
-
-    var body: some View {
-        HStack(spacing: Tokens.space2) {
-            ForEach(Rating.allCases, id: \.self) { rating in
-                Button {
-                    onRate(rating)
-                } label: {
-                    VStack(spacing: 2) {
-                        Text(rating.title)
-                            .font(.footnote.weight(.semibold))
-                        Text(Self.intervalLabel(preview[rating]))
-                            .font(.caption2)
-                            .opacity(0.8)
+    private func phraseBreakdown(_ session: PhraseQuizSession) -> some View {
+        SectionCard("Phrases in this session") {
+            let phrases = session.seenPhrases
+            if phrases.isEmpty {
+                Text("No answers yet. Press Keep going to begin.")
+                    .font(.footnote)
+                    .foregroundStyle(Tokens.textSecondary)
+            } else {
+                ForEach(phrases) { phrase in
+                    let state = session.state(for: phrase.id)
+                    VStack(alignment: .leading, spacing: 5) {
+                        HStack(alignment: .top, spacing: Tokens.space2) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(phrase.english)
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(Tokens.textPrimary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                if showsHanzi {
+                                    Text(phrase.hanzi)
+                                        .font(.subheadline)
+                                        .foregroundStyle(Tokens.textPrimary)
+                                }
+                                if !phrase.pinyin.isEmpty {
+                                    TonePinyinText(
+                                        pinyin: phrase.pinyin,
+                                        font: .caption,
+                                        showColors: preferences.toneColors
+                                    )
+                                }
+                            }
+                            Spacer(minLength: Tokens.space2)
+                            Text(masteryLabel(state))
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(masteryColor(state))
+                                .multilineTextAlignment(.trailing)
+                        }
+                        ProgressView(value: modeProgress(state))
+                            .tint(masteryColor(state))
+                        if let state = state {
+                            Text("Listening \(state.meaningMastery)/\(PhraseMasteryState.masteryTarget) · Speaking \(state.productionMastery)/\(PhraseMasteryState.masteryTarget)")
+                                .font(.caption2)
+                                .foregroundStyle(Tokens.textSecondary)
+                        }
                     }
-                    .frame(maxWidth: .infinity, minHeight: Tokens.minTouch)
+                    .padding(.vertical, 4)
                 }
-                .buttonStyle(.bordered)
-                .tint(tint(for: rating))
-                .accessibilityLabel("\(rating.title), next in \(Self.intervalLabel(preview[rating]))")
             }
         }
     }
 
-    private func tint(for rating: Rating) -> Color {
-        switch rating {
-        case .again: return Tokens.danger
-        case .hard: return Tokens.warning
-        case .good: return Tokens.success
-        case .easy: return Tokens.accent
+    private var overallProgressCard: some View {
+        let summary = progressSummary
+        return SectionCard("All phrases") {
+            HStack(spacing: Tokens.space2) {
+                progressMetric("Mastered", "\(summary.mastered)/\(summary.introduced)", "checkmark.seal")
+                progressMetric("Listening", "\(summary.listeningReady)", "ear")
+                progressMetric("Speaking", "\(summary.speakingReady)", "mic")
+            }
+            Text("Mastered phrases still return for keep-up reviews, so your memory stays fresh.")
+                .font(.caption2)
+                .foregroundStyle(Tokens.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    private static func intervalLabel(_ date: Date?) -> String {
-        guard let date = date else { return "—" }
-        let seconds = max(0, date.timeIntervalSinceNow)
-        if seconds < 3600 { return "\(max(1, Int((seconds / 60).rounded()))) min" }
-        if seconds < 86_400 { return "\(max(1, Int((seconds / 3600).rounded()))) h" }
-        return "\(max(1, Int((seconds / 86_400).rounded()))) d"
+    private func masteryLabel(_ state: PhraseMasteryState?) -> String {
+        guard let state = state else { return "New" }
+        guard state.isMastered(for: preferences.phrasePracticeMode) else { return state.levelTitle }
+        return preferences.phrasePracticeMode == .mixed ? "Mastered" : "Ready for keep-up"
+    }
+
+    private func masteryColor(_ state: PhraseMasteryState?) -> Color {
+        guard let state = state else { return Tokens.textSecondary }
+        return state.isMastered(for: preferences.phrasePracticeMode) ? Tokens.success : Tokens.accent
+    }
+
+    private func modeProgress(_ state: PhraseMasteryState?) -> Double {
+        guard let state = state else { return 0 }
+        switch preferences.phrasePracticeMode {
+        case .mixed:
+            return state.progress
+        case .listen:
+            return Double(state.meaningMastery) / Double(PhraseMasteryState.masteryTarget)
+        case .speak:
+            return Double(state.productionMastery) / Double(PhraseMasteryState.masteryTarget)
+        }
+    }
+
+    // MARK: - Actions
+
+    private func toggleSource(_ source: PhraseSourceKind) {
+        var selected = Set(preferences.phraseSources)
+        if selected.contains(source) {
+            selected.remove(source)
+        } else {
+            selected.insert(source)
+        }
+        let ordered = PhraseSourceKind.allCases.filter { selected.contains($0) }
+        environment.updatePreferences { $0.phraseSources = ordered }
+        Haptics.light()
+    }
+
+    private func startSession() {
+        environment.tts.stop()
+        let phrases = PhraseCatalog.merged(preferences.phraseSources, environment: environment)
+        guard !phrases.isEmpty else { return }
+        startedSeed = startedSeed &+ 1
+        let seed = UInt64(Date().timeIntervalSince1970) &+ startedSeed
+        let configuration = PhraseQuizSession.Configuration(
+            practiceMode: preferences.phrasePracticeMode,
+            maxQuestions: 20,
+            newPhrasesPerSession: 3,
+            activeLimit: 6
+        )
+        guard let next = PhraseQuizSession(
+            phrases: phrases,
+            states: environment.userData.phraseStates(),
+            configuration: configuration,
+            now: Date(),
+            seed: seed
+        ) else {
+            return
+        }
+        session = next
+        withAnimation { phase = .studying }
+    }
+
+    private func finishSession() {
+        guard phase == .studying else { return }
+        let answered = session?.answeredCount ?? 0
+        if answered > 0 {
+            environment.userData.addMinutes(max(1, Int((Double(answered) / 4.0).rounded(.up))))
+        }
+        environment.tts.stop()
+        Haptics.success()
+        withAnimation { phase = .summary }
+    }
+
+    private func endEarly() {
+        if (session?.answeredCount ?? 0) > 0 {
+            finishSession()
+        } else {
+            environment.tts.stop()
+            session = nil
+            withAnimation { phase = .setup }
+        }
     }
 }

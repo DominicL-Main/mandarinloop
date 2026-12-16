@@ -325,6 +325,92 @@ final class UserDataStore {
         return true
     }
 
+    // MARK: - Phrase study
+
+    func phraseStates() -> [String: PhraseMasteryState] {
+        var result: [String: PhraseMasteryState] = [:]
+        for record in fetchAll(PhraseMasteryRecord.self) {
+            result[record.phraseID] = record.state
+        }
+        return result
+    }
+
+    func phraseRecords() -> [PhraseMasteryRecord] {
+        fetchAll(PhraseMasteryRecord.self)
+    }
+
+    func recordPhraseAnswer(
+        phrase: StudyPhrase,
+        state: PhraseMasteryState,
+        spoken: Bool,
+        now: Date = Date()
+    ) {
+        if let existing = fetchAll(PhraseMasteryRecord.self).first(where: { $0.phraseID == phrase.id }) {
+            existing.apply(state, phrase: phrase)
+        } else {
+            context.insert(PhraseMasteryRecord(phrase: phrase, state: state))
+        }
+        let stat = dailyStat(for: now)
+        stat.cardsReviewed += 1
+        if spoken {
+            stat.spokenLines += 1
+        }
+        save()
+    }
+
+    func phraseDueCount(now: Date = Date()) -> Int {
+        fetchAll(PhraseMasteryRecord.self).filter { record in
+            let state = record.state
+            guard let due = state.nextDueAt else { return !state.isMastered }
+            return due <= now
+        }.count
+    }
+
+    func phraseProgressSummary(now: Date = Date()) -> PhraseProgressSummary {
+        let records = fetchAll(PhraseMasteryRecord.self)
+        var summary = PhraseProgressSummary()
+        for record in records {
+            let state = record.state
+            summary.introduced += 1
+            if state.isMastered { summary.mastered += 1 }
+            if state.meaningMastery >= PhraseMasteryState.masteryTarget { summary.listeningReady += 1 }
+            if state.productionMastery >= PhraseMasteryState.masteryTarget { summary.speakingReady += 1 }
+            if let due = state.nextDueAt {
+                if due <= now { summary.due += 1 }
+            } else if !state.isMastered {
+                summary.due += 1
+            }
+        }
+        return summary
+    }
+
+    /// Accuracy across all phrase answers. Falls back to old word-card review
+    /// retention when no phrase answers exist yet.
+    func overallRetention() -> Double {
+        let records = fetchAll(PhraseMasteryRecord.self)
+        let correct = records.reduce(0) { $0 + $1.correctCount }
+        let wrong = records.reduce(0) { $0 + $1.wrongCount }
+        if correct + wrong > 0 {
+            return Double(correct) / Double(correct + wrong)
+        }
+        return retention()
+    }
+
+    func phraseForecast(days: Int = 14, now: Date = Date(), calendar: Calendar = .current) -> [ForecastPoint] {
+        let start = calendar.startOfDay(for: now)
+        let records = fetchAll(PhraseMasteryRecord.self)
+        return (0..<days).compactMap { offset in
+            guard let day = calendar.date(byAdding: .day, value: offset, to: start) else { return nil }
+            let end = calendar.date(byAdding: .day, value: 1, to: day) ?? day
+            let count = records.filter { record in
+                let due = record.state.nextDueAt ?? now
+                if offset == 0 { return due < end }
+                return due >= day && due < end
+            }.count
+            return ForecastPoint(day: day, count: count)
+        }
+    }
+
     // MARK: - Daily stats and streaks
 
     func dailyStat(for date: Date) -> DailyStat {
@@ -517,6 +603,23 @@ final class UserDataStore {
                 "suspended": $0.suspended,
             ]
         }
+        let phraseProgress: [[String: Any]] = fetchAll(PhraseMasteryRecord.self).map {
+            [
+                "phrase_id": $0.phraseID,
+                "hanzi": $0.hanzi,
+                "pinyin": $0.pinyin,
+                "english": $0.english,
+                "source": $0.sourceTitle,
+                "meaning_mastery": $0.meaningMastery,
+                "production_mastery": $0.productionMastery,
+                "correct": $0.correctCount,
+                "wrong": $0.wrongCount,
+                "maintenance_reviews": $0.maintenanceReviews,
+                "introduced_at": formatter.string(from: $0.introducedAt),
+                "last_reviewed_at": $0.lastReviewedAt.map { formatter.string(from: $0) } ?? "",
+                "next_due_at": $0.nextDueAt.map { formatter.string(from: $0) } ?? "",
+            ]
+        }
         let logs: [[String: Any]] = fetchAll(ReviewLogEntry.self).map {
             [
                 "id": $0.id.uuidString,
@@ -551,6 +654,7 @@ final class UserDataStore {
             "profile": profileObject,
             "lemma_states": lemmaStates,
             "cards": cards,
+            "phrase_progress": phraseProgress,
             "reviews": logs,
             "saved_clips": saved,
             "lessons": lessons,
@@ -563,6 +667,7 @@ final class UserDataStore {
         for object in fetchAll(UserProfile.self) { context.delete(object) }
         for object in fetchAll(LemmaState.self) { context.delete(object) }
         for object in fetchAll(ReviewCard.self) { context.delete(object) }
+        for object in fetchAll(PhraseMasteryRecord.self) { context.delete(object) }
         for object in fetchAll(ReviewLogEntry.self) { context.delete(object) }
         for object in fetchAll(SavedClip.self) { context.delete(object) }
         for object in fetchAll(ClipHistory.self) { context.delete(object) }
