@@ -322,7 +322,7 @@ public struct PhraseAnswerReview: Equatable, Sendable {
 public enum PhraseAnswerChecker {
     private static let englishStopWords: Set<String> = [
         "a", "an", "the", "to", "of", "in", "on", "at", "is", "are", "am",
-        "be", "do", "does", "did", "please", "it",
+        "be", "do", "does", "did", "please", "it", "i",
     ]
 
     public static func normalizeChinese(_ text: String) -> String {
