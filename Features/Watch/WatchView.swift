@@ -67,7 +67,7 @@ struct WatchView: View {
                                                 cards += environment.addWord(lemma, line: clip.lines.first, clip: clip)
                                             }
                                         }
-                                        toast = cards > 0 ? "Added \(cards) review cards" : "You already know these words"
+                                        toast = cards > 0 ? "Added \(cards) word cards to your deck" : "You already know these words"
                                     },
                                     onWatched: {
                                         environment.userData.markWatched(clipID: clip.id)
@@ -461,7 +461,7 @@ private struct WatchClipPage: View {
                     .frame(width: Tokens.minTouch, height: Tokens.minTouch)
                     .foregroundStyle(Tokens.textPrimary)
             }
-            .accessibilityLabel("Add new words to the review deck")
+            .accessibilityLabel("Add new words to your word deck")
 
             Button {
                 speakActiveLine()
