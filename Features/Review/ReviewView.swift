@@ -345,7 +345,7 @@ struct ReviewView: View {
 
     @ViewBuilder
     private var summaryScreen: some View {
-        if let session = session {
+        if let currentSession = session {
             ScrollView {
                 VStack(alignment: .leading, spacing: Tokens.space4) {
                     VStack(spacing: Tokens.space2) {
@@ -355,7 +355,7 @@ struct ReviewView: View {
                         Text("Session complete")
                             .font(.title2.weight(.bold))
                             .foregroundStyle(Tokens.textPrimary)
-                        Text(summaryLine(session))
+                        Text(summaryLine(currentSession))
                             .font(.body)
                             .foregroundStyle(Tokens.textSecondary)
                             .multilineTextAlignment(.center)
@@ -364,19 +364,19 @@ struct ReviewView: View {
                     .padding(.top, Tokens.space3)
 
                     HStack(spacing: Tokens.space2) {
-                        progressMetric("Answered", "\(session.answeredCount)", "checkmark.circle")
-                        progressMetric("At mastery", "\(session.masteredPhraseIDs.count)", "star")
-                        progressMetric("New studied", "\(session.newPhrasesStudiedCount)", "sparkles")
+                        progressMetric("Answered", "\(currentSession.answeredCount)", "checkmark.circle")
+                        progressMetric("At mastery", "\(currentSession.masteredPhraseIDs.count)", "star")
+                        progressMetric("New studied", "\(currentSession.newPhrasesStudiedCount)", "sparkles")
                     }
 
-                    if session.newPhrasesStudiedCount > 0 {
+                    if currentSession.newPhrasesStudiedCount > 0 {
                         Text("New phrases join one or two at a time, then another joins each time you master one. Mastered phrases still come back.")
                             .font(.caption)
                             .foregroundStyle(Tokens.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
-                    phraseBreakdown(session)
+                    phraseBreakdown(currentSession)
                     overallProgressCard
 
                     VStack(spacing: Tokens.space2) {
