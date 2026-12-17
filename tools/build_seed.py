@@ -673,7 +673,7 @@ LESSONS = {
             ],
         },
         {
-            "id": "u1_l2", "unitId": "u1", "idx": 0, "title": "Ordering food", "minutes": 6,
+            "id": "u1_l2", "unitId": "u1", "idx": 1, "title": "Ordering food", "minutes": 6,
             "steps": [
                 {"type": "watch", "clipId": "clip_0001"},
                 {"type": "chunkCard", "lemmaIds": ["面条"], "chunk": {
