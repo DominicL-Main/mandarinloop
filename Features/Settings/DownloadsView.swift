@@ -10,6 +10,14 @@ struct DownloadsView: View {
         environment.content.clips.filter { $0.media.kind == .video }
     }
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
+    private func display(_ text: String) -> String {
+        LearningDisplay.text(text, showsHanzi: showsHanzi)
+    }
+
     var body: some View {
         @Bindable var cache = environment.clipCache
         Form {
@@ -30,7 +38,7 @@ struct DownloadsView: View {
                     confirmClear = true
                 }
                 if let message = message {
-                    Text(message)
+                    Text(display(message))
                         .font(.caption)
                         .foregroundStyle(Tokens.textSecondary)
                 }
@@ -49,8 +57,8 @@ struct DownloadsView: View {
                     ForEach(videoClips) { clip in
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(clip.title).foregroundStyle(Tokens.textPrimary)
-                                Text("HSK \(clip.level) · \(clip.topic)")
+                                Text(display(clip.title)).foregroundStyle(Tokens.textPrimary)
+                                Text("HSK \(clip.level) · \(display(clip.topic))")
                                     .font(.caption2)
                                     .foregroundStyle(Tokens.textSecondary)
                             }
@@ -58,7 +66,7 @@ struct DownloadsView: View {
                             if environment.clipCache.isDownloaded(clip) {
                                 Button("Remove", role: .destructive) {
                                     environment.clipCache.delete(clip.id)
-                                    message = "Removed \(clip.title)."
+                                    message = "Removed \(display(clip.title))."
                                 }
                                 .font(.caption)
                             } else {
@@ -98,11 +106,11 @@ struct DownloadsView: View {
     }
 
     private func download(_ clip: Clip) {
-        message = "Downloading \(clip.title)…"
+        message = "Downloading \(display(clip.title))…"
         Task {
             do {
                 _ = try await environment.clipCache.download(clip)
-                message = "Downloaded \(clip.title)."
+                message = "Downloaded \(display(clip.title))."
             } catch {
                 message = (error as? ClipCacheError)?.errorDescription ?? "Download failed."
             }

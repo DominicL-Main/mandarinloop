@@ -12,6 +12,10 @@ struct FeedFiltersView: View {
     @State private var selectedTopic: String = ""
     @State private var selectedSavedOnly = false
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -30,7 +34,7 @@ struct FeedFiltersView: View {
                     Picker("Topic", selection: $selectedTopic) {
                         Text("Any topic").tag("")
                         ForEach(environment.content.topics, id: \.self) { topic in
-                            Text(topic.capitalized).tag(topic)
+                            Text(LearningDisplay.text(topic.capitalized, showsHanzi: showsHanzi)).tag(topic)
                         }
                     }
                 }

@@ -117,7 +117,7 @@ struct StatsView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(alignment: .top, spacing: Tokens.space2) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(record.english)
+                                Text(LearningDisplay.text(record.english, showsHanzi: showsHanzi))
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(Tokens.textPrimary)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -182,10 +182,44 @@ struct DeckBrowserView: View {
     @State private var cards: [ReviewCard] = []
     @State private var search = ""
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     private var shownCards: [ReviewCard] {
         let query = search.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !query.isEmpty else { return cards }
-        return cards.filter { $0.front.lowercased().contains(query) || $0.back.lowercased().contains(query) }
+        return cards.filter {
+            displayFront($0).lowercased().contains(query) || displayBack($0).lowercased().contains(query)
+        }
+    }
+
+    private func displayFront(_ card: ReviewCard) -> String {
+        guard !showsHanzi else { return card.front }
+        if let lemmaID = card.lemmaID, let lemma = environment.content.lemma(id: lemmaID) {
+            switch card.kind {
+            case .recognize: return lemma.pinyin
+            case .listen: return "Listen"
+            case .produce: return lemma.gloss
+            case .cloze: return LearningDisplay.pinyin(card.front)
+            case .toneID: return lemma.pinyin
+            }
+        }
+        return LearningDisplay.pinyin(card.front)
+    }
+
+    private func displayBack(_ card: ReviewCard) -> String {
+        guard !showsHanzi else { return card.back }
+        if let lemmaID = card.lemmaID, let lemma = environment.content.lemma(id: lemmaID) {
+            switch card.kind {
+            case .recognize: return "\(lemma.gloss)\n\(lemma.pinyin)"
+            case .listen: return "\(lemma.pinyin)\n\(lemma.gloss)"
+            case .produce: return lemma.pinyin
+            case .cloze: return "\(lemma.pinyin) · \(lemma.gloss)"
+            case .toneID: return "\(lemma.pinyin)\n\(lemma.gloss)"
+            }
+        }
+        return LearningDisplay.pinyin(card.back)
     }
 
     var body: some View {
@@ -216,10 +250,10 @@ struct DeckBrowserView: View {
                                         .font(.caption2)
                                         .foregroundStyle(Tokens.textSecondary)
                                 }
-                                Text(card.front)
+                                Text(displayFront(card))
                                     .font(.body.weight(.medium))
                                     .foregroundStyle(Tokens.textPrimary)
-                                Text(card.back.replacingOccurrences(of: "\n", with: " · "))
+                                Text(displayBack(card).replacingOccurrences(of: "\n", with: " · "))
                                     .font(.caption)
                                     .foregroundStyle(Tokens.textSecondary)
                                     .lineLimit(1)
@@ -267,8 +301,8 @@ struct DeckBrowserView: View {
     private var csv: String {
         var rows = ["front,back,type,due"]
         for card in cards {
-            let front = card.front.replacingOccurrences(of: "\"", with: "\"\"")
-            let back = card.back.replacingOccurrences(of: "\"", with: "\"\"")
+            let front = displayFront(card).replacingOccurrences(of: "\"", with: "\"\"")
+            let back = displayBack(card).replacingOccurrences(of: "\"", with: "\"\"")
             rows.append("\"\(front)\",\"\(back)\",\(card.kind.rawValue),\(ISO8601DateFormatter().string(from: card.due))")
         }
         return rows.joined(separator: "\n")

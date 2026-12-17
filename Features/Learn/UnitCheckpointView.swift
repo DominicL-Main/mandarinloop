@@ -21,6 +21,10 @@ struct UnitCheckpointView: View {
         questions.indices.contains(index) ? questions[index] : nil
     }
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         Group {
             if finished {
@@ -65,12 +69,14 @@ struct UnitCheckpointView: View {
                         choose(option, in: question)
                     } label: {
                         HStack(spacing: Tokens.space3) {
-                            Text(option.hanzi)
-                                .font(.title3.weight(.medium))
-                                .foregroundStyle(Tokens.textPrimary)
+                            if showsHanzi {
+                                Text(option.hanzi)
+                                    .font(.title3.weight(.medium))
+                                    .foregroundStyle(Tokens.textPrimary)
+                            }
                             TonePinyinText(
                                 pinyin: option.pinyin,
-                                font: .caption,
+                                font: showsHanzi ? .caption : .title3.weight(.medium),
                                 showColors: environment.preferences.value.toneColors
                             )
                             Spacer()
@@ -96,7 +102,9 @@ struct UnitCheckpointView: View {
                 }
 
                 if choice != nil {
-                    Text(choice == question.answer.id ? "Correct." : "The answer is \(question.answer.hanzi).")
+                    Text(choice == question.answer.id
+                         ? "Correct."
+                         : "The answer is \(showsHanzi ? question.answer.hanzi : question.answer.pinyin).")
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(choice == question.answer.id ? Tokens.success : Tokens.warning)
                     Button(index + 1 == questions.count ? "See result" : "Next") {
@@ -201,10 +209,17 @@ struct UnitCheckpointView: View {
                     }
                     guard options.count >= 2 else { continue }
 
-                    let spacing = TextClassifier.containsHanzi(line.hanzi) ? "" : " "
-                    let prompt = line.tokens.enumerated().map { offset, token in
-                        offset == tokenIndex ? "___" : (environment.preferences.value.charset == .traditional ? token.surfaceTrad : token.surface)
-                    }.joined(separator: spacing)
+                    let prompt: String
+                    if showsHanzi {
+                        let spacing = TextClassifier.containsHanzi(line.hanzi) ? "" : " "
+                        prompt = line.tokens.enumerated().map { offset, token in
+                            offset == tokenIndex ? "___" : (environment.preferences.value.charset == .traditional ? token.surfaceTrad : token.surface)
+                        }.joined(separator: spacing)
+                    } else {
+                        prompt = line.tokens.enumerated().map { offset, token in
+                            offset == tokenIndex ? "___" : StudyText.token(token, script: .pinyin)
+                        }.joined(separator: " ")
+                    }
 
                     result.append(
                         CheckpointQuestion(

@@ -188,7 +188,8 @@ struct SettingsView: View {
     }
 
     private func exportData() {
-        guard let data = environment.userData.exportJSON() else {
+        let hidesHanzi = environment.preferences.value.learningMode == .listenAndSpeak
+        guard let data = environment.userData.exportJSON(hidesHanzi: hidesHanzi) else {
             reminderError = "Could not build the export. Try again."
             return
         }

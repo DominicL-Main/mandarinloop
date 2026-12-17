@@ -562,7 +562,7 @@ final class UserDataStore {
 
     // MARK: - Export and reset
 
-    func exportJSON() -> Data? {
+    func exportJSON(hidesHanzi: Bool = false) -> Data? {
         let formatter = ISO8601DateFormatter()
         let profileObject: [String: Any] = {
             let profile = profile()
@@ -592,8 +592,8 @@ final class UserDataStore {
                 "lemma_id": $0.lemmaID.map { $0 as Any } ?? NSNull(),
                 "clip_id": $0.clipID.map { $0 as Any } ?? NSNull(),
                 "line_id": $0.lineID.map { $0 as Any } ?? NSNull(),
-                "front": $0.front,
-                "back": $0.back,
+                "front": hidesHanzi ? Self.withoutHanzi($0.front) : $0.front,
+                "back": hidesHanzi ? Self.withoutHanzi($0.back) : $0.back,
                 "due": formatter.string(from: $0.due),
                 "interval_days": $0.intervalDays,
                 "ease": $0.ease,
@@ -606,7 +606,7 @@ final class UserDataStore {
         let phraseProgress: [[String: Any]] = fetchAll(PhraseMasteryRecord.self).map {
             [
                 "phrase_id": $0.phraseID,
-                "hanzi": $0.hanzi,
+                "hanzi": hidesHanzi ? "" : $0.hanzi,
                 "pinyin": $0.pinyin,
                 "english": $0.english,
                 "source": $0.sourceTitle,
@@ -661,6 +661,14 @@ final class UserDataStore {
             "daily_stats": stats,
         ]
         return try? JSONSerialization.data(withJSONObject: root, options: [.prettyPrinted, .sortedKeys])
+    }
+
+    /// Converts Hanzi in exported text to tone-marked pinyin so a Listen and
+    /// speak export never contains Chinese characters.
+    private static func withoutHanzi(_ text: String) -> String {
+        guard TextClassifier.containsHanzi(text) else { return text }
+        let converted = text.applyingTransform(.mandarinToLatin, reverse: false) ?? ""
+        return TextClassifier.containsHanzi(converted) ? "" : converted
     }
 
     func deleteAllData() {

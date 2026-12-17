@@ -12,6 +12,10 @@ struct DictionarySearchView: View {
         environment.searchDictionary(query)
     }
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         NavigationStack {
             Group {
@@ -19,7 +23,9 @@ struct DictionarySearchView: View {
                     ContentUnavailableView(
                         "Search the dictionary",
                         systemImage: "character.book.closed",
-                        description: Text("Try 你, nihao, or “thank you”. Tone marks are optional.")
+                        description: Text(showsHanzi
+                                     ? "Try 你, nihao, or “thank you”. Tone marks are optional."
+                                     : "Try nihao or “thank you”. Tone marks are optional.")
                     )
                 } else if results.isEmpty {
                     ContentUnavailableView.search(text: query)
@@ -29,15 +35,17 @@ struct DictionarySearchView: View {
                             selectedWord = SelectedWord(lemma: lemma, line: nil, clip: nil)
                         } label: {
                             HStack(alignment: .firstTextBaseline, spacing: Tokens.space3) {
-                                Text(environment.preferences.value.charset == .traditional ? lemma.hanziTrad : lemma.hanzi)
-                                    .font(.title2)
-                                    .foregroundStyle(Tokens.textPrimary)
-                                    .frame(minWidth: 44, alignment: .leading)
+                                if showsHanzi {
+                                    Text(environment.preferences.value.charset == .traditional ? lemma.hanziTrad : lemma.hanzi)
+                                        .font(.title2)
+                                        .foregroundStyle(Tokens.textPrimary)
+                                        .frame(minWidth: 44, alignment: .leading)
+                                }
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(lemma.pinyin)
-                                        .font(.subheadline)
+                                        .font(showsHanzi ? .subheadline : .title3.weight(.medium))
                                         .foregroundStyle(ToneColors.color(forPinyin: lemma.pinyin))
-                                    Text(lemma.gloss)
+                                    Text(LearningDisplay.text(lemma.gloss, showsHanzi: showsHanzi))
                                         .font(.footnote)
                                         .foregroundStyle(Tokens.textSecondary)
                                         .lineLimit(2)
@@ -57,7 +65,11 @@ struct DictionarySearchView: View {
             }
             .navigationTitle("Dictionary")
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Hanzi, pinyin or English")
+            .searchable(
+                text: $query,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: showsHanzi ? "Hanzi, pinyin or English" : "Pinyin or English"
+            )
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }

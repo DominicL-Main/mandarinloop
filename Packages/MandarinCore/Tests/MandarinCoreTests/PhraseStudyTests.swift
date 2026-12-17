@@ -7,7 +7,7 @@ final class PhraseMasteryTests: XCTestCase {
     func testPhraseNeedsBothDirectionsToMaster() {
         var state = PhraseMasteryState(phraseID: "p1", introducedAt: now)
         for _ in 0..<3 {
-            state.apply(kind: .listenChoice, correct: true, now: now)
+            state.apply(kind: .listenSpeak, correct: true, now: now)
         }
         XCTAssertEqual(state.meaningMastery, 3)
         XCTAssertEqual(state.productionMastery, 0)
@@ -37,7 +37,7 @@ final class PhraseMasteryTests: XCTestCase {
 
     func testMasteredKeepUpIntervalGrows() {
         var state = PhraseMasteryState(phraseID: "p1", meaningMastery: 3, productionMastery: 3, introducedAt: now, lastReviewedAt: now, nextDueAt: now)
-        state.apply(kind: .listenType, correct: true, now: now)
+        state.apply(kind: .listenSpeak, correct: true, now: now)
         XCTAssertTrue(state.isMastered)
         XCTAssertEqual(state.maintenanceReviews, 1)
         XCTAssertEqual(state.nextDueAt?.timeIntervalSince(now) ?? 0, 24 * 60 * 60, accuracy: 1)
@@ -50,11 +50,11 @@ final class PhraseMasteryTests: XCTestCase {
 
     func testMasteryDropsOneStepPerWrongAnswer() {
         var state = PhraseMasteryState(phraseID: "p1", meaningMastery: 2, productionMastery: 2, introducedAt: now)
-        state.apply(kind: .listenChoice, correct: false, now: now)
+        state.apply(kind: .listenSpeak, correct: false, now: now)
         XCTAssertEqual(state.meaningMastery, 1)
         XCTAssertEqual(state.productionMastery, 2)
-        state.apply(kind: .listenChoice, correct: false, now: now)
-        state.apply(kind: .listenChoice, correct: false, now: now)
+        state.apply(kind: .listenSpeak, correct: false, now: now)
+        state.apply(kind: .listenSpeak, correct: false, now: now)
         XCTAssertEqual(state.meaningMastery, 0)
     }
 }
@@ -104,6 +104,41 @@ final class PhraseAnswerCheckerTests: XCTestCase {
         XCTAssertFalse(empty.isCorrect)
         XCTAssertEqual(empty.similarity, 0, accuracy: 0.001)
     }
+
+    func testEnglishReviewNamesMissingAndWrongParts() {
+        let partial = PhraseAnswerChecker.reviewEnglish(spoken: "I want", expected: "I want noodles.")
+        XCTAssertFalse(partial.isCorrect)
+        XCTAssertEqual(partial.gotParts, ["want"])
+        XCTAssertEqual(partial.missingParts, ["noodles"])
+        XCTAssertTrue(partial.extraParts.isEmpty)
+
+        let wrong = PhraseAnswerChecker.reviewEnglish(spoken: "I want rice", expected: "I want noodles.")
+        XCTAssertFalse(wrong.isCorrect)
+        XCTAssertEqual(wrong.gotParts, ["want"])
+        XCTAssertEqual(wrong.missingParts, ["noodles"])
+        XCTAssertEqual(wrong.extraParts, ["rice"])
+
+        let full = PhraseAnswerChecker.reviewEnglish(spoken: "I want noodles", expected: "I want noodles.")
+        XCTAssertTrue(full.isCorrect)
+        XCTAssertTrue(full.missingParts.isEmpty)
+    }
+
+    func testMandarinReviewNamesMissingPinyinAndHanziParts() {
+        let partialPinyin = PhraseAnswerChecker.reviewMandarin(spoken: "wo yao", phrase: noodles)
+        XCTAssertFalse(partialPinyin.isCorrect)
+        XCTAssertEqual(partialPinyin.gotParts, ["wǒ", "yào"])
+        XCTAssertEqual(partialPinyin.missingParts, ["miàntiáo"])
+
+        let partialHanzi = PhraseAnswerChecker.reviewMandarin(spoken: "我要", phrase: noodles)
+        XCTAssertFalse(partialHanzi.isCorrect)
+        XCTAssertEqual(partialHanzi.gotParts, ["我", "要"])
+        XCTAssertEqual(partialHanzi.missingParts, ["面", "条"])
+
+        let full = PhraseAnswerChecker.reviewMandarin(spoken: "我要面条", phrase: noodles)
+        XCTAssertTrue(full.isCorrect)
+        XCTAssertTrue(full.missingParts.isEmpty)
+        XCTAssertTrue(full.extraParts.isEmpty)
+    }
 }
 
 final class PhraseQuizSessionTests: XCTestCase {
@@ -119,7 +154,7 @@ final class PhraseQuizSessionTests: XCTestCase {
         )
     }
 
-    func testChoiceQuestionHasFourUniqueOptionsIncludingAnswer() throws {
+    func testQuestionsAskLearnerToSpeak() throws {
         let phrases = (1...5).map { phrase($0) }
         let session = try XCTUnwrap(PhraseQuizSession(
             phrases: phrases,
@@ -128,10 +163,7 @@ final class PhraseQuizSessionTests: XCTestCase {
             seed: 4
         ))
         let question = try XCTUnwrap(session.current)
-        XCTAssertEqual(question.kind, .listenChoice)
-        XCTAssertEqual(question.options.count, 4)
-        XCTAssertEqual(Set(question.options).count, 4)
-        XCTAssertTrue(question.options.contains(question.phrase.english))
+        XCTAssertEqual(question.kind, .listenSpeak)
     }
 
     func testSessionStartsSmallAndAddsNewPhraseAfterMastery() throws {
@@ -145,7 +177,7 @@ final class PhraseQuizSessionTests: XCTestCase {
         XCTAssertEqual(session.activeIDs.count, 2)
         XCTAssertEqual(session.introducedCount, 2)
         XCTAssertEqual(session.current?.phrase.id, "p1")
-        XCTAssertEqual(session.current?.kind, .listenChoice)
+        XCTAssertEqual(session.current?.kind, .listenSpeak)
 
         var sawIntroduction = false
         for _ in 0..<16 {
@@ -209,7 +241,7 @@ final class PhraseQuizSessionTests: XCTestCase {
         let keepUp = try XCTUnwrap(session.current)
         XCTAssertEqual(keepUp.phrase.id, "p1")
         XCTAssertTrue(keepUp.isMaintenance)
-        XCTAssertEqual(keepUp.kind, .listenType)
+        XCTAssertEqual(keepUp.kind, .listenSpeak)
 
         let outcome = try XCTUnwrap(session.answer(correct: true, now: now))
         XCTAssertTrue(outcome.phraseMasteredBefore)
@@ -265,7 +297,7 @@ final class PhraseQuizSessionTests: XCTestCase {
                 introducedAt: now.addingTimeInterval(-80_000),
                 lastReviewedAt: now.addingTimeInterval(-60_000),
                 nextDueAt: now.addingTimeInterval(-60),
-                lastQuestionKind: .listenChoice
+                lastQuestionKind: .listenSpeak
             )
         }
         var session = try XCTUnwrap(PhraseQuizSession(
@@ -299,7 +331,7 @@ final class PhraseQuizSessionTests: XCTestCase {
         ))
         for _ in 0..<8 {
             let question = try XCTUnwrap(listen.current)
-            XCTAssertTrue(question.kind == .listenChoice || question.kind == .listenType)
+            XCTAssertEqual(question.kind, .listenSpeak)
             _ = listen.answer(correct: true, now: now)
         }
 
@@ -359,5 +391,22 @@ final class PhraseAIGraderTests: XCTestCase {
         XCTAssertFalse(plain.isCorrect)
         XCTAssertEqual(plain.feedback, "Different phrase.")
         XCTAssertNil(PhraseAIGrader.parse("not json"))
+
+        let parts = try XCTUnwrap(PhraseAIGrader.parse(#"{"correct":false,"feedback":"Missing the ending.","missing":["noodles", " "],"wrong":["rice"]}"#))
+        XCTAssertEqual(parts.missingParts, ["noodles"])
+        XCTAssertEqual(parts.extraParts, ["rice"])
+    }
+
+    func testListeningRequestAsksForEnglishPartsWithoutHanzi() {
+        let phrase = StudyPhrase(id: "p1", hanzi: "我要面条。", pinyin: "wǒ yào miàntiáo", english: "I want noodles.")
+        let request = PhraseAIGrader.request(
+            phrase: phrase,
+            transcript: "I want",
+            direction: .listenEnglish,
+            showsHanzi: false
+        )
+        XCTAssertTrue(request.system.contains("English meaning"))
+        XCTAssertTrue(request.system.contains("Never use Chinese characters"))
+        XCTAssertTrue(request.system.contains("A partial answer is not correct"))
     }
 }

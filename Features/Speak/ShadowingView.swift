@@ -32,6 +32,10 @@ struct ShadowingView: View {
         return lines.first { $0.id == selectedLineID }
     }
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Tokens.space4) {
@@ -85,27 +89,30 @@ struct ShadowingView: View {
 
     private func lineCard(_ line: ShadowLine) -> some View {
         SectionCard {
-            Text(line.clip.title)
+            Text(LearningDisplay.text(line.clip.title, showsHanzi: showsHanzi))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Tokens.textSecondary)
 
             Picker("Line", selection: $selectedLineID) {
                 ForEach(lines) { item in
-                    Text(item.line.hanzi).tag(Optional(item.id))
+                    Text(showsHanzi ? item.line.hanzi : item.line.pinyin)
+                        .tag(Optional(item.id))
                 }
             }
             .pickerStyle(.menu)
             .tint(Tokens.accent)
 
-            Text(environment.preferences.value.charset == .traditional ? line.line.hanziTrad : line.line.hanzi)
-                .font(.system(size: 42, weight: .medium))
-                .foregroundStyle(Tokens.textPrimary)
+            if showsHanzi {
+                Text(environment.preferences.value.charset == .traditional ? line.line.hanziTrad : line.line.hanzi)
+                    .font(.system(size: 42, weight: .medium))
+                    .foregroundStyle(Tokens.textPrimary)
+            }
             TonePinyinText(
                 pinyin: line.line.pinyin,
-                font: .title3,
+                font: showsHanzi ? .title3 : .system(size: 34, weight: .medium),
                 showColors: environment.preferences.value.toneColors
             )
-            Text(line.line.en)
+            Text(LearningDisplay.text(line.line.en, showsHanzi: showsHanzi))
                 .font(.subheadline)
                 .foregroundStyle(Tokens.textSecondary)
 

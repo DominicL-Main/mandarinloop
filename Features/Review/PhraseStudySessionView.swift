@@ -136,15 +136,22 @@ private struct PhraseQuestionCard: View {
 
     private struct Evaluation: Equatable {
         var isCorrect: Bool
-        var detail: String
+        var feedback: String
         var heard: String?
+        var gotParts: [String]
+        var missingParts: [String]
+        var extraParts: [String]
         var usedAI: Bool
+
+        var isPartial: Bool {
+            !isCorrect && !gotParts.isEmpty
+        }
     }
 
-    @State private var selectedOption: String?
     @State private var typedAnswer = ""
     @State private var result: Evaluation?
     @State private var isRecording = false
+    @State private var stopRequested = false
     @State private var isChecking = false
     @State private var statusMessage: String?
     @State private var showHint = false
@@ -154,24 +161,29 @@ private struct PhraseQuestionCard: View {
 
     private var phrase: StudyPhrase { question.phrase }
 
-    private var isListeningQuestion: Bool {
-        question.kind == .listenChoice || question.kind == .listenType
+    private var isMeaningQuestion: Bool {
+        question.kind.skill == .meaning
     }
 
     private var isBusy: Bool {
         isRecording || isChecking || result != nil
     }
 
+    private var recordingSeconds: Double {
+        if isMeaningQuestion {
+            let words = phrase.english.split(whereSeparator: { $0 == " " }).count
+            return min(12, max(4, Double(words) * 0.7 + 2))
+        }
+        return min(12, max(4, Double(phrase.hanzi.count) * 0.6 + 2))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Tokens.space4) {
             questionHeader
 
-            switch question.kind {
-            case .listenChoice:
-                listenChoiceContent
-            case .listenType:
-                listenTypeContent
-            case .produceSpeak:
+            if isMeaningQuestion {
+                listenSpeakContent
+            } else {
                 produceContent
             }
 
@@ -186,17 +198,22 @@ private struct PhraseQuestionCard: View {
         .padding(Tokens.space4)
         .background(Tokens.surface, in: RoundedRectangle(cornerRadius: Tokens.radiusMedium))
         .task {
-            guard isListeningQuestion, !didAutoPlay else { return }
+            guard !didAutoPlay else { return }
             didAutoPlay = true
             try? await Task.sleep(nanoseconds: 350_000_000)
-            guard !Task.isCancelled, result == nil else { return }
-            playAudio()
+            guard !Task.isCancelled, result == nil, !isRecording, !isChecking else { return }
+            if isMeaningQuestion {
+                playAudio()
+            } else {
+                playEnglishAudio()
+            }
         }
         .onAppear {
             isGone = false
         }
         .onDisappear {
             isGone = true
+            stopRequested = false
             checkTask?.cancel()
             checkTask = nil
             environment.tts.stop()
@@ -211,7 +228,7 @@ private struct PhraseQuestionCard: View {
     private var questionHeader: some View {
         VStack(alignment: .leading, spacing: Tokens.space1) {
             HStack(spacing: Tokens.space2) {
-                Label(question.kind.title, systemImage: question.kind == .produceSpeak ? "mic" : "ear")
+                Label(question.kind.title, systemImage: isMeaningQuestion ? "ear" : "mic")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Tokens.accent)
                 Spacer()
@@ -225,24 +242,27 @@ private struct PhraseQuestionCard: View {
                 }
             }
             if !phrase.sourceTitle.isEmpty {
-                Text(phrase.sourceTitle)
+                Text(LearningDisplay.text(phrase.sourceTitle, showsHanzi: showsHanzi))
                     .font(.caption2)
                     .foregroundStyle(Tokens.textSecondary)
             }
         }
     }
 
-    // MARK: Listen → choose meaning
+    // MARK: Listen → speak English
 
-    private var listenChoiceContent: some View {
+    private var listenSpeakContent: some View {
         VStack(alignment: .leading, spacing: Tokens.space3) {
             audioButton
             Text("What does it mean in English?")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(Tokens.textSecondary)
-            ForEach(question.options, id: \.self) { option in
-                optionButton(option)
-            }
+            speakingControls(
+                languageName: "English",
+                localeIdentifier: "en-US",
+                placeholder: "Type the English meaning",
+                isMandarinAnswer: false
+            )
         }
     }
 
@@ -266,116 +286,6 @@ private struct PhraseQuestionCard: View {
         .accessibilityLabel("Play the Mandarin phrase again")
     }
 
-    private func optionButton(_ option: String) -> some View {
-        let chosen = selectedOption == option
-        let answer = option == phrase.english
-
-        return Button {
-            chooseOption(option)
-        } label: {
-            HStack(spacing: Tokens.space2) {
-                Text(option)
-                    .font(.body.weight(.medium))
-                    .foregroundStyle(Tokens.textPrimary)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: Tokens.space2)
-                if result != nil {
-                    if answer {
-                        Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(Tokens.success)
-                    } else if chosen {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(Tokens.danger)
-                    }
-                }
-            }
-            .padding(Tokens.space3)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                optionBackground(chosen: chosen, answer: answer),
-                in: RoundedRectangle(cornerRadius: Tokens.radiusSmall)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: Tokens.radiusSmall)
-                    .stroke(optionBorder(chosen: chosen, answer: answer), lineWidth: 1.5)
-            )
-        }
-        .buttonStyle(.plain)
-        .disabled(isBusy)
-        .opacity(optionOpacity(chosen: chosen, answer: answer))
-        .accessibilityLabel(optionAccessibilityLabel(option, chosen: chosen, answer: answer))
-    }
-
-    private func optionAccessibilityLabel(_ option: String, chosen: Bool, answer: Bool) -> String {
-        guard result != nil else { return option }
-        if answer { return "\(option), correct answer" }
-        if chosen { return "\(option), your answer, incorrect" }
-        return option
-    }
-
-    private func optionBackground(chosen: Bool, answer: Bool) -> Color {
-        guard result != nil else { return Tokens.background.opacity(0.55) }
-        if answer { return Tokens.success.opacity(0.16) }
-        if chosen { return Tokens.danger.opacity(0.14) }
-        return Tokens.background.opacity(0.35)
-    }
-
-    private func optionBorder(chosen: Bool, answer: Bool) -> Color {
-        guard result != nil else { return Tokens.textSecondary.opacity(0.18) }
-        if answer { return Tokens.success }
-        if chosen { return Tokens.danger }
-        return Color.clear
-    }
-
-    private func optionOpacity(chosen: Bool, answer: Bool) -> Double {
-        guard result != nil else { return 1 }
-        return answer || chosen ? 1 : 0.55
-    }
-
-    private func chooseOption(_ option: String) {
-        guard result == nil else { return }
-        selectedOption = option
-        let correct = option == phrase.english
-        let detail = correct ? "Correct." : "The meaning is: \(phrase.english)"
-        finish(correct: correct, spoken: false, detail: detail, heard: nil, usedAI: false)
-    }
-
-    // MARK: Listen → type meaning
-
-    private var listenTypeContent: some View {
-        VStack(alignment: .leading, spacing: Tokens.space3) {
-            audioButton
-            Text("Type the English meaning.")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Tokens.textSecondary)
-            TextField("English meaning", text: $typedAnswer)
-                .textFieldStyle(.roundedBorder)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .disabled(isBusy)
-                .onSubmit { checkTypedEnglish() }
-            Button {
-                checkTypedEnglish()
-            } label: {
-                Label("Check", systemImage: "checkmark")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(Tokens.accent)
-            .disabled(isBusy || typedAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-        }
-    }
-
-    private func checkTypedEnglish() {
-        guard result == nil else { return }
-        let trimmed = typedAnswer.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-        let correct = PhraseAnswerChecker.checkEnglish(trimmed, expected: phrase.english)
-        let detail = correct ? "Correct." : "The answer is: \(phrase.english)"
-        finish(correct: correct, spoken: false, detail: detail, heard: nil, usedAI: false)
-    }
-
     // MARK: English → speak Mandarin
 
     private var produceContent: some View {
@@ -384,10 +294,19 @@ private struct PhraseQuestionCard: View {
                 Text("Say this in Mandarin")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Tokens.textSecondary)
-                Text(phrase.english)
+                Text(display(phrase.english))
                     .font(.system(size: 28, weight: .semibold))
                     .foregroundStyle(Tokens.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    playEnglishAudio()
+                } label: {
+                    Label("Hear it in English", systemImage: "speaker.wave.2")
+                        .font(.caption)
+                }
+                .buttonStyle(.borderless)
+                .tint(Tokens.accent)
+                .accessibilityLabel("Play the English phrase again")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Tokens.space4)
@@ -416,23 +335,75 @@ private struct PhraseQuestionCard: View {
                 }
             }
 
+            speakingControls(
+                languageName: "Mandarin",
+                localeIdentifier: "zh-CN",
+                placeholder: showsHanzi ? "Type pinyin or 汉字" : "Type pinyin",
+                isMandarinAnswer: true
+            )
+        }
+    }
+
+    // MARK: Speaking controls
+
+    private func speakingControls(
+        languageName: String,
+        localeIdentifier: String,
+        placeholder: String,
+        isMandarinAnswer: Bool
+    ) -> some View {
+        VStack(alignment: .leading, spacing: Tokens.space3) {
             if result == nil {
-                Button {
-                    checkTask?.cancel()
-                    checkTask = Task { await recordAndCheck() }
-                } label: {
-                    VStack(spacing: Tokens.space2) {
-                        Image(systemName: isRecording ? "waveform" : "mic.fill")
-                            .font(.title2)
-                        Text(micButtonTitle)
-                            .font(.subheadline.weight(.semibold))
+                if isRecording {
+                    VStack(alignment: .leading, spacing: Tokens.space3) {
+                        HStack(spacing: Tokens.space2) {
+                            Image(systemName: "waveform")
+                                .font(.title2)
+                                .foregroundStyle(Tokens.danger)
+                                .symbolEffect(.variableColor.iterative, options: .repeating)
+                            Text("Listening…")
+                                .font(.headline)
+                                .foregroundStyle(Tokens.textPrimary)
+                        }
+                        Text("Say your \(languageName) answer. Tap the button below when you finish, even if you do not know the rest.")
+                            .font(.caption)
+                            .foregroundStyle(Tokens.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button {
+                            finishRecordingEarly()
+                        } label: {
+                            Label("I'm done — I don't know the rest", systemImage: "checkmark.circle.fill")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(maxWidth: .infinity, minHeight: 52)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .tint(Tokens.warning)
+                        .disabled(isChecking)
+                        .accessibilityHint("Stops recording and checks the part you said.")
                     }
-                    .frame(maxWidth: .infinity, minHeight: 76)
+                    .padding(Tokens.space3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Tokens.warning.opacity(0.10), in: RoundedRectangle(cornerRadius: Tokens.radiusSmall))
+                } else {
+                    Button {
+                        checkTask?.cancel()
+                        stopRequested = false
+                        checkTask = Task { await recordAndCheck(localeIdentifier: localeIdentifier) }
+                    } label: {
+                        VStack(spacing: Tokens.space2) {
+                            Image(systemName: "mic.fill")
+                                .font(.title2)
+                            Text("Tap to speak \(languageName)")
+                                .font(.subheadline.weight(.semibold))
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 76)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .tint(Tokens.accent)
+                    .disabled(isBusy)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .tint(isRecording ? Tokens.danger : Tokens.accent)
-                .disabled(isBusy)
 
                 if isChecking {
                     ProgressView("Checking what you said…")
@@ -440,28 +411,27 @@ private struct PhraseQuestionCard: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
-                Text("Speak at a normal pace. Recording stops by itself. Speech recognition runs on this device.")
+                Text("Speak at a normal pace. Recording stops after \(Int(recordingSeconds.rounded())) seconds, or you can tap done early. Speech recognition runs on this device.")
                     .font(.caption2)
                     .foregroundStyle(Tokens.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 Divider()
 
-                Text(showsHanzi
-                     ? "Microphone unavailable? Type what you would say in pinyin or 汉字."
-                     : "Microphone unavailable? Type what you would say in pinyin.")
+                Text(typedHint(isMandarinAnswer: isMandarinAnswer))
                     .font(.caption)
                     .foregroundStyle(Tokens.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
 
-                TextField(showsHanzi ? "Type pinyin or 汉字" : "Type pinyin", text: $typedAnswer)
+                TextField(placeholder, text: $typedAnswer)
                     .textFieldStyle(.roundedBorder)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .disabled(isBusy)
-                    .onSubmit { checkTypedMandarin() }
+                    .onSubmit { checkTypedAnswer() }
 
                 Button {
-                    checkTypedMandarin()
+                    checkTypedAnswer()
                 } label: {
                     Label("Check typed answer", systemImage: "keyboard")
                         .frame(maxWidth: .infinity)
@@ -473,15 +443,25 @@ private struct PhraseQuestionCard: View {
         }
     }
 
-    private var micButtonTitle: String {
-        if isRecording { return "Listening… speak now" }
-        if isChecking { return "Checking…" }
-        return "Tap to speak Mandarin"
+    private func typedHint(isMandarinAnswer: Bool) -> String {
+        if !isMandarinAnswer {
+            return "Microphone unavailable? Type the English meaning."
+        }
+        return showsHanzi
+            ? "Microphone unavailable? Type what you would say in pinyin or 汉字."
+            : "Microphone unavailable? Type what you would say in pinyin."
     }
 
-    private func recordAndCheck() async {
+    private func finishRecordingEarly() {
+        guard isRecording, !isChecking else { return }
+        stopRequested = true
+        Haptics.light()
+    }
+
+    private func recordAndCheck(localeIdentifier: String) async {
         guard result == nil, !isBusy, !isGone, !Task.isCancelled else { return }
         statusMessage = nil
+        stopRequested = false
         environment.tts.stop()
         isRecording = true
         let started = await environment.recorder.start()
@@ -495,8 +475,13 @@ private struct PhraseQuestionCard: View {
             statusMessage = "The microphone is unavailable. Type your answer below, or check microphone access in Settings."
             return
         }
-        let seconds = min(7.0, max(3.5, Double(phrase.hanzi.count) * 0.6))
-        try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+
+        let totalSteps = Int((recordingSeconds * 10).rounded())
+        var elapsedSteps = 0
+        while elapsedSteps < totalSteps && !stopRequested && !Task.isCancelled && !isGone {
+            try? await Task.sleep(nanoseconds: 100_000_000)
+            elapsedSteps += 1
+        }
         guard !isGone, !Task.isCancelled else {
             environment.recorder.cancel()
             isRecording = false
@@ -504,6 +489,7 @@ private struct PhraseQuestionCard: View {
         }
         let take = await environment.recorder.stop()
         isRecording = false
+        stopRequested = false
         guard !isGone, !Task.isCancelled else { return }
         guard let take = take else {
             statusMessage = "No audio was captured. Try again, or type your answer below."
@@ -511,82 +497,144 @@ private struct PhraseQuestionCard: View {
         }
 
         isChecking = true
-        let transcript = await environment.speech.transcribe(url: take.fileURL, contextualPhrases: contextualPhrases)
+        let contextual = isMeaningQuestion ? [] : contextualPhrases
+        let transcript = await environment.speech.transcribe(
+            url: take.fileURL,
+            localeIdentifier: localeIdentifier,
+            contextualPhrases: contextual
+        )
         guard !isGone, !Task.isCancelled, result == nil else {
             isChecking = false
             return
         }
         guard let heard = transcript?.trimmingCharacters(in: .whitespacesAndNewlines), !heard.isEmpty else {
             isChecking = false
-            statusMessage = "On-device speech recognition is unavailable here, or I did not catch that. Type your answer below."
+            statusMessage = "On-device speech recognition is unavailable here, or I did not catch that. Try again or type your answer below."
             return
         }
 
-        let local = PhraseAnswerChecker.checkMandarin(spoken: heard, phrase: phrase)
-        if !local.isCorrect && local.similarity >= 0.35 && environment.aiConfigured {
-            if let ai = await environment.gradePhraseSpeech(phrase: phrase, transcript: heard) {
+        await evaluateSpoken(heard: heard)
+    }
+
+    private func evaluateSpoken(heard: String) async {
+        let local: PhraseAnswerReview
+        if isMeaningQuestion {
+            local = PhraseAnswerChecker.reviewEnglish(spoken: heard, expected: phrase.english)
+        } else {
+            local = PhraseAnswerChecker.reviewMandarin(spoken: heard, phrase: phrase)
+        }
+
+        var evaluation = Evaluation(
+            isCorrect: local.isCorrect,
+            feedback: display(local.feedback),
+            heard: heard,
+            gotParts: local.gotParts,
+            missingParts: local.missingParts,
+            extraParts: local.extraParts,
+            usedAI: false
+        )
+
+        // The AI gets a second opinion for partial or close answers. It can
+        // accept a valid paraphrase and can name the parts still missing.
+        if !local.isCorrect && local.similarity >= 0.25 && environment.aiConfigured {
+            let direction: PhraseAnswerDirection = isMeaningQuestion ? .listenEnglish : .speakMandarin
+            if let ai = await environment.gradePhraseSpeech(
+                phrase: phrase,
+                transcript: heard,
+                direction: direction,
+                showsHanzi: showsHanzi
+            ) {
                 guard !isGone, !Task.isCancelled, result == nil else {
                     isChecking = false
                     return
                 }
-                isChecking = false
-                let detail: String
-                if !ai.feedback.isEmpty {
-                    detail = ai.feedback
-                } else if ai.isCorrect {
-                    detail = "AI check accepted that answer."
-                } else {
-                    detail = "AI check: \(local.feedback)"
-                }
-                finish(correct: ai.isCorrect, spoken: true, detail: detail, heard: heard, usedAI: true)
-                return
+                let missing = ai.missingParts.isEmpty ? local.missingParts : ai.missingParts
+                let extra = ai.extraParts.isEmpty ? local.extraParts : ai.extraParts
+                let feedbackText = ai.feedback.isEmpty
+                    ? display(local.feedback)
+                    : display(ai.feedback)
+                evaluation = Evaluation(
+                    isCorrect: ai.isCorrect,
+                    feedback: feedbackText,
+                    heard: heard,
+                    gotParts: local.gotParts,
+                    missingParts: ai.isCorrect ? [] : missing,
+                    extraParts: ai.isCorrect ? [] : extra,
+                    usedAI: true
+                )
             }
         }
+
         guard !isGone, !Task.isCancelled, result == nil else {
             isChecking = false
             return
         }
         isChecking = false
-        finish(correct: local.isCorrect, spoken: true, detail: local.feedback, heard: heard, usedAI: false)
+        finish(evaluation, spoken: true)
     }
 
-    private func checkTypedMandarin() {
+    private func checkTypedAnswer() {
         guard result == nil else { return }
         let trimmed = typedAnswer.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        let match = PhraseAnswerChecker.checkMandarin(spoken: trimmed, phrase: phrase)
-        finish(correct: match.isCorrect, spoken: false, detail: match.feedback, heard: nil, usedAI: false)
+        let review: PhraseAnswerReview
+        if isMeaningQuestion {
+            review = PhraseAnswerChecker.reviewEnglish(spoken: trimmed, expected: phrase.english)
+        } else {
+            review = PhraseAnswerChecker.reviewMandarin(spoken: trimmed, phrase: phrase)
+        }
+        let evaluation = Evaluation(
+            isCorrect: review.isCorrect,
+            feedback: display(review.feedback),
+            heard: trimmed,
+            gotParts: review.gotParts,
+            missingParts: review.missingParts,
+            extraParts: review.extraParts,
+            usedAI: false
+        )
+        finish(evaluation, spoken: false)
     }
 
     // MARK: Submit and feedback
 
-    private func finish(correct: Bool, spoken: Bool, detail: String, heard: String?, usedAI: Bool) {
+    private func finish(_ evaluation: Evaluation, spoken: Bool) {
         guard result == nil, !isGone, !Task.isCancelled else { return }
-        result = Evaluation(isCorrect: correct, detail: detail, heard: heard, usedAI: usedAI)
-        onSubmit(correct, spoken)
+        result = evaluation
+        onSubmit(evaluation.isCorrect, spoken)
     }
 
     private func feedbackCard(_ result: Evaluation) -> some View {
-        VStack(alignment: .leading, spacing: Tokens.space3) {
+        let accentColor: Color = result.isCorrect
+            ? Tokens.success
+            : (result.isPartial ? Tokens.warning : Tokens.danger)
+        let title: String = result.isCorrect
+            ? "Correct"
+            : (result.isPartial ? "Partly right" : "Not quite")
+        let icon: String = result.isCorrect
+            ? "checkmark.circle.fill"
+            : (result.isPartial ? "circle.lefthalf.filled" : "xmark.circle.fill")
+
+        return VStack(alignment: .leading, spacing: Tokens.space3) {
             HStack(alignment: .top, spacing: Tokens.space2) {
-                Image(systemName: result.isCorrect ? "checkmark.circle.fill" : "xmark.circle.fill")
+                Image(systemName: icon)
                     .font(.title2)
-                    .foregroundStyle(result.isCorrect ? Tokens.success : Tokens.danger)
+                    .foregroundStyle(accentColor)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(result.isCorrect ? "Correct" : "Not quite")
+                    Text(title)
                         .font(.headline)
-                        .foregroundStyle(result.isCorrect ? Tokens.success : Tokens.danger)
-                    Text(result.detail)
+                        .foregroundStyle(accentColor)
+                    Text(result.feedback)
                         .font(.subheadline)
                         .foregroundStyle(Tokens.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                     if let heard = result.heard, !heard.isEmpty {
-                        Text("I heard: \(heardDisplay(heard))")
+                        Text("I heard: \(display(heard))")
                             .font(.caption)
                             .foregroundStyle(Tokens.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     if result.usedAI {
-                        Label("Checked by AI because the spoken answer was close.", systemImage: "sparkles")
+                        Label("Checked by AI for the full meaning and missing parts.", systemImage: "sparkles")
                             .font(.caption2)
                             .foregroundStyle(Tokens.textSecondary)
                     }
@@ -600,6 +648,10 @@ private struct PhraseQuestionCard: View {
 
             Divider()
 
+            partBreakdown(result)
+
+            Divider()
+
             VStack(alignment: .leading, spacing: 3) {
                 if showsHanzi {
                     Text(phrase.hanzi)
@@ -607,9 +659,13 @@ private struct PhraseQuestionCard: View {
                         .foregroundStyle(Tokens.textPrimary)
                 }
                 if !phrase.pinyin.isEmpty {
-                    TonePinyinText(pinyin: phrase.pinyin, font: .title3, showColors: toneColors)
+                    TonePinyinText(
+                        pinyin: phrase.pinyin,
+                        font: showsHanzi ? .title3 : .title2,
+                        showColors: toneColors
+                    )
                 }
-                Text(phrase.english)
+                Text(display(phrase.english))
                     .font(.subheadline)
                     .foregroundStyle(Tokens.textSecondary)
             }
@@ -637,19 +693,87 @@ private struct PhraseQuestionCard: View {
         }
         .padding(Tokens.space3)
         .background(
-            (result.isCorrect ? Tokens.success : Tokens.warning).opacity(0.10),
+            accentColor.opacity(0.10),
             in: RoundedRectangle(cornerRadius: Tokens.radiusSmall)
         )
     }
 
-    private func heardDisplay(_ heard: String) -> String {
-        guard !showsHanzi else { return heard }
-        let pinyin = heard.applyingTransform(.mandarinToLatin, reverse: false) ?? ""
-        return pinyin.isEmpty ? "…" : pinyin
+    private func partBreakdown(_ result: Evaluation) -> some View {
+        VStack(alignment: .leading, spacing: Tokens.space2) {
+            if result.isCorrect {
+                Label("You got every part.", systemImage: "checkmark.circle.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Tokens.success)
+            } else {
+                if !result.gotParts.isEmpty {
+                    partRow(
+                        title: "You got",
+                        text: joinedParts(result.gotParts),
+                        symbol: "checkmark.circle.fill",
+                        color: Tokens.success
+                    )
+                }
+                if !result.missingParts.isEmpty {
+                    partRow(
+                        title: "Still missing",
+                        text: joinedParts(result.missingParts),
+                        symbol: "circle.dashed",
+                        color: Tokens.warning
+                    )
+                }
+                if !result.extraParts.isEmpty {
+                    partRow(
+                        title: "Check this",
+                        text: joinedParts(result.extraParts),
+                        symbol: "exclamationmark.circle.fill",
+                        color: Tokens.danger
+                    )
+                }
+                if result.gotParts.isEmpty && result.missingParts.isEmpty && result.extraParts.isEmpty {
+                    Text("Listen to the full phrase once more, then try again.")
+                        .font(.caption)
+                        .foregroundStyle(Tokens.textSecondary)
+                }
+            }
+        }
+    }
+
+    private func partRow(title: String, text: String, symbol: String, color: Color) -> some View {
+        HStack(alignment: .top, spacing: Tokens.space2) {
+            Image(systemName: symbol)
+                .font(.caption)
+                .foregroundStyle(color)
+                .padding(.top, 2)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(Tokens.textSecondary)
+                Text(text)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Tokens.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func joinedParts(_ parts: [String]) -> String {
+        guard !parts.isEmpty else { return "" }
+        let allHanzi = parts.allSatisfy { TextClassifier.containsHanzi($0) }
+        let raw = allHanzi ? parts.joined() : parts.joined(separator: " ")
+        return display(raw)
+    }
+
+    private func display(_ text: String) -> String {
+        LearningDisplay.text(text, showsHanzi: showsHanzi)
     }
 
     private func playAudio() {
         environment.tts.stop()
         environment.tts.speak(phrase.hanzi, rate: 0.42)
+    }
+
+    private func playEnglishAudio() {
+        environment.tts.stop()
+        environment.tts.speak(phrase.english, rate: 0.46, language: "en-US")
     }
 }

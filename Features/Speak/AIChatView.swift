@@ -31,6 +31,10 @@ struct AIChatView: View {
     private var turnsUsed: Int { bubbles.filter { !$0.isUser }.count }
     private var turnLimit: Int { 20 }
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             scenarioBar
@@ -43,7 +47,7 @@ struct AIChatView: View {
                                 .id(bubble.id)
                         }
                         if isStreaming && !streamingText.isEmpty {
-                            Text(streamingText)
+                            Text(LearningDisplay.text(streamingText, showsHanzi: showsHanzi))
                                 .font(.body)
                                 .foregroundStyle(Tokens.textSecondary)
                                 .padding(Tokens.space3)
@@ -94,7 +98,7 @@ struct AIChatView: View {
         HStack(spacing: Tokens.space2) {
             Picker("Scenario", selection: $selectedRolePlayID) {
                 ForEach(rolePlays) { rolePlay in
-                    Text(rolePlay.title).tag(rolePlay.id)
+                    Text(LearningDisplay.text(rolePlay.title, showsHanzi: showsHanzi)).tag(rolePlay.id)
                 }
             }
             .tint(Tokens.accent)
@@ -135,17 +139,23 @@ struct AIChatView: View {
             if bubble.isUser { Spacer(minLength: 34) }
             VStack(alignment: .leading, spacing: 3) {
                 if let parsed = bubble.parsed {
-                    Text(parsed.replyHanzi)
-                        .font(.title3)
-                        .foregroundStyle(Tokens.textPrimary)
-                    let pinyin = parsed.replyHanzi.applyingTransform(.mandarinToLatin, reverse: false) ?? ""
-                    if !pinyin.isEmpty {
+                    let pinyin = LearningDisplay.pinyin(parsed.replyHanzi)
+                    if showsHanzi {
+                        Text(parsed.replyHanzi)
+                            .font(.title3)
+                            .foregroundStyle(Tokens.textPrimary)
+                        if !pinyin.isEmpty {
+                            Text(pinyin)
+                                .font(.caption)
+                                .foregroundStyle(Tokens.textSecondary)
+                        }
+                    } else {
                         Text(pinyin)
-                            .font(.caption)
-                            .foregroundStyle(Tokens.textSecondary)
+                            .font(.title3)
+                            .foregroundStyle(Tokens.textPrimary)
                     }
                     if !parsed.translationEN.isEmpty {
-                        Text(parsed.translationEN)
+                        Text(LearningDisplay.text(parsed.translationEN, showsHanzi: showsHanzi))
                             .font(.footnote)
                             .foregroundStyle(Tokens.textSecondary)
                     }
@@ -156,11 +166,11 @@ struct AIChatView: View {
                     }
                     ForEach(Array(parsed.corrections.enumerated()), id: \.offset) { _, correction in
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("\(correction.original) → \(correction.better)")
+                            Text("\(LearningDisplay.text(correction.original, showsHanzi: showsHanzi)) → \(LearningDisplay.text(correction.better, showsHanzi: showsHanzi))")
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(Tokens.warning)
                             if !correction.why.isEmpty {
-                                Text(correction.why)
+                                Text(LearningDisplay.text(correction.why, showsHanzi: showsHanzi))
                                     .font(.caption2)
                                     .foregroundStyle(Tokens.textSecondary)
                             }
@@ -175,7 +185,7 @@ struct AIChatView: View {
                     .buttonStyle(.borderless)
                     .tint(Tokens.accent)
                 } else {
-                    Text(bubble.text)
+                    Text(LearningDisplay.text(bubble.text, showsHanzi: showsHanzi))
                         .font(.body)
                         .foregroundStyle(Tokens.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -198,7 +208,7 @@ struct AIChatView: View {
                     .foregroundStyle(remaining == 0 ? Tokens.danger : Tokens.textSecondary)
             }
             HStack(spacing: Tokens.space2) {
-                TextField("Write in Chinese or English", text: $input, axis: .vertical)
+                TextField(showsHanzi ? "Write in Chinese or English" : "Write in pinyin or English", text: $input, axis: .vertical)
                     .lineLimit(1...4)
                     .textFieldStyle(.roundedBorder)
                     .disabled(isStreaming)

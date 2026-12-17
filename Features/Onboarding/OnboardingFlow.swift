@@ -296,7 +296,7 @@ struct OnboardingFlow: View {
                     .foregroundStyle(Tokens.textSecondary)
 
                 SectionCard {
-                    Text(item.prompt)
+                    Text(LearningDisplay.text(item.prompt, showsHanzi: learningMode == .full))
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(Tokens.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -306,7 +306,7 @@ struct OnboardingFlow: View {
                             answerPlacement(item: item, index: index)
                         } label: {
                             HStack {
-                                Text(option)
+                                Text(LearningDisplay.text(option, showsHanzi: learningMode == .full))
                                     .foregroundStyle(Tokens.textPrimary)
                                 Spacer()
                             }

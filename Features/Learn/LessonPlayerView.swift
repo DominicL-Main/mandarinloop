@@ -12,6 +12,10 @@ struct LessonPlayerView: View {
     @State private var bestScore = 0.0
     @State private var loaded = false
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         Group {
             if completed {
@@ -31,7 +35,7 @@ struct LessonPlayerView: View {
             }
         }
         .screenBackground()
-        .navigationTitle(lesson.title)
+        .navigationTitle(LearningDisplay.text(lesson.title, showsHanzi: showsHanzi))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -98,7 +102,7 @@ struct LessonPlayerView: View {
             Text("Lesson complete")
                 .font(.title.weight(.bold))
                 .foregroundStyle(Tokens.textPrimary)
-            Text("\(lesson.title) · best score \(Int(bestScore.rounded()))%")
+            Text("\(LearningDisplay.text(lesson.title, showsHanzi: showsHanzi)) · best score \(Int(bestScore.rounded()))%")
                 .font(.body)
                 .foregroundStyle(Tokens.textSecondary)
             Text("The new words from this lesson are saved in your word deck. Come back tomorrow for the next step.")
@@ -203,6 +207,7 @@ private struct WatchLessonStep: View {
     @Environment(AppEnvironment.self) private var environment
 
     private var clip: Clip? { environment.content.clip(id: step.clipID) }
+    private var showsHanzi: Bool { environment.preferences.value.learningMode == .full }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Tokens.space4) {
@@ -211,18 +216,26 @@ private struct WatchLessonStep: View {
                 .foregroundStyle(Tokens.textPrimary)
             if let clip = clip {
                 SectionCard {
-                    Text(clip.title)
+                    Text(LearningDisplay.text(clip.title, showsHanzi: showsHanzi))
                         .font(.headline)
                         .foregroundStyle(Tokens.textPrimary)
                     ForEach(clip.lines) { line in
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(environment.preferences.value.charset == .traditional ? line.hanziTrad : line.hanzi)
-                                .font(.title3)
-                                .foregroundStyle(Tokens.textPrimary)
-                            Text(line.pinyin)
-                                .font(.subheadline)
-                                .foregroundStyle(Tokens.textSecondary)
-                            Text(line.en)
+                            if showsHanzi {
+                                Text(environment.preferences.value.charset == .traditional ? line.hanziTrad : line.hanzi)
+                                    .font(.title3)
+                                    .foregroundStyle(Tokens.textPrimary)
+                                Text(line.pinyin)
+                                    .font(.subheadline)
+                                    .foregroundStyle(Tokens.textSecondary)
+                            } else {
+                                TonePinyinText(
+                                    pinyin: line.pinyin,
+                                    font: .title3,
+                                    showColors: environment.preferences.value.toneColors
+                                )
+                            }
+                            Text(LearningDisplay.text(line.en, showsHanzi: showsHanzi))
                                 .font(.caption)
                                 .foregroundStyle(Tokens.textSecondary)
                         }
@@ -254,36 +267,42 @@ private struct ChunkLessonStep: View {
     @Environment(AppEnvironment.self) private var environment
 
     private var chunk: [String: JSONValue] { step.payload["chunk"]?.objectValue ?? [:] }
+    private var showsHanzi: Bool { environment.preferences.value.learningMode == .full }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Tokens.space4) {
+        let hanzi = chunk["hanzi"]?.stringValue ?? "你好"
+        let pinyin = chunk["pinyin"]?.stringValue ?? "nǐ hǎo"
+        let note = chunk["note"]?.stringValue ?? ""
+        let visibleNote = LearningDisplay.text(note, showsHanzi: showsHanzi)
+        return VStack(alignment: .leading, spacing: Tokens.space4) {
             Text("A useful chunk")
                 .font(.title2.weight(.bold))
                 .foregroundStyle(Tokens.textPrimary)
             SectionCard {
-                Text(chunk["hanzi"]?.stringValue ?? "你好")
-                    .font(.system(size: 48, weight: .medium))
-                    .foregroundStyle(Tokens.textPrimary)
-                    .frame(maxWidth: .infinity, alignment: .center)
+                if showsHanzi {
+                    Text(hanzi)
+                        .font(.system(size: 48, weight: .medium))
+                        .foregroundStyle(Tokens.textPrimary)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                }
                 TonePinyinText(
-                    pinyin: chunk["pinyin"]?.stringValue ?? "nǐ hǎo",
-                    font: .title2,
+                    pinyin: pinyin,
+                    font: showsHanzi ? .title2 : .system(size: 38, weight: .medium),
                     showColors: environment.preferences.value.toneColors,
                     alignment: .center
                 )
                 .frame(maxWidth: .infinity, alignment: .center)
-                Text(chunk["en"]?.stringValue ?? "hello")
+                Text(LearningDisplay.text(chunk["en"]?.stringValue ?? "hello", showsHanzi: showsHanzi))
                     .font(.body)
                     .foregroundStyle(Tokens.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .center)
-                if let note = chunk["note"]?.stringValue, !note.isEmpty {
-                    Text(note)
+                if !visibleNote.isEmpty {
+                    Text(visibleNote)
                         .font(.footnote)
                         .foregroundStyle(Tokens.textSecondary)
                 }
                 Button {
-                    let text = chunk["hanzi"]?.stringValue ?? "你好"
-                    environment.tts.speak(text, rate: 0.42)
+                    environment.tts.speak(hanzi, rate: 0.42)
                 } label: {
                     Label("Hear it", systemImage: "speaker.wave.2")
                 }
@@ -311,6 +330,7 @@ private struct ListenMatchStep: View {
         (step.payload["options"]?.arrayValue ?? []).compactMap(\.stringValue)
     }
     private var answer: Int { step.payload["answer"]?.intValue ?? 0 }
+    private var showsHanzi: Bool { environment.preferences.value.learningMode == .full }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Tokens.space4) {
@@ -334,7 +354,7 @@ private struct ListenMatchStep: View {
                     if index == answer { Haptics.success() } else { Haptics.warning() }
                 } label: {
                     HStack {
-                        Text(option).foregroundStyle(Tokens.textPrimary)
+                        Text(LearningDisplay.text(option, showsHanzi: showsHanzi)).foregroundStyle(Tokens.textPrimary)
                         Spacer()
                         if selected == index {
                             Image(systemName: index == answer ? "checkmark.circle.fill" : "xmark.circle.fill")
@@ -377,6 +397,8 @@ private struct ToneDiscrimStep: View {
     @State private var selected: Int?
     @State private var revealed = false
 
+    private var showsHanzi: Bool { environment.preferences.value.learningMode == .full }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Tokens.space4) {
             Text("Hear the tone")
@@ -404,10 +426,13 @@ private struct ToneDiscrimStep: View {
                         if index == 0 { Haptics.success() } else { Haptics.warning() }
                     } label: {
                         HStack {
-                            Text(item.hanzi)
-                                .font(.title3)
-                                .foregroundStyle(Tokens.textPrimary)
+                            if showsHanzi {
+                                Text(item.hanzi)
+                                    .font(.title3)
+                                    .foregroundStyle(Tokens.textPrimary)
+                            }
                             Text(item.pinyin)
+                                .font(showsHanzi ? .body : .title3.weight(.medium))
                                 .foregroundStyle(ToneColors.color(forPinyin: item.pinyin))
                             Spacer()
                             if selected == index {
@@ -455,6 +480,7 @@ private struct SpeakRepeatStep: View {
 
     private var text: String { step.payload["text"]?.stringValue ?? "你好" }
     private var pinyin: String { step.payload["pinyin"]?.stringValue ?? "" }
+    private var showsHanzi: Bool { environment.preferences.value.learningMode == .full }
 
     private var targetPhrase: StudyPhrase {
         StudyPhrase(id: "learn", hanzi: text, pinyin: pinyin, english: "")
@@ -472,11 +498,17 @@ private struct SpeakRepeatStep: View {
                 .font(.title2.weight(.bold))
                 .foregroundStyle(Tokens.textPrimary)
             SectionCard {
-                Text(text)
-                    .font(.system(size: 48, weight: .medium))
-                    .foregroundStyle(Tokens.textPrimary)
+                if showsHanzi {
+                    Text(text)
+                        .font(.system(size: 48, weight: .medium))
+                        .foregroundStyle(Tokens.textPrimary)
+                }
                 if !pinyin.isEmpty {
-                    TonePinyinText(pinyin: pinyin, font: .title3, showColors: environment.preferences.value.toneColors)
+                    TonePinyinText(
+                        pinyin: pinyin,
+                        font: showsHanzi ? .title3 : .system(size: 34, weight: .medium),
+                        showColors: environment.preferences.value.toneColors
+                    )
                 }
                 Button {
                     environment.tts.speak(text, rate: 0.4)
@@ -507,12 +539,14 @@ private struct SpeakRepeatStep: View {
                 ErrorBanner(message: status)
             }
             if let transcript = transcript, !transcript.isEmpty {
-                Text("I heard: \(transcript)")
+                Text("I heard: \(LearningDisplay.text(transcript, showsHanzi: showsHanzi))")
                     .font(.body)
                     .foregroundStyle(Tokens.textPrimary)
             }
             if let speechMatch = speechMatch {
-                Text(speechMatch.isCorrect ? "That matches the target." : speechMatch.feedback)
+                Text(speechMatch.isCorrect
+                     ? "That matches the target."
+                     : LearningDisplay.text(speechMatch.feedback, showsHanzi: showsHanzi))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(speechMatch.isCorrect ? Tokens.success : Tokens.warning)
                     .fixedSize(horizontal: false, vertical: true)
@@ -523,7 +557,9 @@ private struct SpeakRepeatStep: View {
                 .textInputAutocapitalization(.never)
 
             if let typedMatch = typedMatch {
-                Text(typedMatch.isCorrect ? "That matches the target." : typedMatch.feedback)
+                Text(typedMatch.isCorrect
+                     ? "That matches the target."
+                     : LearningDisplay.text(typedMatch.feedback, showsHanzi: showsHanzi))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(typedMatch.isCorrect ? Tokens.success : Tokens.warning)
                     .fixedSize(horizontal: false, vertical: true)
@@ -561,7 +597,11 @@ private struct SpeakRepeatStep: View {
             transcript = recognized
             let local = PhraseAnswerChecker.checkMandarin(spoken: recognized, phrase: targetPhrase)
             if !local.isCorrect && local.similarity >= 0.35 && environment.aiConfigured,
-               let ai = await environment.gradePhraseSpeech(phrase: targetPhrase, transcript: recognized) {
+               let ai = await environment.gradePhraseSpeech(
+                    phrase: targetPhrase,
+                    transcript: recognized,
+                    showsHanzi: showsHanzi
+               ) {
                 let feedback = ai.feedback.isEmpty
                     ? (ai.isCorrect ? "AI check accepted that answer." : local.feedback)
                     : ai.feedback
@@ -579,8 +619,19 @@ private struct BuildSentenceStep: View {
     let step: LessonStep
     let onContinue: () -> Void
 
+    @Environment(AppEnvironment.self) private var environment
     @State private var selected: [Int] = []
     @State private var checked = false
+
+    private var showsHanzi: Bool { environment.preferences.value.learningMode == .full }
+
+    private func displayTile(_ tile: String) -> String {
+        guard !showsHanzi else { return tile }
+        if let lemma = environment.content.lemmas.first(where: { $0.hanzi == tile }) {
+            return lemma.pinyin
+        }
+        return LearningDisplay.pinyin(tile)
+    }
 
     private var tiles: [String] {
         (step.payload["tiles"]?.arrayValue ?? []).compactMap(\.stringValue)
@@ -607,7 +658,7 @@ private struct BuildSentenceStep: View {
                         selected.remove(at: index)
                         checked = false
                     } label: {
-                        Text(tiles.indices.contains(tileIndex) ? tiles[tileIndex] : "")
+                        Text(tiles.indices.contains(tileIndex) ? displayTile(tiles[tileIndex]) : "")
                             .font(.title3)
                             .padding(.horizontal, Tokens.space3)
                             .padding(.vertical, Tokens.space2)
@@ -629,7 +680,7 @@ private struct BuildSentenceStep: View {
                         selected.append(index)
                         checked = false
                     } label: {
-                        Text(tile)
+                        Text(displayTile(tile))
                             .font(.title3)
                             .padding(.horizontal, Tokens.space3)
                             .padding(.vertical, Tokens.space2)
@@ -675,13 +726,17 @@ private struct RecapStep: View {
 
     @Environment(AppEnvironment.self) private var environment
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Tokens.space4) {
             Text("Recap")
                 .font(.title2.weight(.bold))
                 .foregroundStyle(Tokens.textPrimary)
             SectionCard {
-                Label("You finished \(lesson.title).", systemImage: "checkmark.circle.fill")
+                Label("You finished \(LearningDisplay.text(lesson.title, showsHanzi: showsHanzi)).", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(Tokens.textPrimary)
                 Text("The words from this lesson are saved in your word deck.")
                     .font(.footnote)

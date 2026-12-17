@@ -22,11 +22,15 @@ struct RolePlayPlayerView: View {
         session.turns.filter { $0.speaker == "npc" }
     }
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Tokens.space3) {
-                    Text("You are practising: \(rolePlay.title)")
+                    Text("You are practising: \(LearningDisplay.text(rolePlay.title, showsHanzi: showsHanzi))")
                         .font(.caption)
                         .foregroundStyle(Tokens.textSecondary)
 
@@ -38,7 +42,7 @@ struct RolePlayPlayerView: View {
                         HStack(alignment: .top, spacing: Tokens.space2) {
                             Image(systemName: "lightbulb")
                                 .foregroundStyle(Tokens.warning)
-                            Text(hint)
+                            Text(LearningDisplay.text(hint, showsHanzi: showsHanzi))
                                 .font(.footnote)
                                 .foregroundStyle(Tokens.textPrimary)
                         }
@@ -74,7 +78,7 @@ struct RolePlayPlayerView: View {
             }
         }
         .screenBackground()
-        .navigationTitle(rolePlay.title)
+        .navigationTitle(LearningDisplay.text(rolePlay.title, showsHanzi: showsHanzi))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: startIfNeeded)
         .onDisappear { environment.tts.stop() }
@@ -84,16 +88,18 @@ struct RolePlayPlayerView: View {
         HStack {
             if turn.speaker == "you" { Spacer(minLength: 30) }
             VStack(alignment: .leading, spacing: 3) {
-                Text(turn.text)
+                Text(showsHanzi
+                     ? turn.text
+                     : (turn.pinyin.isEmpty ? LearningDisplay.pinyin(turn.text) : turn.pinyin))
                     .font(.title3)
                     .foregroundStyle(Tokens.textPrimary)
-                if !turn.pinyin.isEmpty {
+                if showsHanzi && !turn.pinyin.isEmpty {
                     Text(turn.pinyin)
                         .font(.caption)
                         .foregroundStyle(Tokens.textSecondary)
                 }
                 if !turn.en.isEmpty {
-                    Text(turn.en)
+                    Text(LearningDisplay.text(turn.en, showsHanzi: showsHanzi))
                         .font(.caption)
                         .foregroundStyle(Tokens.textSecondary)
                 }
@@ -123,7 +129,7 @@ struct RolePlayPlayerView: View {
                 ErrorBanner(message: errorMessage)
             }
             HStack(spacing: Tokens.space2) {
-                TextField("Type your answer in Chinese", text: $input)
+                TextField(showsHanzi ? "Type your answer in Chinese" : "Type your answer", text: $input)
                     .textFieldStyle(.roundedBorder)
                     .textInputAutocapitalization(.never)
                     .onSubmit { submit() }
@@ -158,7 +164,9 @@ struct RolePlayPlayerView: View {
                     .foregroundStyle(Tokens.textSecondary)
                 }
                 Spacer()
-                Text("Typed or spoken answers both work.")
+                Text(showsHanzi
+                     ? "Typed or spoken answers both work."
+                     : "Speak your answer. Typing Chinese characters also works.")
                     .font(.caption2)
                     .foregroundStyle(Tokens.textSecondary)
             }

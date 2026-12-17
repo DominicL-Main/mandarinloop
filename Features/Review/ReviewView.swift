@@ -118,7 +118,7 @@ struct ReviewView: View {
             Text("Listen. Understand. Speak.")
                 .font(.title2.weight(.bold))
                 .foregroundStyle(Tokens.textPrimary)
-            Text("Hear a phrase and choose or type its English meaning. Then see English and say the phrase in Mandarin. Phrases come back in new ways until they stick, and old ones return to keep your mastery.")
+            Text("Hear a phrase and say its English meaning out loud. Then hear English and say the phrase in Mandarin. Answer by speaking out loud. If you only know part of it, tap done early and see the parts you missed or got wrong. A typed fallback is there if the microphone is unavailable. Phrases come back in new ways until they stick, and old ones return to keep your mastery.")
                 .font(.subheadline)
                 .foregroundStyle(Tokens.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -250,7 +250,7 @@ struct ReviewView: View {
                 modeRow(mode)
             }
 
-            Text("Mixed is the full workout: audio to meaning, then English to spoken Mandarin. Focus modes drill one direction.")
+            Text("Mixed is the full workout: hear Mandarin and say the meaning, then hear English and say it in Mandarin. Focus modes drill one direction. Every answer is spoken out loud, with a typed fallback if needed.")
                 .font(.caption)
                 .foregroundStyle(Tokens.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -259,8 +259,8 @@ struct ReviewView: View {
                 Image(systemName: environment.aiConfigured ? "sparkles" : "lock.shield")
                     .foregroundStyle(Tokens.accent)
                 Text(environment.aiConfigured
-                     ? "Speech recognition runs on this device. Your AI key is on, so close spoken answers also get a quick AI check. Audio never leaves the device."
-                     : "Speech recognition runs on this device. Add your own AI key in Settings → AI if you want extra checks on close spoken answers.")
+                     ? "Speech recognition runs on this device, and every answer gets a breakdown of what you got, missed, or said wrong. Your AI key adds a second opinion on partial or close answers. Audio never leaves the device."
+                     : "Speech recognition runs on this device, and every answer gets a breakdown of what you got, missed, or said wrong. Add your own AI key in Settings → AI for a second opinion on partial or close answers.")
                     .font(.caption2)
                     .foregroundStyle(Tokens.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -333,7 +333,7 @@ struct ReviewView: View {
                     .foregroundStyle(Tokens.warning)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
-                Text("A session has 20 questions. It starts with a couple of phrases, repeats missed ones, adds new phrases slowly as you master them, and brings mastered phrases back for keep-up.")
+                Text("A session has 20 questions. Speak every answer out loud. It starts with a couple of phrases, repeats missed ones, adds new phrases slowly as you master them, and brings mastered phrases back for keep-up.")
                     .font(.caption2)
                     .foregroundStyle(Tokens.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -436,7 +436,7 @@ struct ReviewView: View {
                     VStack(alignment: .leading, spacing: 5) {
                         HStack(alignment: .top, spacing: Tokens.space2) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(phrase.english)
+                                Text(LearningDisplay.text(phrase.english, showsHanzi: showsHanzi))
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(Tokens.textPrimary)
                                     .fixedSize(horizontal: false, vertical: true)

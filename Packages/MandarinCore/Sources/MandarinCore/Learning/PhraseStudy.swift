@@ -47,16 +47,16 @@ public enum PhrasePracticeMode: String, Codable, Hashable, CaseIterable, Sendabl
     public var title: String {
         switch self {
         case .mixed: return "Listen + speak"
-        case .listen: return "Listen → meaning"
-        case .speak: return "English → Mandarin"
+        case .listen: return "Listen → speak meaning"
+        case .speak: return "English → speak Mandarin"
         }
     }
 
     public var subtitle: String {
         switch self {
-        case .mixed: return "Hear Mandarin and choose the meaning, then say it back."
-        case .listen: return "Hear Mandarin and choose or type the English meaning."
-        case .speak: return "See English and say the phrase in Mandarin."
+        case .mixed: return "Hear Mandarin and say the meaning, then hear English and say it in Mandarin."
+        case .listen: return "Hear Mandarin and say the English meaning out loud."
+        case .speak: return "Hear English and say the phrase in Mandarin out loud."
         }
     }
 }
@@ -98,16 +98,18 @@ public enum PhraseSkill: String, Codable, Hashable, Sendable {
 }
 
 public enum PhraseQuestionKind: String, Codable, Hashable, Sendable {
-    /// Hear Mandarin, choose the English meaning.
+    /// Legacy kinds kept so saved progress still decodes. New sessions never
+    /// create them.
     case listenChoice
-    /// Hear Mandarin, type the English meaning.
     case listenType
+    /// Hear Mandarin, say the English meaning.
+    case listenSpeak
     /// See English, say the Mandarin phrase.
     case produceSpeak
 
     public var skill: PhraseSkill {
         switch self {
-        case .listenChoice, .listenType: return .meaning
+        case .listenChoice, .listenType, .listenSpeak: return .meaning
         case .produceSpeak: return .production
         }
     }
@@ -116,6 +118,7 @@ public enum PhraseQuestionKind: String, Codable, Hashable, Sendable {
         switch self {
         case .listenChoice: return "Listen and choose the meaning"
         case .listenType: return "Listen and type the meaning"
+        case .listenSpeak: return "Listen and say the meaning"
         case .produceSpeak: return "Say it in Mandarin"
         }
     }
@@ -282,6 +285,37 @@ public struct PhraseSpeechMatch: Equatable, Sendable {
     }
 }
 
+/// A spoken answer broken into the parts the learner got, missed, or added.
+/// The part strings stay in the target language so the UI can show Hanzi in
+/// full mode and pinyin or English when characters are hidden.
+public struct PhraseAnswerReview: Equatable, Sendable {
+    public var isCorrect: Bool
+    public var similarity: Double
+    public var feedback: String
+    public var heard: String
+    public var gotParts: [String]
+    public var missingParts: [String]
+    public var extraParts: [String]
+
+    public init(
+        isCorrect: Bool,
+        similarity: Double,
+        feedback: String,
+        heard: String,
+        gotParts: [String] = [],
+        missingParts: [String] = [],
+        extraParts: [String] = []
+    ) {
+        self.isCorrect = isCorrect
+        self.similarity = similarity
+        self.feedback = feedback
+        self.heard = heard
+        self.gotParts = gotParts
+        self.missingParts = missingParts
+        self.extraParts = extraParts
+    }
+}
+
 /// Offline answer checks. English typing tolerates small wording differences.
 /// Mandarin speech uses character similarity for a Hanzi transcript and
 /// toneless pinyin similarity for typed pinyin or Latin transcripts.
@@ -359,6 +393,157 @@ public enum PhraseAnswerChecker {
         return similarity(answer, target) >= 0.88
     }
 
+    /// Breaks an English spoken answer into target words the learner got,
+    /// target words still missing, and extra words they said instead.
+    public static func reviewEnglish(spoken: String, expected: String) -> PhraseAnswerReview {
+        let trimmed = spoken.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            let targetWords = normalizedWords(expected, droppingStopWords: true)
+            return PhraseAnswerReview(
+                isCorrect: false,
+                similarity: 0,
+                feedback: "I did not hear anything. Tap the microphone and try again.",
+                heard: trimmed,
+                missingParts: targetWords
+            )
+        }
+        let correct = checkEnglish(trimmed, expected: expected)
+        let answerNormalized = normalizeEnglish(trimmed)
+        let targetNormalized = normalizeEnglish(expected)
+        let score = similarity(answerNormalized, targetNormalized)
+        let targetWords = normalizedWords(expected, droppingStopWords: true)
+        let answerWords = normalizedWords(trimmed, droppingStopWords: true)
+        var remaining = answerWords
+        var got: [String] = []
+        var missing: [String] = []
+        for word in targetWords {
+            if let index = remaining.firstIndex(of: word) {
+                got.append(word)
+                remaining.remove(at: index)
+            } else {
+                missing.append(word)
+            }
+        }
+        if correct {
+            got = targetWords
+            missing = []
+            remaining = []
+        }
+        let feedback: String
+        if correct {
+            feedback = "That matches."
+        } else if !missing.isEmpty {
+            feedback = "Some parts are missing or different."
+        } else {
+            feedback = "That is not the phrase yet."
+        }
+        return PhraseAnswerReview(
+            isCorrect: correct,
+            similarity: score,
+            feedback: feedback,
+            heard: trimmed,
+            gotParts: got,
+            missingParts: missing,
+            extraParts: remaining
+        )
+    }
+
+    /// Breaks a Mandarin spoken answer into pinyin words or Hanzi characters
+    /// the learner got, missed, or added.
+    public static func reviewMandarin(spoken: String, phrase: StudyPhrase) -> PhraseAnswerReview {
+        let trimmed = spoken.trimmingCharacters(in: .whitespacesAndNewlines)
+        let match = checkMandarin(spoken: trimmed, phrase: phrase)
+        let hasHanzi = TextClassifier.containsHanzi(trimmed)
+        var targetUnits: [String] = []
+        var heardUnits: [String] = []
+        if hasHanzi {
+            targetUnits = normalizeChinese(phrase.hanzi).map { String($0) }
+            heardUnits = normalizeChinese(trimmed).map { String($0) }
+        } else {
+            targetUnits = pinyinUnits(phrase.pinyin)
+        }
+
+        var got: [String] = []
+        var missing: [String] = []
+        var extra: [String] = []
+
+        if trimmed.isEmpty {
+            missing = targetUnits
+        } else if hasHanzi {
+            var remaining = heardUnits
+            for unit in targetUnits {
+                if let index = remaining.firstIndex(of: unit) {
+                    got.append(unit)
+                    remaining.remove(at: index)
+                } else {
+                    missing.append(unit)
+                }
+            }
+            extra = remaining
+        } else if !targetUnits.isEmpty {
+            let heardPlain = PinyinFormatter.plain(trimmed)
+            var searchStart = heardPlain.startIndex
+            var leftover = ""
+            for unit in targetUnits {
+                let plainUnit = PinyinFormatter.plain(unit)
+                guard !plainUnit.isEmpty else { continue }
+                if let range = heardPlain.range(of: plainUnit, range: searchStart..<heardPlain.endIndex) {
+                    if searchStart < range.lowerBound {
+                        leftover += String(heardPlain[searchStart..<range.lowerBound])
+                    }
+                    got.append(unit)
+                    searchStart = range.upperBound
+                } else {
+                    missing.append(unit)
+                }
+            }
+            if searchStart < heardPlain.endIndex {
+                leftover += String(heardPlain[searchStart...])
+            }
+            if !leftover.isEmpty {
+                extra = [leftover]
+            }
+        }
+
+        if match.isCorrect {
+            got = targetUnits
+            missing = []
+            extra = []
+        }
+
+        let feedback: String
+        if match.isCorrect {
+            feedback = match.feedback
+        } else if !missing.isEmpty || !extra.isEmpty {
+            feedback = "Some parts are missing or different."
+        } else {
+            feedback = match.feedback
+        }
+        return PhraseAnswerReview(
+            isCorrect: match.isCorrect,
+            similarity: match.similarity,
+            feedback: feedback,
+            heard: trimmed,
+            gotParts: got,
+            missingParts: missing,
+            extraParts: extra
+        )
+    }
+
+    private static func normalizedWords(_ text: String, droppingStopWords: Bool) -> [String] {
+        let all = normalizeEnglish(text).split(separator: " ").map(String.init)
+        guard droppingStopWords else { return all }
+        let content = all.filter { !englishStopWords.contains($0) }
+        return content.isEmpty ? all : content
+    }
+
+    private static func pinyinUnits(_ pinyin: String) -> [String] {
+        pinyin
+            .split(whereSeparator: { $0 == " " || $0 == "'" || $0 == "-" })
+            .map(String.init)
+            .filter { !$0.isEmpty }
+    }
+
     public static func checkMandarin(spoken: String, phrase: StudyPhrase) -> PhraseSpeechMatch {
         let trimmed = spoken.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
@@ -420,7 +605,6 @@ public struct PhraseQuestion: Equatable, Identifiable, Sendable {
     public var id: Int
     public var phrase: StudyPhrase
     public var kind: PhraseQuestionKind
-    public var options: [String]
     /// True when the phrase is already at mastery and is back for keep-up.
     public var isMaintenance: Bool
 
@@ -428,13 +612,11 @@ public struct PhraseQuestion: Equatable, Identifiable, Sendable {
         id: Int,
         phrase: StudyPhrase,
         kind: PhraseQuestionKind,
-        options: [String] = [],
         isMaintenance: Bool = false
     ) {
         self.id = id
         self.phrase = phrase
         self.kind = kind
-        self.options = options
         self.isMaintenance = isMaintenance
     }
 }
@@ -493,7 +675,6 @@ public struct PhraseQuizSession: Sendable {
     private var pendingNew: [StudyPhrase] = []
     private var newPhraseIDs: Set<String> = []
     private var newBudget: Int
-    private var rng: SeededRandom
     private var revisitQueue: [Revisit] = []
     private var servedCounts: [String: Int] = [:]
     private var lastAskedAt: [String: Int] = [:]
@@ -518,7 +699,6 @@ public struct PhraseQuizSession: Sendable {
         self.states = states
         self.phraseByID = Dictionary(uniqueKeysWithValues: unique.map { ($0.id, $0) })
         self.newBudget = configuration.newPhrasesPerSession
-        self.rng = SeededRandom(seed: seed)
         self.pendingNew = unique.filter { states[$0.id] == nil }
 
         seedActivePool(now: now)
@@ -745,18 +925,6 @@ public struct PhraseQuizSession: Sendable {
     private mutating func makeQuestion(for phrase: StudyPhrase) -> PhraseQuestion {
         let state = states[phrase.id] ?? PhraseMasteryState(phraseID: phrase.id)
         let kind = questionKind(for: state)
-        var options: [String] = []
-        if kind == .listenChoice {
-            var seen = Set<String>([phrase.english])
-            var pool: [String] = []
-            for candidate in candidates where seen.insert(candidate.english).inserted {
-                pool.append(candidate.english)
-            }
-            pool.shuffle(using: &rng)
-            options = Array(pool.prefix(3))
-            options.append(phrase.english)
-            options.shuffle(using: &rng)
-        }
 
         questionSerial += 1
         servedCounts[phrase.id, default: 0] += 1
@@ -765,7 +933,6 @@ public struct PhraseQuizSession: Sendable {
             id: questionSerial,
             phrase: phrase,
             kind: kind,
-            options: options,
             isMaintenance: state.isMastered(for: configuration.practiceMode)
         )
     }
@@ -773,26 +940,26 @@ public struct PhraseQuizSession: Sendable {
     private func questionKind(for state: PhraseMasteryState) -> PhraseQuestionKind {
         switch configuration.practiceMode {
         case .listen:
-            return state.meaningMastery < 2 ? .listenChoice : .listenType
+            return .listenSpeak
         case .speak:
             return .produceSpeak
         case .mixed:
             if state.meaningMastery < state.productionMastery {
-                return state.meaningMastery < 2 ? .listenChoice : .listenType
+                return .listenSpeak
             }
             if state.productionMastery < state.meaningMastery {
                 return .produceSpeak
             }
             if state.meaningMastery == 0 {
-                return .listenChoice
+                return .listenSpeak
             }
             if state.lastQuestionKind == .produceSpeak {
-                return state.meaningMastery < 2 ? .listenChoice : .listenType
+                return .listenSpeak
             }
-            if state.lastQuestionKind == .listenChoice || state.lastQuestionKind == .listenType {
+            if state.lastQuestionKind == .listenSpeak || state.lastQuestionKind == .listenChoice || state.lastQuestionKind == .listenType {
                 return .produceSpeak
             }
-            return state.meaningMastery < 2 ? .listenChoice : .listenType
+            return .listenSpeak
         }
     }
 
@@ -829,37 +996,86 @@ public struct PhraseQuizSession: Sendable {
 
 // MARK: - Optional AI check for close spoken answers
 
+public enum PhraseAnswerDirection: String, Equatable, Sendable {
+    /// Hear Mandarin, answer with the English meaning.
+    case listenEnglish
+    /// See or hear English, answer in Mandarin.
+    case speakMandarin
+}
+
 public struct PhraseAIGrade: Equatable, Sendable {
     public var isCorrect: Bool
     public var feedback: String
+    public var missingParts: [String]
+    public var extraParts: [String]
 
-    public init(isCorrect: Bool, feedback: String = "") {
+    public init(
+        isCorrect: Bool,
+        feedback: String = "",
+        missingParts: [String] = [],
+        extraParts: [String] = []
+    ) {
         self.isCorrect = isCorrect
         self.feedback = feedback
+        self.missingParts = missingParts
+        self.extraParts = extraParts
     }
 }
 
-/// Builds and parses the optional AI check used only when on-device speech
-/// recognition hears something close to the target. Audio never leaves the
-/// device: only the recognized text and the target phrase are sent.
+/// Builds and parses the optional AI check for spoken review answers. Audio
+/// never leaves the device: only the recognized text and the target phrase are
+/// sent. The AI can also name the parts the learner missed or got wrong.
 public enum PhraseAIGrader {
     public static func request(phrase: StudyPhrase, transcript: String) -> ChatRequest {
-        let system = """
-        You are a strict but fair Mandarin speaking coach.
-        The learner saw an English meaning and said a Mandarin phrase. Speech recognition turned the audio into the transcript below.
-        Target Mandarin: \(phrase.hanzi)
-        Target pinyin: \(phrase.pinyin)
-        Expected English meaning: \(phrase.english)
-        Speech recognition transcript: \(transcript)
+        request(phrase: phrase, transcript: transcript, direction: .speakMandarin, showsHanzi: true)
+    }
 
-        Accept the answer if it means the same thing as the target and the differences are only small speech-recognition slips that keep the same words. Reject a different meaning, missing key words, or an unrelated phrase.
-        Output ONLY valid JSON, no markdown, exactly this shape:
-        {"correct":true,"feedback":"one short sentence in English, at most 12 words"}
-        """
+    public static func request(
+        phrase: StudyPhrase,
+        transcript: String,
+        direction: PhraseAnswerDirection,
+        showsHanzi: Bool
+    ) -> ChatRequest {
+        let system: String
+        switch direction {
+        case .listenEnglish:
+            system = """
+            You are a strict but fair Mandarin listening coach.
+            The learner heard a Mandarin phrase and answered with its English meaning. Speech recognition turned the audio into the transcript below.
+            Target Mandarin: \(phrase.hanzi)
+            Target pinyin: \(phrase.pinyin)
+            Expected English meaning: \(phrase.english)
+            Speech recognition transcript: \(transcript)
+
+            The learner must give the full English meaning. A partial answer is not correct. Accept small wording differences that keep the same meaning, and accept close speech-recognition slips. Reject a different meaning, missing key ideas, or an unrelated answer.
+            List missing key English words or ideas in "missing". List extra or wrong English words in "wrong". Keep both lists short (one to four items).
+            Write feedback in English. Never use Chinese characters in your answer.
+            Output ONLY valid JSON, no markdown, exactly this shape:
+            {"correct":false,"feedback":"one short sentence in English, at most 14 words","missing":["key idea"],"wrong":["wrong word"]}
+            """
+        case .speakMandarin:
+            let scriptRule = showsHanzi
+                ? "List missing parts in pinyin or Hanzi. List extra or wrong parts in pinyin or Hanzi."
+                : "Never use Chinese characters. List missing parts in pinyin with tone marks. List extra or wrong parts in pinyin with tone marks."
+            system = """
+            You are a strict but fair Mandarin speaking coach.
+            The learner saw or heard an English meaning and said a Mandarin phrase. Speech recognition turned the audio into the transcript below.
+            Target Mandarin: \(phrase.hanzi)
+            Target pinyin: \(phrase.pinyin)
+            Expected English meaning: \(phrase.english)
+            Speech recognition transcript: \(transcript)
+
+            The learner must say the full Mandarin phrase. A partial answer is not correct. Accept small speech-recognition slips that keep the same words. Reject a different meaning, missing key words, or an unrelated phrase.
+            \(scriptRule)
+            Write feedback in English, at most 14 words.
+            Output ONLY valid JSON, no markdown, exactly this shape:
+            {"correct":false,"feedback":"one short sentence in English","missing":["pinyin part"],"wrong":["pinyin part"]}
+            """
+        }
         return ChatRequest(
             system: system,
-            messages: [ChatMessage(role: .user, text: "Should this spoken answer count as correct?")],
-            maxTokens: 120,
+            messages: [ChatMessage(role: .user, text: "Check this spoken answer and name the missing or wrong parts.")],
+            maxTokens: 180,
             temperature: 0,
             wantsJSON: true
         )
@@ -883,6 +1099,18 @@ public enum PhraseAIGrader {
             return nil
         }
         let feedback = (object["feedback"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        return PhraseAIGrade(isCorrect: correct, feedback: feedback)
+        let missing = stringList(from: object["missing"])
+        let wrong = stringList(from: object["wrong"] ?? object["extra"])
+        return PhraseAIGrade(isCorrect: correct, feedback: feedback, missingParts: missing, extraParts: wrong)
+    }
+
+    private static func stringList(from value: Any?) -> [String] {
+        guard let array = value as? [Any] else { return [] }
+        return array
+            .compactMap { $0 as? String }
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+            .prefix(6)
+            .map { $0 }
     }
 }

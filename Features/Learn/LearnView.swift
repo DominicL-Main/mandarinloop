@@ -4,6 +4,10 @@ import MandarinCore
 struct LearnView: View {
     @Environment(AppEnvironment.self) private var environment
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     private var allLessons: [Lesson] {
         environment.content.lessons.sorted { lhs, rhs in
             if lhs.unitID != rhs.unitID { return lhs.unitID < rhs.unitID }
@@ -40,7 +44,7 @@ struct LearnView: View {
                 Text("TODAY'S LESSON")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(Tokens.accent)
-                Text(lesson.title)
+                Text(LearningDisplay.text(lesson.title, showsHanzi: showsHanzi))
                     .font(.title2.weight(.bold))
                     .foregroundStyle(Tokens.textPrimary)
                 Text("\(lesson.minutes) minutes · Unit 1")
@@ -79,7 +83,7 @@ struct LearnView: View {
                 let completed = environment.userData.completedLessonIDs()
                 let allDone = !lessons.isEmpty && lessons.allSatisfy { completed.contains($0.id) }
                 let checkpointDone = completed.contains("\(unit.id)_checkpoint")
-                SectionCard("\(unit.title) · HSK \(unit.level)") {
+                SectionCard("\(LearningDisplay.text(unit.title, showsHanzi: showsHanzi)) · HSK \(unit.level)") {
                     VStack(spacing: Tokens.space2) {
                         ForEach(Array(lessons.enumerated()), id: \.element.id) { index, lesson in
                             lessonRow(lesson, index: index, lessons: lessons)
@@ -137,7 +141,7 @@ struct LearnView: View {
                         .foregroundStyle(Tokens.textSecondary)
                         .frame(width: 28)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(lesson.title).foregroundStyle(Tokens.textSecondary)
+                        Text(LearningDisplay.text(lesson.title, showsHanzi: showsHanzi)).foregroundStyle(Tokens.textSecondary)
                         Text("Finish the previous lesson to unlock").font(.caption2).foregroundStyle(Tokens.textSecondary)
                     }
                     Spacer()
@@ -152,7 +156,7 @@ struct LearnView: View {
                             .foregroundStyle(isDone ? Tokens.success : Tokens.accent)
                             .frame(width: 28)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(lesson.title)
+                            Text(LearningDisplay.text(lesson.title, showsHanzi: showsHanzi))
                                 .foregroundStyle(Tokens.textPrimary)
                                 .font(.body.weight(.medium))
                             Text("\(lesson.minutes) min · \(lesson.steps.count) steps")

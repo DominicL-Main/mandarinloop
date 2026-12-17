@@ -11,6 +11,7 @@ final class TTSService: NSObject, AVSpeechSynthesizerDelegate {
     private struct Item {
         var text: String
         var rate: Float
+        var language: String
         var onStart: (() -> Void)?
     }
 
@@ -21,9 +22,9 @@ final class TTSService: NSObject, AVSpeechSynthesizerDelegate {
 
     var isSpeaking: Bool { synthesizer.isSpeaking }
 
-    func speak(_ text: String, rate: Float = 0.48) {
+    func speak(_ text: String, rate: Float = 0.48, language: String = "zh-CN") {
         stop()
-        queue = [Item(text: text, rate: rate, onStart: nil)]
+        queue = [Item(text: text, rate: rate, language: language, onStart: nil)]
         playNext()
     }
 
@@ -32,7 +33,7 @@ final class TTSService: NSObject, AVSpeechSynthesizerDelegate {
     func speakSequence(_ lines: [String], rate: Float = 0.46, onLine: @escaping (Int) -> Void, completion: (() -> Void)? = nil) {
         stop()
         queue = lines.enumerated().map { index, text in
-            Item(text: text, rate: rate, onStart: { onLine(index) })
+            Item(text: text, rate: rate, language: "zh-CN", onStart: { onLine(index) })
         }
         finishedHandler = completion
         playNext()
@@ -60,7 +61,7 @@ final class TTSService: NSObject, AVSpeechSynthesizerDelegate {
         item.onStart?()
 
         let utterance = AVSpeechUtterance(string: item.text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "zh-CN")
+        utterance.voice = AVSpeechSynthesisVoice(language: item.language)
         utterance.rate = min(max(item.rate, 0.3), 0.6)
         utterance.pitchMultiplier = 1.0
         utterance.postUtteranceDelay = 0.12

@@ -219,13 +219,62 @@ enum PhraseCatalog {
 
         let trimmedEnglish = english.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedEnglish.isEmpty else { return nil }
+        let trimmedPinyin = pinyin.trimmingCharacters(in: .whitespacesAndNewlines)
+        let safePinyin = trimmedPinyin.isEmpty || TextClassifier.containsHanzi(trimmedPinyin)
+            ? inferredPinyin(for: trimmedHanzi, content: content)
+            : trimmedPinyin
         return StudyPhrase(
             id: "p_\(normalized)",
             hanzi: trimmedHanzi,
-            pinyin: pinyin,
+            pinyin: safePinyin,
             english: trimmedEnglish,
             sourceTitle: sourceTitle
         )
+    }
+
+    /// Builds tone-marked pinyin from the lemma list when a lesson step does
+    /// not store pinyin. Unknown characters are skipped so a phrase can never
+    /// leak Hanzi into a pinyin field in Listen and speak mode.
+    private static func inferredPinyin(for hanzi: String, content: ContentStore) -> String {
+        let entries = content.lemmas.compactMap { lemma -> (word: String, pinyin: String)? in
+            guard !lemma.pinyin.isEmpty, !TextClassifier.containsHanzi(lemma.pinyin) else { return nil }
+            return (word: lemma.hanzi, pinyin: lemma.pinyin)
+        }.sorted { $0.word.count > $1.word.count }
+        let characters = Array(hanzi)
+        var parts: [String] = []
+        var index = 0
+        while index < characters.count {
+            let character = characters[index]
+            let piece = String(character)
+            if character.isWhitespace {
+                index += 1
+                continue
+            }
+            if TextClassifier.isPunctuation(piece) {
+                if parts.isEmpty {
+                    parts.append(piece)
+                } else {
+                    parts[parts.count - 1] += piece
+                }
+                index += 1
+                continue
+            }
+            var matched: (length: Int, pinyin: String)?
+            for entry in entries where entry.word.count <= characters.count - index {
+                let end = index + entry.word.count
+                if String(characters[index..<end]) == entry.word {
+                    matched = (length: end - index, pinyin: entry.pinyin)
+                    break
+                }
+            }
+            if let matched = matched {
+                parts.append(matched.pinyin)
+                index += matched.length
+            } else {
+                index += 1
+            }
+        }
+        return parts.joined(separator: " ")
     }
 
     private static func matchingLine(hanzi: String, content: ContentStore) -> (Clip, ClipLine)? {

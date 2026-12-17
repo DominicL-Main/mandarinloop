@@ -259,10 +259,15 @@ final class AppEnvironment {
         return Redactor.redact(error.localizedDescription)
     }
 
-    /// Optional second opinion for a close spoken answer. Only the recognized
-    /// text and the target phrase are sent. Returns nil on any failure so the
-    /// offline result stays in charge.
-    func gradePhraseSpeech(phrase: StudyPhrase, transcript: String) async -> PhraseAIGrade? {
+    /// Optional AI check for a spoken answer. Only the recognized text and
+    /// the target phrase are sent. Returns nil on any failure so the offline
+    /// result stays in charge.
+    func gradePhraseSpeech(
+        phrase: StudyPhrase,
+        transcript: String,
+        direction: PhraseAnswerDirection = .speakMandarin,
+        showsHanzi: Bool = true
+    ) async -> PhraseAIGrade? {
         guard aiConfigured else { return nil }
         let decision = aiSettings.canSend()
         guard decision.allowed else { return nil }
@@ -271,7 +276,12 @@ final class AppEnvironment {
         guard !model.isEmpty else { return nil }
         if let remaining = aiSettings.remainingDailyTokens(), remaining <= 0 { return nil }
 
-        let chat = PhraseAIGrader.request(phrase: phrase, transcript: transcript)
+        let chat = PhraseAIGrader.request(
+            phrase: phrase,
+            transcript: transcript,
+            direction: direction,
+            showsHanzi: showsHanzi
+        )
         var raw = ""
         do {
             let stream = providerClient.stream(
@@ -307,5 +317,20 @@ final class AppEnvironment {
 
     var contentVersionText: String {
         "Content \(content.contentVersion)"
+    }
+}
+
+/// Text helpers for Listen and speak mode. Any string that may contain Hanzi
+/// can be passed through `text(_:showsHanzi:)` before it is shown on screen.
+enum LearningDisplay {
+    /// Tone-marked pinyin for Hanzi text. Latin text and punctuation pass through.
+    static func pinyin(_ text: String) -> String {
+        guard TextClassifier.containsHanzi(text) else { return text }
+        let converted = text.applyingTransform(.mandarinToLatin, reverse: false) ?? ""
+        return TextClassifier.containsHanzi(converted) ? "" : converted
+    }
+
+    static func text(_ text: String, showsHanzi: Bool) -> String {
+        showsHanzi ? text : pinyin(text)
     }
 }

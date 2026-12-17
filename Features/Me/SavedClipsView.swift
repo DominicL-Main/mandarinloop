@@ -9,6 +9,10 @@ struct SavedClipsView: View {
         return environment.content.clips.filter { ids.contains($0.id) }
     }
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Tokens.space3) {
@@ -22,14 +26,14 @@ struct SavedClipsView: View {
                     )
                 } else {
                     ForEach(savedClips) { clip in
-                        SectionCard(clip.title) {
-                            Text("HSK \(clip.level) · \(clip.topic) · \(clip.lines.count) lines")
+                        SectionCard(LearningDisplay.text(clip.title, showsHanzi: showsHanzi)) {
+                            Text("HSK \(clip.level) · \(LearningDisplay.text(clip.topic, showsHanzi: showsHanzi)) · \(clip.lines.count) lines")
                                 .font(.caption)
                                 .foregroundStyle(Tokens.textSecondary)
-                            Text(clip.lines.first?.hanzi ?? "")
+                            Text(showsHanzi ? (clip.lines.first?.hanzi ?? "") : (clip.lines.first?.pinyin ?? ""))
                                 .font(.title3)
                                 .foregroundStyle(Tokens.textPrimary)
-                            Text(clip.lines.first?.en ?? "")
+                            Text(LearningDisplay.text(clip.lines.first?.en ?? "", showsHanzi: showsHanzi))
                                 .font(.caption)
                                 .foregroundStyle(Tokens.textSecondary)
                             HStack {

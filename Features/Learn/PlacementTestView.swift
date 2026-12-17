@@ -11,6 +11,10 @@ struct PlacementTestView: View {
     @State private var selected: Int?
     @State private var applied = false
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Tokens.space4) {
@@ -48,7 +52,7 @@ struct PlacementTestView: View {
             }
             ProgressView(value: Double(session.answeredCount), total: Double(session.maximumItems))
                 .tint(Tokens.accent)
-            Text(item.prompt)
+            Text(showsHanzi ? item.prompt : LearningDisplay.pinyin(item.prompt))
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(Tokens.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -66,7 +70,7 @@ struct PlacementTestView: View {
                     }
                 } label: {
                     HStack {
-                        Text(option).foregroundStyle(Tokens.textPrimary)
+                        Text(LearningDisplay.text(option, showsHanzi: showsHanzi)).foregroundStyle(Tokens.textPrimary)
                         Spacer()
                         if selected == index {
                             Image(systemName: "circle.fill").font(.caption)

@@ -23,6 +23,7 @@ struct WordSheet: View {
     @State private var justKnown = false
 
     private var charset: ChineseCharset { environment.preferences.value.charset }
+    private var showsHanzi: Bool { environment.preferences.value.learningMode == .full }
     private var shownHanzi: String { charset == .traditional ? lemma.hanziTrad : lemma.hanzi }
     private var examples: [DictionaryExample] { environment.examples(for: lemma.id) }
     private var isKnown: Bool { environment.isKnown(lemmaID: lemma.id) }
@@ -62,9 +63,11 @@ struct WordSheet: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: Tokens.space2) {
             HStack(alignment: .firstTextBaseline, spacing: Tokens.space3) {
-                Text(shownHanzi)
-                    .font(.system(size: 64, weight: .medium))
-                    .foregroundStyle(Tokens.textPrimary)
+                if showsHanzi {
+                    Text(shownHanzi)
+                        .font(.system(size: 64, weight: .medium))
+                        .foregroundStyle(Tokens.textPrimary)
+                }
                 if isKnown || justKnown {
                     Label("Known", systemImage: "checkmark.seal.fill")
                         .font(.caption.weight(.semibold))
@@ -73,10 +76,10 @@ struct WordSheet: View {
             }
             TonePinyinText(
                 pinyin: lemma.pinyin,
-                font: .title2,
+                font: showsHanzi ? .title2 : .system(size: 40, weight: .medium),
                 showColors: environment.preferences.value.toneColors
             )
-            Text(lemma.gloss.isEmpty ? "No definition yet." : lemma.gloss)
+            Text(lemma.gloss.isEmpty ? "No definition yet." : LearningDisplay.text(lemma.gloss, showsHanzi: showsHanzi))
                 .font(.body)
                 .foregroundStyle(Tokens.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -113,13 +116,21 @@ struct WordSheet: View {
             Text("From this clip")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Tokens.textSecondary)
-            Text(environment.preferences.value.charset == .traditional ? line.hanziTrad : line.hanzi)
-                .font(.title3)
-                .foregroundStyle(Tokens.textPrimary)
-            Text(line.pinyin)
-                .font(.subheadline)
-                .foregroundStyle(Tokens.textSecondary)
-            Text(line.en)
+            if showsHanzi {
+                Text(charset == .traditional ? line.hanziTrad : line.hanzi)
+                    .font(.title3)
+                    .foregroundStyle(Tokens.textPrimary)
+                Text(line.pinyin)
+                    .font(.subheadline)
+                    .foregroundStyle(Tokens.textSecondary)
+            } else {
+                TonePinyinText(
+                    pinyin: line.pinyin,
+                    font: .title3,
+                    showColors: environment.preferences.value.toneColors
+                )
+            }
+            Text(LearningDisplay.text(line.en, showsHanzi: showsHanzi))
                 .font(.subheadline)
                 .foregroundStyle(Tokens.textSecondary)
             HStack {
@@ -185,10 +196,18 @@ struct WordSheet: View {
                         environment.tts.speak(example.line.hanzi, rate: 0.44)
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(example.line.hanzi)
-                                .font(.body.weight(.medium))
-                                .foregroundStyle(Tokens.textPrimary)
-                            Text(example.line.en)
+                            if showsHanzi {
+                                Text(example.line.hanzi)
+                                    .font(.body.weight(.medium))
+                                    .foregroundStyle(Tokens.textPrimary)
+                            } else {
+                                TonePinyinText(
+                                    pinyin: example.line.pinyin,
+                                    font: .body.weight(.medium),
+                                    showColors: environment.preferences.value.toneColors
+                                )
+                            }
+                            Text(LearningDisplay.text(example.line.en, showsHanzi: showsHanzi))
                                 .font(.caption)
                                 .foregroundStyle(Tokens.textSecondary)
                                 .multilineTextAlignment(.leading)

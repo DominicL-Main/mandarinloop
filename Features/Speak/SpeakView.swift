@@ -4,6 +4,10 @@ import MandarinCore
 struct SpeakView: View {
     @Environment(AppEnvironment.self) private var environment
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Tokens.space4) {
@@ -37,7 +41,7 @@ struct SpeakView: View {
                                     .foregroundStyle(Tokens.accent)
                                     .frame(width: 32)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(rolePlay.title)
+                                    Text(LearningDisplay.text(rolePlay.title, showsHanzi: showsHanzi))
                                         .font(.body.weight(.medium))
                                         .foregroundStyle(Tokens.textPrimary)
                                     Text("HSK \(rolePlay.level) · \(rolePlay.nodes.count) turns")

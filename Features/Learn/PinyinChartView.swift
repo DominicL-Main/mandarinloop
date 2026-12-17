@@ -50,6 +50,10 @@ struct PinyinChartView: View {
         ]
     }
 
+    private var showsHanzi: Bool {
+        environment.preferences.value.learningMode == .full
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Tokens.space4) {
@@ -66,17 +70,21 @@ struct PinyinChartView: View {
                                 } label: {
                                     VStack(spacing: 1) {
                                         Text(entry.pinyin)
-                                            .font(.headline)
+                                            .font(showsHanzi ? .headline : .title3.weight(.semibold))
                                             .foregroundStyle(Tokens.accent)
-                                        Text(entry.hanzi)
-                                            .font(.caption)
-                                            .foregroundStyle(Tokens.textSecondary)
+                                        if showsHanzi {
+                                            Text(entry.hanzi)
+                                                .font(.caption)
+                                                .foregroundStyle(Tokens.textSecondary)
+                                        }
                                     }
                                     .frame(maxWidth: .infinity, minHeight: 48)
                                     .background(Tokens.background, in: RoundedRectangle(cornerRadius: Tokens.radiusSmall))
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel("\(entry.pinyin), \(entry.hanzi). \(entry.hint)")
+                                .accessibilityLabel(showsHanzi
+                                                   ? "\(entry.pinyin), \(entry.hanzi). \(entry.hint)"
+                                                   : "\(entry.pinyin). \(entry.hint)")
                             }
                         }
                     }
