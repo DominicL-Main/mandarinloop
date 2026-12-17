@@ -673,7 +673,7 @@ LESSONS = {
             ],
         },
         {
-            "id": "u1_l2", "unitId": "u1", "idx": 1, "title": "Ordering food", "minutes": 6,
+            "id": "u1_l2", "unitId": "u1", "idx": 0, "title": "Ordering food", "minutes": 6,
             "steps": [
                 {"type": "watch", "clipId": "clip_0001"},
                 {"type": "chunkCard", "lemmaIds": ["面条"], "chunk": {
@@ -944,10 +944,13 @@ def validate(lemmas, clips, lessons, roleplays, tone_pairs):
         assert not any(line.get("needsReview") for line in clip["lines"])
         for line in clip["lines"]:
             assert line["tokens"], line["hanzi"]
+            previous_end = -1
             joined = ""
             for token in line["tokens"]:
                 joined += token["s"]
                 assert token["t"] <= token["e"]
+                assert token["t"] >= previous_end, (line["id"], token)
+                previous_end = token["e"]
                 if token["lemma"] is not None:
                     assert token["lemma"] in lemma_ids, (line["id"], token)
             assert joined == line["hanzi"], (joined, line["hanzi"])
