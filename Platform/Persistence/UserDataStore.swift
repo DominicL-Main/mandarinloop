@@ -607,9 +607,9 @@ final class UserDataStore {
             [
                 "phrase_id": $0.phraseID,
                 "hanzi": hidesHanzi ? "" : $0.hanzi,
-                "pinyin": $0.pinyin,
-                "english": $0.english,
-                "source": $0.sourceTitle,
+                "pinyin": hidesHanzi ? Self.withoutHanzi($0.pinyin) : $0.pinyin,
+                "english": hidesHanzi ? Self.withoutHanzi($0.english) : $0.english,
+                "source": hidesHanzi ? Self.withoutHanzi($0.sourceTitle) : $0.sourceTitle,
                 "meaning_mastery": $0.meaningMastery,
                 "production_mastery": $0.productionMastery,
                 "correct": $0.correctCount,

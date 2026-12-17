@@ -7,6 +7,7 @@ struct RolePlayPlayerView: View {
     @Environment(AppEnvironment.self) private var environment
     @State private var session: ScriptedSession
     @State private var input = ""
+    @State private var voiceInput: String?
     @State private var hint: String?
     @State private var errorMessage: String?
     @State private var finished = false
@@ -186,6 +187,7 @@ struct RolePlayPlayerView: View {
     private func restart(clearOnly: Bool = false) {
         session = ScriptedSession(rolePlay: rolePlay)
         input = ""
+        voiceInput = nil
         hint = nil
         errorMessage = nil
         finished = false
@@ -195,10 +197,17 @@ struct RolePlayPlayerView: View {
     }
 
     private func submit() {
-        let answer = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !answer.isEmpty else { return }
+        let visible = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !visible.isEmpty else { return }
+        let answer: String
+        if let raw = voiceInput, visible == LearningDisplay.text(raw, showsHanzi: showsHanzi) {
+            answer = raw
+        } else {
+            answer = visible
+        }
         let result = session.submit(answer)
         input = ""
+        voiceInput = nil
         hint = result.hint
         switch result.outcome {
         case .accepted:
@@ -234,7 +243,8 @@ struct RolePlayPlayerView: View {
         }
         isRecording = false
         if let text = await environment.speech.transcribe(url: take.fileURL), !text.isEmpty {
-            input = text
+            voiceInput = text
+            input = LearningDisplay.text(text, showsHanzi: showsHanzi)
             environment.userData.addSpokenLine()
         } else {
             errorMessage = "On-device speech recognition is unavailable here. Type your answer instead."

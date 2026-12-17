@@ -204,6 +204,12 @@ struct OnboardingFlow: View {
             if option == .listenAndSpeak {
                 showPinyin = true
             }
+            environment.updatePreferences {
+                $0.learningMode = option
+                if option == .listenAndSpeak {
+                    $0.showPinyin = true
+                }
+            }
         } label: {
             HStack(alignment: .top, spacing: Tokens.space3) {
                 Image(systemName: option == .listenAndSpeak ? "ear" : "book")
