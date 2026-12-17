@@ -101,7 +101,7 @@ struct LessonPlayerView: View {
             Text("\(lesson.title) · best score \(Int(bestScore.rounded()))%")
                 .font(.body)
                 .foregroundStyle(Tokens.textSecondary)
-            Text("The new words from this lesson are queued for review. Come back tomorrow for the next step.")
+            Text("The new words from this lesson are saved in your word deck. Come back tomorrow for the next step.")
                 .font(.footnote)
                 .foregroundStyle(Tokens.textSecondary)
                 .multilineTextAlignment(.center)
@@ -449,11 +449,22 @@ private struct SpeakRepeatStep: View {
     @State private var isRecording = false
     @State private var status: String?
     @State private var transcript: String?
+    @State private var speechMatch: PhraseSpeechMatch?
     @State private var typed = ""
     @State private var didSpeak = false
 
     private var text: String { step.payload["text"]?.stringValue ?? "你好" }
     private var pinyin: String { step.payload["pinyin"]?.stringValue ?? "" }
+
+    private var targetPhrase: StudyPhrase {
+        StudyPhrase(id: "learn", hanzi: text, pinyin: pinyin, english: "")
+    }
+
+    private var typedMatch: PhraseSpeechMatch? {
+        let trimmed = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        return PhraseAnswerChecker.checkMandarin(spoken: trimmed, phrase: targetPhrase)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Tokens.space4) {
@@ -500,15 +511,22 @@ private struct SpeakRepeatStep: View {
                     .font(.body)
                     .foregroundStyle(Tokens.textPrimary)
             }
+            if let speechMatch = speechMatch {
+                Text(speechMatch.isCorrect ? "That matches the target." : speechMatch.feedback)
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(speechMatch.isCorrect ? Tokens.success : Tokens.warning)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             TextField("Or type what you said", text: $typed)
                 .textFieldStyle(.roundedBorder)
                 .textInputAutocapitalization(.never)
 
-            if !typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                Text(typed.contains(text) || text.contains(typed) ? "That matches the target." : "Close enough — keep the tones in mind.")
-                    .font(.footnote)
-                    .foregroundStyle(Tokens.textSecondary)
+            if let typedMatch = typedMatch {
+                Text(typedMatch.isCorrect ? "That matches the target." : typedMatch.feedback)
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(typedMatch.isCorrect ? Tokens.success : Tokens.warning)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Button(didSpeak ? "Continue" : "Continue without speaking", action: onContinue)
@@ -521,6 +539,7 @@ private struct SpeakRepeatStep: View {
     private func record() async {
         status = nil
         transcript = nil
+        speechMatch = nil
         environment.tts.stop()
         isRecording = true
         let started = await environment.recorder.start()
@@ -540,6 +559,16 @@ private struct SpeakRepeatStep: View {
         didSpeak = true
         if let recognized = await environment.speech.transcribe(url: take.fileURL) {
             transcript = recognized
+            let local = PhraseAnswerChecker.checkMandarin(spoken: recognized, phrase: targetPhrase)
+            if !local.isCorrect && local.similarity >= 0.35 && environment.aiConfigured,
+               let ai = await environment.gradePhraseSpeech(phrase: targetPhrase, transcript: recognized) {
+                let feedback = ai.feedback.isEmpty
+                    ? (ai.isCorrect ? "AI check accepted that answer." : local.feedback)
+                    : ai.feedback
+                speechMatch = PhraseSpeechMatch(isCorrect: ai.isCorrect, similarity: local.similarity, feedback: feedback)
+            } else {
+                speechMatch = local
+            }
         } else {
             status = "On-device speech recognition is unavailable here, so I cannot check the words. The recording itself was fine."
         }
@@ -654,7 +683,7 @@ private struct RecapStep: View {
             SectionCard {
                 Label("You finished \(lesson.title).", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(Tokens.textPrimary)
-                Text("The words from this lesson are now in your review deck, scheduled for the next few days.")
+                Text("The words from this lesson are saved in your word deck.")
                     .font(.footnote)
                     .foregroundStyle(Tokens.textSecondary)
                 Text("Tiny sessions beat long ones. Come back tomorrow.")
